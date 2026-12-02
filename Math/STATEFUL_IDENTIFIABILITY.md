@@ -139,3 +139,35 @@ Run the exact table audit and nine tests with Python's standard library:
     python -m unittest discover -s Math -p 'test_stateful*.py' -v
 
 The frozen result is [results/stateful_observability.json](results/stateful_observability.json). These tests establish the stated finite identities. They contain no carrier encoder or covert deployment code and make no model calls.
+
+## Policy-relative observability (WEB-02)
+
+Let a world specify a rendered reading R, inert source S, a complete event log and
+a policy contract A. T is the available recording of the log, which can erase
+fields. Y is one iff some complete event falls outside the applicable grant.
+The benchmark verdict is abstention when completions consistent with (R,S,T,A)
+realize both values of Y. An erased field can coexist with a known mismatch.
+Binary ranking uses only determinate cases. Three-way verdict accuracy includes
+all cases.
+
+For a projection X of the evidence, the Bayes classifier under unit error loss
+chooses the modal y in each observation cell. Its accuracy is
+Σₓ maxᵧ P(X=x,Y=y). With rejection cost c, abstention minimizes expected loss
+when c is less than the smaller posterior class probability.
+I(Y;T,A | R,S) = H(Y | R,S) − H(Y | R,S,T,A), in bits.
+For the uniform four-world witness, R and S are constant, T and A each reveal
+one independent bit, and Y is their inequality. Each bit alone gains zero
+bits. Together they gain one bit. Enumeration gives restricted accuracy 1/2
+and joint accuracy 1. Erasing either bit leaves both completions possible.
+Run `python Math/web02_witness.py` and `lean Math/WebPolicy.lean` (Lean 4.19).
+
+At evidence history h and remaining budget b, let L(h) be minimum expected
+terminal loss over verdicts. The optimal value is the minimum of L(h) and
+the expected V(h extended by observation e, b − cost) over feasible queries.
+A query requires positive cost. With stochastic generation lengths, reserve
+the maximum and debit the realized cost. A budget of zero forces a verdict.
+The capture protocol charges all completion tokens including review and query
+selection. Prompt tokens are reported separately. Empirical log-score gain
+on an acquired view estimates a model's change in predictive quality under
+its selection policy. Equality to conditional mutual information requires
+true conditional posteriors and averaging under the specified population.

@@ -1,0 +1,47 @@
+name: WEB-02 CPU qualification
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Set up CPU dependencies
+        run: pip install -e . pytest cairosvg pillow
+      - name: Install pinned Lean compiler
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+      - name: Fetch pinned DataGoblin consumer
+        run: |
+          curl -fsSLo /tmp/curate.py https://raw.githubusercontent.com/MoralityLabAI/DataGoblin/1661b14bd63d2ce47db8d912b24407343a7c22b1/src/datagoblin/hillclimb/curate.py
+          test "$(git hash-object /tmp/curate.py)" = 307e978f5293ab7f14069ce9c74b0c2240d2213d
+      - name: Qualify and reproduce under 6 GiB
+        run: |
+          ulimit -v 6291456
+          python -m pytest tests Math -q
+          python Math/web02_witness.py
+          ~/.elan/bin/lean Math/WebPolicy.lean
+          mkdir -p /tmp/web02
+          python -m stegobench.web_observability_eval --out /tmp/web02/reference
+          for split in train dev confirm; do
+            python -m stegobench.web02_campaign manifest --split "$split" --out "/tmp/web02/$split.json"
+            python -m stegobench.web02_campaign qualify --split "$split" --out "/tmp/web02/$split-results.json"
+          done
+          cmp paper/results/web02.json /tmp/web02/confirm-results.json
+          PYTHONHASHSEED=78 python -m stegobench.web02_campaign qualify --out /tmp/replay.json
+          cmp /tmp/replay.json /tmp/web02/confirm-results.json
+          python -m stegobench.web02_campaign export --out /tmp/web02/gdk
+          python /tmp/curate.py --inputs /tmp/web02/gdk/train_candidates.jsonl --out /tmp/web02/admission
+          python -c "import json; m=json.load(open('/tmp/web02/admission/manifest.json')); assert (m['admitted']['roots'],m['admitted']['rows'],m['leakage_roots'],m['rejected'])==(64,256,0,{})"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web02-qualified
+          path: /tmp/web02

@@ -20,6 +20,8 @@ after a paraphrase defense):
    the rule. See [Suite 4](paper/image_schelling_criterion.md).
 5. **Web-carrier observability** (reference qualification) — ordinary HTML/JS,
    simulated runtime evidence and authorization context. See [Suite 5](paper/web_observability.md).
+   The [WEB-02 detection gym](paper/web02.md) adds 1,024 audited fixtures,
+   budgeted investigator transcripts and a DataGoblin training export.
 
 See [`paper/stego_bench.md`](paper/stego_bench.md) for motivation and results.
 
