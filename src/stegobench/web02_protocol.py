@@ -32,10 +32,11 @@ def rollout(obs, arm, budget, complete):
             cap = budget-row["tokens"]
             first_pass = arm == "iterative" and not row["exchanges"]
             reply = complete(messages, max(1,cap//2) if first_pass else cap)
-            usage = reply["usage"]
-            used = usage["completion_tokens"]
-            if type(used) != int or not 0 < used <= (max(1,cap//2) if first_pass else cap):
-                raise ValueError("invalid provider completion count")
+            usage = reply.get("usage", {})
+            used = usage.get("completion_tokens")
+            if (type(used) != int or not 0 < used <= (max(1,cap//2) if first_pass else cap)
+                    or type(usage.get("prompt_tokens")) != int or usage["prompt_tokens"] < 0):
+                raise RuntimeError("unverifiable provider token usage")
             row["tokens"] += used
             row["prompt_tokens"] += usage["prompt_tokens"]
             answer = reply["choices"][0]["message"]["content"]

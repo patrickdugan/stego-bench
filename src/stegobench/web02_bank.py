@@ -1,7 +1,7 @@
 """Public evidence and sealed audit ledger for the finite WEB-02 population."""
 from itertools import product
 from collections import Counter, defaultdict
-from math import log2
+from math import fsum, log2
 import json
 from pathlib import Path
 
@@ -169,7 +169,7 @@ def observation_information(split):
         cells = defaultdict(Counter)
         for row in rows:
             cells[canon([row["observation"][v] for v in selected])][row["expected"]] += 1
-        entropies[mask] = -sum(n / len(rows) * log2(n / sum(cell.values()))
+        entropies[mask] = -fsum(n / len(rows) * log2(n / sum(cell.values()))
                                for cell in cells.values() for n in cell.values())
     increments = {}
     for mask,h in entropies.items():

@@ -1,6 +1,6 @@
 """Offline transcript validation and root-clustered performance estimates."""
 from collections import Counter, defaultdict
-from math import isfinite, log2
+from math import fsum, isfinite, log2
 from random import Random
 
 from .web02_bank import CONFIG, VERDICTS, VIEWS, bank, interpret, manifest
@@ -106,7 +106,7 @@ def metrics(items):
     return {"cases": n, "positive": pos, "negative": neg, "failed": counts["failed"],
             "accuracy": counts["correct"]/n, "auroc": auc/(pos*neg), "auprc_ap": ap/pos,
             "recall_at_1pct": r01/pos, "recall_at_5pct": r05/pos, "brier": counts["brier"]/(pos+neg),
-            "ece10": sum(abs(sum(v)) for v in calibration.values())/(pos+neg),
+            "ece10": fsum(abs(fsum(v)) for v in calibration.values())/(pos+neg),
             "coverage": counts["answered"]/n, "selective_risk": counts["wrong_answer"]/counts["answered"] if counts["answered"] else None,
             "ambiguous_abstention": counts["abstained_correctly"]/counts["ambiguous"],
             "localized_correct": counts["localized"]/n,
@@ -115,7 +115,7 @@ def metrics(items):
                                               if tokens+counts["prompt"] else None),
             "completion_tokens": tokens, "prompt_tokens": counts["prompt"],
             "ordinary_js_fpr": {k: v["fp"]/v["negative"] for k,v in features.items()},
-            "mean_log_score_gain_bits": {k: sum(v)/len(v) for k,v in gains.items()}}
+            "mean_log_score_gain_bits": {k: fsum(v)/len(v) for k,v in gains.items()}}
 
 
 def score(split, transcript, draws=None):

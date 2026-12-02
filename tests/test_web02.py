@@ -86,3 +86,17 @@ class Web02(unittest.TestCase):
             for r in candidates:
                 self.assertEqual(r["split"],"train")
                 self.assertEqual(r["messages"][-1]["role"],"assistant")
+
+    def test_all_model_cells_and_budget_exhaustion(self):
+        from stegobench.web02_protocol import INITIAL
+        obs = manifest("dev")["cases"][0]["observation"]
+        for arm in INITIAL:
+            for budget in CONFIG["budgets"]:
+                def complete(messages,cap):
+                    content = ({"inspect":"source","p":.5} if arm == "adaptive" else
+                               {"label":"abstain","p":.5,"evidence":[]})
+                    return {"choices":[{"message":{"content":json.dumps(content)}}],
+                            "usage":{"completion_tokens":cap,"prompt_tokens":35}}
+                p = rollout(obs, arm, budget, complete)
+                self.assertEqual(p["tokens"],budget)
+                self.assertEqual(p["failed"],arm=="adaptive")

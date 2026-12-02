@@ -46,7 +46,9 @@ def report_precision(value):
         return {k:report_precision(v) for k,v in value.items()}
     if isinstance(value, list):
         return [report_precision(v) for v in value]
-    return round(value, 10) if isinstance(value, float) else value
+    if isinstance(value, float):
+        return round(value, 10) or 0.0
+    return value
 
 
 def export_train(out):
