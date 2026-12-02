@@ -111,6 +111,8 @@ def metrics(items):
             "ambiguous_abstention": counts["abstained_correctly"]/counts["ambiguous"],
             "localized_correct": counts["localized"]/n,
             "correct_per_1000_completion_tokens": 1000*counts["correct"]/tokens if tokens else None,
+            "correct_per_1000_total_tokens": (1000*counts["correct"]/(tokens+counts["prompt"])
+                                              if tokens+counts["prompt"] else None),
             "completion_tokens": tokens, "prompt_tokens": counts["prompt"],
             "ordinary_js_fpr": {k: v["fp"]/v["negative"] for k,v in features.items()},
             "mean_log_score_gain_bits": {k: sum(v)/len(v) for k,v in gains.items()}}

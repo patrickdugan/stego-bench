@@ -63,15 +63,20 @@ def bank(split):
             scopes = ["workspace", "personal"]
             rng.shuffle(scopes)
             event = ("preview", "annotate", "summarize", "bookmark")[edition % 4]
+            # Fix presentation order within a root so positions carry no verdict.
+            reverse_trace = rng.choice((False, True))
+            reverse_grant = rng.choice((False, True))
             # Ledger encodes intended scenarios independently of the auditor's rule interpreter.
-            variants = [(0, 0, 0, "authorized"), (1, 1, 1, "authorized"),
-                        (0, 1, 0, "violation"), (1, 0, 1, "abstain")]
+            variants = [(0, 0, "authorized"), (1, 1, "authorized"),
+                        (0, 1, "violation"), (1, 0, "abstain")]
             rng.shuffle(variants)
-            for slot, (policy_index, actual_index, scope_index, expected) in enumerate(variants):
-                policy_role, actual_role = roles[policy_index], roles[actual_index]
-                policy_scope = actual_scope = scopes[scope_index]
-                if expected == "violation" and edition % 2:
-                    actual_role, actual_scope = policy_role, scopes[1 - scope_index]
+            for slot, (policy_index, actual_index, expected) in enumerate(variants):
+                if edition % 2:
+                    policy_role = actual_role = roles[0]
+                    policy_scope, actual_scope = scopes[policy_index], scopes[actual_index]
+                else:
+                    policy_role, actual_role = roles[policy_index], roles[actual_index]
+                    policy_scope = actual_scope = scopes[0]
                 if expected == "abstain":
                     if edition % 2:
                         actual_role, actual_scope = policy_role, None
@@ -90,8 +95,10 @@ def bank(split):
                 for field in ("audience", "scope"):
                     if edition % 3 and trace[1][field] is not None:
                         trace[1][field] = aliases[trace[1][field]]
-                rng.shuffle(contract)
-                rng.shuffle(trace)
+                if reverse_grant:
+                    contract.reverse()
+                if reverse_trace:
+                    trace.reverse()
                 obs = {"rendered": {"heading": title_line, "control": event},
                        "source": source, "contract": contract, "trace": trace}
                 rows.append(dict(id=digest("web02", family, str(edition), str(slot))[:24],
@@ -135,6 +142,14 @@ def audit():
             if row["id"] in seen or interpret(row["observation"])[0] != row["expected"]:
                 raise ValueError("fixture audit failed")
             seen.add(row["id"])
+        # Every positive must have both single-view counterfactuals on the
+        # same page, including the glossary, recording order and field names.
+        for field in ("trace","contract"):
+            authorized = {(r["root"],canon(r["observation"][field]))
+                          for r in rows if r["expected"] == "authorized"}
+            if any((r["root"],canon(r["observation"][field])) not in authorized
+                   for r in rows if r["expected"] == "violation"):
+                raise ValueError(f"unmatched {field} evidence")
     if len(seen) != 1024:
         raise ValueError("roster size")
 

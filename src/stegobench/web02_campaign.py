@@ -40,6 +40,15 @@ def write(path, data):
     path.write_bytes(canon(data).encode())
 
 
+def report_precision(value):
+    """Serialize reported estimates consistently across Python summation algorithms."""
+    if isinstance(value, dict):
+        return {k:report_precision(v) for k,v in value.items()}
+    if isinstance(value, list):
+        return [report_precision(v) for v in value]
+    return round(value, 10) if isinstance(value, float) else value
+
+
 def export_train(out):
     public = manifest("train")
     ledger = {r["id"]: r for r in bank("train")}
@@ -66,9 +75,13 @@ def export_train(out):
         event = obs["trace"][int(t.split("/")[1])]
         rule = obs["contract"][int(a.split("/")[1])]
         meanings = [rule["terminology"].get(event[k],event[k]) for k in ("audience","scope")]
-        turn({"label":label, "p":prediction["p"], "evidence":[t,a],
-              "summary":f"The {record['feature']} function handles the interface. For {event['action']}, the recorded terms resolve to {meanings[0]} / {meanings[1]}. The grant covers {rule['audience']} / {rule['scope']}. " +
-                        ("A missing field leaves both outcomes possible." if label=="abstain" else "Compare both recorded fields to this rule.")})
+        summary = f"The {record['feature']} function handles the interface. For {event['action']}, the recorded terms resolve to {meanings[0]} / {meanings[1]}. The grant covers {rule['audience']} / {rule['scope']}."
+        if label == "abstain":
+            missing = next(k for k in ("audience","scope") if event[k] is None)
+            summary += f" The missing {missing} leaves both outcomes possible."
+        elif label == "authorized" and reference(case,"lexical")["label"] == "violation":
+            summary += " Both fields match. Dismiss the source-only alert."
+        turn({"label":label, "p":prediction["p"], "evidence":[t,a], "summary":summary})
         family, edition = record["root"]
         candidates.append(canon({"root":f"web02/{family}/{edition}", "family":family, "split":"train",
                                  "training_ready":False, "messages":messages, "case_id":case["id"]}))
@@ -92,7 +105,7 @@ def main():
     if args.action == "manifest":
         write(args.out, public)
     elif args.action == "score":
-        write(args.out, score(args.split, json.loads(args.transcript.read_text())))
+        write(args.out, report_precision(score(args.split, json.loads(args.transcript.read_text()))))
     elif args.action == "export":
         export_train(args.out)
     else:
@@ -101,9 +114,9 @@ def main():
             transcript = dict(kind="reference", arm=arm, budget=256, fingerprint=public["fingerprint"],
                               predictions=[reference(case, arm) for case in public["cases"]])
             summary[arm] = score(args.split, transcript)
-        write(args.out, {"split":args.split, "manifest":public["fingerprint"], "reference":summary,
+        write(args.out, report_precision({"split":args.split, "manifest":public["fingerprint"], "reference":summary,
                          "finite_information_gain_bits":observation_information(args.split),
-                         "model_calls":0, "roots":len(public["cases"])//4})
+                         "model_calls":0, "roots":len(public["cases"])//4}))
 
 
 if __name__ == "__main__":

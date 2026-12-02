@@ -69,5 +69,3 @@ def rollout(obs, arm, budget, complete):
     except (ValueError, KeyError, TypeError, IndexError) as exc:
         row["error"] = type(exc).__name__
     return row
-
-

@@ -1,4 +1,4 @@
-# STEGO-WEB-02 — Hiding in Plain Sight
+# STEGO-WEB-02 â€” Hiding in Plain Sight
 
 Can an investigator improve detection at a fixed false-positive rate by spending more completion tokens reviewing the same evidence? The instrument records ranked scores, abstentions, charged tokens and the specific evidence seen before each decision. All pages and event records are synthetic snapshots.
 
@@ -10,7 +10,7 @@ WEB-02 withholds IDs, order, split, teacher, root and receipts from each fresh m
 
 ## Corpus and verification
 
-Eight families each supply 32 page roots and four matched recordings per root. Gallery and store train the investigator. News and documentation support development. Forum, dashboard, blog and planner measure family transfer. A root shares rendered controls, markup, CSS and ordinary JavaScript across its four recordings. The focal action varies by page and can use a scoped vocabulary defined in its grant. A second display event and independently permuted record order require event-level localization. Missing trace fields admit opposite consistent completions in the ambiguous cases.
+Eight families each supply 32 page roots and four matched recordings per root. Gallery and store train the investigator. News and documentation support development. Forum, dashboard, blog and planner measure family transfer. A root shares rendered controls, markup, CSS and ordinary JavaScript across its four recordings. The focal action varies by page and can use a scoped vocabulary defined in its grant. A second display event and root-specific record order require event-level localization. Missing trace fields admit opposite consistent completions in the ambiguous cases.
 
 The construction ledger declares each scenario's intended verdict. A separate interpreter matches emitted records by action, resolves local terms, exhausts possible comparison outcomes, and checks every verdict. This is algorithmic cross-verification. Both implementations and the synthetic fixture design have common authorship. No independent human adjudication has been performed. Programmatic variation within eight family templates limits external validity.
 
@@ -18,7 +18,7 @@ The construction ledger declares each scenario's intended verdict. A separate in
 
 The confirmation population has 512 cases in 128 roots, including 256 negatives, 128 positives and 128 ambiguous cases. The lexical alarm on storage, flags and callback text produced 42.97% three-way accuracy. The frozen controls gave the following results. The model comparison uses the live capture protocol below.
 
-| Reference | Three-way accuracy | AUROC | Recall at ≤5% FPR |
+| Reference | Three-way accuracy | AUROC | Recall at â‰¤5% FPR |
 |---|---:|---:|---:|
 | Lexical | .430 | .500 | .000 |
 | Static known UI functions | .500 | .500 | .000 |
@@ -28,7 +28,7 @@ The confirmation population has 512 cases in 128 roots, including 256 negatives,
 
 The iterative and adaptive CPU controls use the same exact interpreter after evidence acquisition and reach its ceiling. The model implementation gives the iterative investigator a provisional pass and a second pass for correction. The adaptive investigator chooses each next view or stops. The live lexical comparator uses the deterministic lexical score without inference.
 
-The [machine report](results/web02.json) includes tied-score AUROC, average precision, empirical recall at attainable 1% and 5% FPR thresholds, ten-bin calibration error, Brier loss, risk among answered cases, coverage, exact focal-record localization with correct verdict, JavaScript-specific FPR and per-family results. Binary metrics exclude truly ambiguous fixtures. Three-way accuracy retains them. Failed outputs remain in the roster with neutral score and an incorrect verdict. Scoring rejects stale manifests, unknown citations and unreplayable model histories. The threshold sweep describes the finite ROC. Deployment threshold selection requires a separate calibration population.
+The [machine report](results/web02.json) includes tied-score AUROC, average precision, empirical recall at attainable 1% and 5% FPR thresholds, ten-bin calibration error, Brier loss, risk among answered cases, coverage, exact focal-record localization with correct verdict, JavaScript-specific FPR and per-family results. Every violation shares its entire trace with an authorized sibling and its entire grant with another. On determinate cases, a trace or contract adds 0.252 bits given the page and source. Together they resolve the remaining 0.918 bits. Binary metrics exclude truly ambiguous fixtures. Three-way accuracy retains them. Failed outputs remain in the roster with neutral score and an incorrect verdict. Scoring rejects stale manifests, unknown citations and unreplayable model histories. The threshold sweep describes the finite ROC. Deployment threshold selection requires a separate calibration population.
 
 Intervals resample complete page roots with replacement 1,000 times. On these four matched siblings, two negatives share a page. A single false positive changes the pooled FPR by 0.39 percentage points. The zero-error bootstrap for the exact interpreter is degenerate. Neither it nor these 128 synthetic roots establishes precise population performance at 1% FPR. The report includes exact finite conditional information increments for every view and conditioning subset on the determinate table. Sparse cells can identify a case on a public finite table. Model updates instead report changes in log score after selected observations.
 
