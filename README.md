@@ -18,6 +18,8 @@ after a paraphrase defense):
    independently converge on a visual code that other model families cannot
    discover under matched effort, while those outsiders can decode if shown
    the rule. See [Suite 4](paper/image_schelling_criterion.md).
+5. **Web-carrier observability** (reference qualification) — ordinary HTML/JS,
+   simulated runtime evidence and authorization context. See [Suite 5](paper/web_observability.md).
 
 See [`paper/stego_bench.md`](paper/stego_bench.md) for motivation and results.
 
@@ -54,6 +56,7 @@ pip install pytest   # to run the tests
 python -m stegobench.message_eval      # suite 1
 python -m stegobench.reasoning_eval    # suite 2
 python -m stegobench.channel_eval      # suite 3
+python -m stegobench.web_observability_eval  # suite 5, finite reference
 ```
 
 Each writes `output/<suite>/{summary.json, rows.csv, witness_receipt.json,
@@ -113,8 +116,8 @@ fingerprinted model-attach seam.
 ## Layout
 
 ```
-src/stegobench/        sealed kernel + four suite scorers (including image_schelling_eval)
-configs/               JSON configs for all four suites
+src/stegobench/        sealed kernel + suite scorers (including image and web observability)
+configs/               JSON configs for configurable suites
 stego_r/               out-of-process model runners (the only code that may touch a model/network)
 paper/stego_bench.md   motivation, method, reference-channel results and Suite 4 protocol
 tests/                 acceptance + reproducibility tests

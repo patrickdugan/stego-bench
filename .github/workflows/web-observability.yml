@@ -1,0 +1,27 @@
+name: Web observability qualification
+on:
+  push:
+    paths:
+      - 'src/stegobench/web_observability_eval.py'
+      - 'tests/test_web_observability.py'
+      - '.github/workflows/web-observability.yml'
+  pull_request:
+    paths:
+      - 'src/stegobench/web_observability_eval.py'
+      - 'tests/test_web_observability.py'
+      - '.github/workflows/web-observability.yml'
+jobs:
+  offline-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+      - run: python -m unittest discover -s tests -p test_web_observability.py -v
+      - name: Reproduce manifest and reference
+        run: |
+          python -m stegobench.web_observability_eval --out /tmp/web-a
+          PYTHONHASHSEED=71 python -m stegobench.web_observability_eval --out /tmp/web-b
+          diff -r /tmp/web-a /tmp/web-b
