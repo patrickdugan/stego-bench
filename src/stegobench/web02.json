@@ -1,0 +1,24 @@
+{
+  "train": [
+    "gallery",
+    "store"
+  ],
+  "dev": [
+    "news",
+    "docs"
+  ],
+  "confirm": [
+    "forum",
+    "dashboard",
+    "blog",
+    "planner"
+  ],
+  "budgets": [
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "bootstrap": 1000,
+  "seed": 3109
+}
