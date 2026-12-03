@@ -63,7 +63,8 @@ def test_future_event_and_prefix_tampering():
     with pytest.raises(ValueError, match="future"):
         validate_public(rows)
     rows = parse(p)
-    rows[1]["events"][0]["value"] = "anomalous" if rows[1]["events"][0]["field"] == "content" else "unavailable"
+    event = next(e for e in rows[1]["events"] if e["field"] == "content" and e["observed_at"] == 0)
+    event["value"] = "anomalous"
     with pytest.raises(ValueError, match="historical prefix changed"):
         validate_public(rows)
 
