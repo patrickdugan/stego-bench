@@ -135,3 +135,16 @@ The [external model runners](stego_r/README.md#hyperspace-pod--cross-framework-q
 can query Hyperspace's OpenAI-compatible distributed inference gateway and
 write a separate, credential-free model/latency probe receipt. This preserves
 the sealed scorer and its existing transcript contract.
+
+## SADBench defensive preparation (STEGO-DA-01)
+
+See the [defender research bibliography](paper/defender_advantage_bibliography.md)
+and [SADBench defense protocol](paper/sadbench_defender_protocol.md). The sealed
+score adapter tests fixed-threshold transfer, AUROC, false positives and measured
+latency using independently labeled, frozen fixtures. No model calls or encoding
+implementation are included. The synthetic acceptance run is an instrument test,
+not a reproduction of the SADBench paper.
+
+```bash
+PYTHONPATH=src python -m stegobench.sadbench_defense --smoke --out output/sadbench_smoke
+```
