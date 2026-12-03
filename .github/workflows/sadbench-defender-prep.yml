@@ -21,6 +21,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install existing package and test dependencies
+        run: python -m pip install -e . pytest
+      - name: Run targeted defensive tests
+        run: python -m pytest -q tests/test_sadbench_defense.py
       - name: Run deterministic offline smoke twice
         env:
           PYTHONPATH: src
