@@ -1,0 +1,538 @@
+{
+  "schema": "sadbench-detector-sources-1",
+  "checked_date": "2026-12-03",
+  "paper": {
+    "title": "Stego Battlefield: Evaluating Image Steganography Attacks and Steganalysis Defenses",
+    "version": "2605.05789v1",
+    "url": "https://arxiv.org/html/2605.05789v1"
+  },
+  "policy": {
+    "commit_meaning": "Snapshot inspected for this reconstruction; does not identify the revision used by SADBench.",
+    "license_meaning": "Recorded upstream terms and code-use decisions; code, data and checkpoint terms remain separate.",
+    "repository_attribution": "Repository README and paper-title match alone do not verify authorship.",
+    "unknown_source_use": "Metadata only. No unknown-license source is vendored or imported.",
+    "reconstruction_scope": "One licensed PyTorch detector is adapted. Other records are preparation for distinct, declared implementations.",
+    "no_sadbench_training_or_checkpoints": true
+  },
+  "detectors": [
+    {
+      "id": "srm_ec",
+      "name": "SRM+EC",
+      "sadbench_reference": "10",
+      "paper": {
+        "title": "Improving Blind Steganalysis in Spatial Domain using a Criterion to Choose the Appropriate Steganalyzer between CNN and SRM+EC",
+        "url": "https://arxiv.org/abs/1612.08882"
+      },
+      "architecture": {
+        "type": "spatial_rich_model_features_and_ensemble_classifier",
+        "original_feature_count": 34671,
+        "feature_submodels": 106,
+        "ambiguity": "SADBench points to a CNN/SRM comparison repository. The linked repository delegates SRM to DDE Lab; SRM variant and ensemble settings used by SADBench remain unknown."
+      },
+      "sources": [
+        {
+          "id": "sadbench_cited_repository",
+          "repository": "https://github.com/rcouturier/steganalysis_with_CNN_and_SRM",
+          "commit": "3ea82420595a10a52b0f6be0e3a35badb58d0d65",
+          "role": "Paper-linked repository; TensorFlow XuNet implementation plus pointer to DDE SRM",
+          "license": {
+            "status": "explicit",
+            "spdx": "GPL-3.0-only",
+            "evidence_url": "https://github.com/rcouturier/steganalysis_with_CNN_and_SRM/blob/3ea82420595a10a52b0f6be0e3a35badb58d0d65/LICENSE",
+            "evidence_blob_sha": "9cecc1d4669ee8af2ca727a5d8cde10cd8b2d7cc",
+            "conditions": [
+              "Retain GPL terms for distributed derivatives; inspect source notices for version choice"
+            ],
+            "may_vendor_under_license": true
+          },
+          "author_link_status": "README names the comparison-paper authors",
+          "entrypoint": "conv_stego20.py",
+          "runtime": "Legacy TensorFlow; this file trains the CNN rather than SRM+EC."
+        },
+        {
+          "id": "dde_srm",
+          "url": "https://dde.binghamton.edu/download/feature_extractors/",
+          "commit": null,
+          "archive_sha256": null,
+          "role": "Original DDE Lab SRM feature extractor release",
+          "license": {
+            "status": "research_and_nonprofit_use_terms_on_release_page",
+            "spdx": null,
+            "may_vendor_under_license": false,
+            "decision": "Review per-file headers and archive terms before acquisition or redistribution"
+          },
+          "runtime": "MATLAB or C++ MEX",
+          "checkpoint_status": "Feature extractor; ensemble training is a separate step."
+        },
+        {
+          "id": "dde_ensemble",
+          "url": "https://dde.binghamton.edu/download/ensemble/",
+          "version": "2.0",
+          "commit": null,
+          "archive_sha256": null,
+          "role": "Original ensemble classifier release",
+          "license": {
+            "status": "public_use_stated_on_release_page_full_archive_terms_uninspected",
+            "spdx": null,
+            "may_vendor_under_license": false
+          },
+          "runtime": "MATLAB; release page says no additional toolbox needed",
+          "checkpoint_status": "Training/testing functions and tutorial/sample features advertised."
+        }
+      ],
+      "input_output": {
+        "input": "Grayscale image to SRM feature vector; convention and crop must be frozen.",
+        "output": "Ensemble score; threshold and score direction require explicit definition."
+      },
+      "reconstruction_status": "external_archive_and_runtime_preparation_needed",
+      "vendored": false,
+      "missing": [
+        "Hash actual SRM/EC archive",
+        "Record exact SRM variant",
+        "Inspect archive terms",
+        "Freeze feature ordering, ensemble hyperparameters and image conversion"
+      ],
+      "checkpoint_status": "No SADBench ensemble or fitted artifact verified."
+    },
+    {
+      "id": "xunet",
+      "name": "XuNet",
+      "sadbench_reference": "40",
+      "paper": {
+        "title": "Structural Design of Convolutional Neural Networks for Steganalysis",
+        "year": 2016,
+        "url": "https://ieeexplore.ieee.org/document/7444146"
+      },
+      "architecture": {
+        "type": "spatial_CNN_detector",
+        "ambiguity": "The 2017 JPEG-domain network in GuanshuoXu/caffe_deep_learning_for_steganalysis is a different paper/architecture."
+      },
+      "sources": [
+        {
+          "id": "licensed_reference_port",
+          "repository": "https://github.com/rcouturier/steganalysis_with_CNN_and_SRM",
+          "commit": "3ea82420595a10a52b0f6be0e3a35badb58d0d65",
+          "role": "Comparison-paper authors' TensorFlow implementation of Xu et al. 2016",
+          "license": {
+            "status": "explicit",
+            "spdx": "GPL-3.0-only",
+            "evidence_url": "https://github.com/rcouturier/steganalysis_with_CNN_and_SRM/blob/3ea82420595a10a52b0f6be0e3a35badb58d0d65/LICENSE",
+            "evidence_blob_sha": "9cecc1d4669ee8af2ca727a5d8cde10cd8b2d7cc",
+            "conditions": [
+              "Retain GPL terms; keep integration boundary and distributed derivative terms explicit"
+            ],
+            "may_vendor_under_license": true
+          },
+          "author_link_status": "Authors of the comparison paper; not established as original XuNet authors",
+          "entrypoint": "conv_stego20.py",
+          "runtime": "Legacy TensorFlow",
+          "readme_url": "https://github.com/rcouturier/steganalysis_with_CNN_and_SRM/blob/3ea82420595a10a52b0f6be0e3a35badb58d0d65/ReadMe.rst"
+        },
+        {
+          "id": "community_pytorch_port",
+          "repository": "https://github.com/brijeshiitg/XuNet-Structural-Design-of-Convolutional-Neural-Networksfor-Steganalysis",
+          "commit": "c32853cd7c3f054f332515fb95412e80747f430a",
+          "role": "Community port",
+          "license": {
+            "status": "no_explicit_license_observed",
+            "spdx": null,
+            "evidence_url": "https://github.com/brijeshiitg/XuNet-Structural-Design-of-Convolutional-Neural-Networksfor-Steganalysis/tree/c32853cd7c3f054f332515fb95412e80747f430a",
+            "checked": "Repository root license files and README; relevant source files where available",
+            "may_vendor_under_license": false,
+            "decision": "metadata_only_pending_permission_or_licensed_alternative"
+          },
+          "author_link_status": "unverified",
+          "runtime": "PyTorch"
+        }
+      ],
+      "input_output": {
+        "input": "Spatial image; exact dimensions, channels and scaling depend on the declared port.",
+        "output": "Two-class cover/stego score."
+      },
+      "reconstruction_status": "licensed_reference_port_needs_legacy_runtime_or_declared_reimplementation",
+      "vendored": false,
+      "missing": [
+        "Choose and disclose architecture/port",
+        "Freeze input conversion",
+        "Reconstruct training settings"
+      ],
+      "checkpoint_status": "No SADBench checkpoint verified."
+    },
+    {
+      "id": "yedroudj_net",
+      "name": "Yedroudj-Net",
+      "sadbench_reference": "44",
+      "paper": {
+        "title": "Yedrouj-Net: An Efficient CNN for Spatial Steganalysis",
+        "year": 2018,
+        "url": "https://arxiv.org/abs/1803.00407"
+      },
+      "architecture": {
+        "type": "spatial_CNN_detector",
+        "ambiguity": "Recent PyTorch additions in the repository concern Pixels-off CONV-NET; original Yedroudj-Net is the Caffe model."
+      },
+      "sources": [
+        {
+          "id": "author_release",
+          "repository": "https://github.com/yedmed/steganalysis_with_CNN_Yedroudj-Net",
+          "commit": "43ef2444afe098f9759f9d770db0cd4aca18c70d",
+          "role": "Author-linked original Caffe implementation",
+          "license": {
+            "status": "explicit",
+            "spdx": "CC-BY-NC-SA-4.0",
+            "evidence_url": "https://github.com/yedmed/steganalysis_with_CNN_Yedroudj-Net/blob/43ef2444afe098f9759f9d770db0cd4aca18c70d/README.md",
+            "evidence_blob_sha": "7be1c01c5869e3c69538ab530675a69ede270a8e",
+            "conditions": [
+              "Attribution",
+              "Noncommercial use",
+              "Share adapted material under the same license"
+            ],
+            "may_vendor_under_license": true
+          },
+          "author_link_status": "Verified by Mehdi Yedroudj's publication page",
+          "author_evidence_url": "https://mehdi-yedroudj.wixsite.com/home/post/steganalys",
+          "runtime": "Caffe/GPU",
+          "source_version_numbers": "Not pinned by README"
+        }
+      ],
+      "input_output": {
+        "input": "N x 1 x 256 x 256 grayscale",
+        "output": "Two-class softmax"
+      },
+      "reconstruction_status": "licensed_noncommercial_original_requires_caffe_environment",
+      "vendored": false,
+      "missing": [
+        "Isolate original Caffe architecture",
+        "Record framework/build and preprocessing",
+        "Train for reconstruction's generated-method distributions"
+      ],
+      "checkpoint_status": "README advertises a model trained on WOW at 0.4 bpp; compatibility and file hash have not been verified."
+    },
+    {
+      "id": "srnet",
+      "name": "SRNet",
+      "sadbench_reference": "33",
+      "paper": {
+        "sadbench_cited_title": "CALPA-NET: Channel-Pruning-Assisted Deep Residual Network for Steganalysis of Digital Images",
+        "sadbench_cited_url": "https://arxiv.org/abs/1911.04657",
+        "conventional_srnet_title": "Deep Residual Network for Steganalysis of Digital Images",
+        "conventional_srnet_url": "https://ws.binghamton.edu/fridrich/Research/SRNet.pdf"
+      },
+      "architecture": {
+        "type": "residual_CNN_detector",
+        "ambiguity": "SADBench's SRNet label cites CALPA-NET. The CALPA repository contains both a base SRNet and pruned variants. Its exact chosen topology/configuration is unknown."
+      },
+      "sources": [
+        {
+          "id": "cited_paper_repository",
+          "repository": "https://github.com/tansq/CALPA-NET",
+          "commit": "21409b2e52c484c79cc6fcc5e059b09a01a3758c",
+          "role": "Self-described author implementation of SADBench's cited CALPA-NET paper",
+          "license": {
+            "status": "explicit",
+            "spdx": "Apache-2.0",
+            "evidence_url": "https://github.com/tansq/CALPA-NET/blob/21409b2e52c484c79cc6fcc5e059b09a01a3758c/LICENSE",
+            "evidence_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+            "conditions": [
+              "Retain license and attribution notices",
+              "Mark modifications"
+            ],
+            "may_vendor_under_license": true
+          },
+          "author_link_status": "README describes the paper as our IEEE TIFS paper; independent author-page match unverified",
+          "entrypoint": "models/SRNet.py:SRNet",
+          "runtime": "Legacy TensorFlow using variable_scope and layer/arg_scope APIs",
+          "entrypoint_blob_sha": "8911deedaac94e1bdc9112e2e954d6a1b87aabaf"
+        },
+        {
+          "id": "original_srnet_archive",
+          "url": "https://dde.binghamton.edu/download/feature_extractors/",
+          "archive_name": "SRNet.zip",
+          "commit": null,
+          "archive_sha256": null,
+          "role": "Original DDE Lab TensorFlow SRNet release",
+          "license": {
+            "status": "research_and_nonprofit_use_terms_on_release_page",
+            "spdx": null,
+            "may_vendor_under_license": false,
+            "decision": "Inspect archive-specific headers before vendoring"
+          }
+        },
+        {
+          "id": "pytorch_reference",
+          "repository": "https://github.com/DDELab/deepsteganalysis",
+          "commit": "a0ccaa41e4269b90401038252d62f285c921600b",
+          "role": "DDELab PyTorch SRNet reference",
+          "license": {
+            "status": "no_explicit_license_observed",
+            "spdx": null,
+            "evidence_url": "https://github.com/DDELab/deepsteganalysis/tree/a0ccaa41e4269b90401038252d62f285c921600b",
+            "checked": "Repository root license files and README; relevant source files where available",
+            "may_vendor_under_license": false,
+            "decision": "metadata_only_pending_permission_or_licensed_alternative"
+          },
+          "entrypoint": "models/srnet.py:SRNet",
+          "runtime": "PyTorch with timm"
+        }
+      ],
+      "input_output": {
+        "input": "CALPA base SRNet receives NHWC and can transpose to NCHW internally; channel count follows the supplied image.",
+        "output": "N x 2 logits"
+      },
+      "reconstruction_status": "licensed_cited_source_available_architecture_choice_required",
+      "vendored": false,
+      "missing": [
+        "Decide base SRNet versus a named CALPA pruning configuration",
+        "Record TensorFlow compatibility work",
+        "Hash config and checkpoint"
+      ],
+      "checkpoint_status": "CALPA README advertises generated configs and trained models; no SADBench model identity or checkpoint hash verified."
+    },
+    {
+      "id": "yenet",
+      "name": "YeNet",
+      "sadbench_reference": "43",
+      "paper": {
+        "title": "Deep Learning Hierarchical Representations for Image Steganalysis",
+        "year": 2017,
+        "url": "https://ieeexplore.ieee.org/document/7937836"
+      },
+      "architecture": {
+        "type": "spatial_CNN_detector",
+        "ambiguity": "Public port attribution does not establish the original author code or SADBench source. Selection-channel inputs require an explicit setting."
+      },
+      "sources": [
+        {
+          "id": "community_pytorch_port",
+          "repository": "https://github.com/Caenorst/YeNet-Pytorch",
+          "commit": "02703fc43360a09487a1232622c98bc6a545c9db",
+          "role": "Paper-matching community implementation",
+          "license": {
+            "status": "no_explicit_license_observed",
+            "spdx": null,
+            "evidence_url": "https://github.com/Caenorst/YeNet-Pytorch/tree/02703fc43360a09487a1232622c98bc6a545c9db",
+            "checked": "Repository root license files and README; relevant source files where available",
+            "may_vendor_under_license": false,
+            "decision": "metadata_only_pending_permission_or_licensed_alternative"
+          },
+          "author_link_status": "unverified",
+          "entrypoint": "YeNet.py",
+          "runtime": "Legacy PyTorch; exact versions unverified",
+          "assets": [
+            "SRM_Kernels.npy"
+          ]
+        }
+      ],
+      "input_output": {
+        "input": "Grayscale cover/stego images; optional selection-channel beta maps supported by port.",
+        "output": "Two-class detector"
+      },
+      "reconstruction_status": "metadata_only_license_or_independent_implementation_needed",
+      "vendored": false,
+      "missing": [
+        "Locate licensed author release or implement from paper",
+        "Choose selection-channel setting",
+        "Freeze input conversion and training parameters"
+      ],
+      "checkpoint_status": "No SADBench checkpoint verified."
+    },
+    {
+      "id": "zhunet",
+      "name": "ZhuNet",
+      "sadbench_reference": "50",
+      "paper": {
+        "title": "Depth-Wise Separable Convolutions and Multi-Level Pooling for an Efficient Spatial CNN-Based Steganalysis",
+        "year": 2020,
+        "url": "https://ieeexplore.ieee.org/document/8809687"
+      },
+      "architecture": {
+        "type": "spatial_CNN_detector",
+        "ambiguity": "SepNet README matches the ZhuNet paper title. Repository ownership and the exact SADBench implementation remain unverified."
+      },
+      "sources": [
+        {
+          "id": "licensed_pytorch_implementation",
+          "repository": "https://github.com/niefengxxx/SepNet",
+          "commit": "60265229e59a6269b48d52c2cf2e01bf2fb241c3",
+          "role": "Paper-matching PyTorch implementation adapted in this reconstruction",
+          "license": {
+            "status": "explicit",
+            "spdx": "Apache-2.0",
+            "evidence_url": "https://github.com/niefengxxx/SepNet/blob/60265229e59a6269b48d52c2cf2e01bf2fb241c3/LICENSE",
+            "evidence_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+            "conditions": [
+              "Retain license and attribution notices",
+              "Prominently mark modifications"
+            ],
+            "may_vendor_under_license": true
+          },
+          "author_link_status": "unverified",
+          "entrypoint": "model.py:model",
+          "entrypoint_blob_sha": "407c3ff92322fa3d57917cadb7e24d622dbbb813",
+          "entrypoint_sha256": "52625ec91f6e7eeb02c837504e7b70c0045114f3993305967945ac573bd9ff3e",
+          "runtime": "PyTorch and NumPy; original exact versions unspecified",
+          "assets": [
+            "kernels_3_3.npy",
+            "kernels_5_5.npy"
+          ]
+        }
+      ],
+      "input_output": {
+        "input": "N x 1 x H x W grayscale floating-point tensor; model does not normalize pixel scale.",
+        "output": "N x 2 softmax probabilities",
+        "class_mapping": "Unknown upstream; consuming training/checkpoint receipt must establish which column means stego."
+      },
+      "reconstruction_status": "vendored_licensed_backend_training_runner_ready_real_data_pending",
+      "vendored": true,
+      "local_backend": {
+        "path": "stego_r/sadbench_r/sepnet",
+        "factory": "stego_r.sadbench_r.sepnet.build_model",
+        "provenance": "stego_r/sadbench_r/sepnet/provenance.json",
+        "patches": [
+          "Resolve underscore-named assets relative to __file__",
+          "Use numpy.load allow_pickle=False",
+          "Use current initialization names",
+          "Remove debug print",
+          "Set existing softmax dim=1",
+          "Expose existing logits for stable cross-entropy training while preserving forward probabilities",
+          "Add lazy deterministic CPU factory"
+        ],
+        "architecture_and_state_dict_keys": "preserved"
+      },
+      "missing": [
+        "Train or obtain a licensed, documented checkpoint",
+        "Freeze pixel scaling and class labels",
+        "Measure on held-out real fixtures"
+      ],
+      "checkpoint_status": "No trained checkpoint supplied; SRM filter arrays are initialization assets."
+    },
+    {
+      "id": "stegnet",
+      "name": "StegNet",
+      "sadbench_reference": "13",
+      "paper": {
+        "title": "Fast and Effective Global Covariance Pooling Network for Image Steganalysis",
+        "year": 2019,
+        "url": "https://doi.org/10.1145/3335203.3335739"
+      },
+      "architecture": {
+        "type": "covariance_pooling_CNN_detector",
+        "ambiguity": "This SADBench label cites Deng et al. IH&MMSec 2019. Other papers/software named StegNet include image-hiding encoders and a different CNN steganalyzer."
+      },
+      "sources": [
+        {
+          "id": "paper_matching_repository",
+          "repository": "https://github.com/DXQer/Cov-Pooling-Steganalytic-Network",
+          "commit": "a1db8a6a36b5b7feed8ecbe4a022655d86557851",
+          "role": "Repository README matches Deng et al. 2019 paper",
+          "license": {
+            "status": "no_explicit_license_observed",
+            "spdx": null,
+            "evidence_url": "https://github.com/DXQer/Cov-Pooling-Steganalytic-Network/tree/a1db8a6a36b5b7feed8ecbe4a022655d86557851",
+            "checked": "Repository root license files and README; relevant source files where available",
+            "may_vendor_under_license": false,
+            "decision": "metadata_only_pending_permission_or_licensed_alternative"
+          },
+          "author_link_status": "Paper match verified; author ownership independently unverified",
+          "entrypoint": "Covariance_Pooling_Steganalytic_Network.py:Net",
+          "runtime": "Legacy PyTorch with bundled MPNCOV module; CUDA assumptions in training script",
+          "third_party_terms": "MPNCOV may carry separate terms; inspect before any reuse."
+        }
+      ],
+      "input_output": {
+        "input": "N x 1 x 256 x 256 in inspected training code",
+        "output": "N x 2 logits"
+      },
+      "reconstruction_status": "metadata_only_license_or_independent_implementation_needed",
+      "vendored": false,
+      "missing": [
+        "Establish permission for top-level source and MPNCOV dependency",
+        "Modernize declared runtime",
+        "Freeze original SGD schedule or label a changed training recipe"
+      ],
+      "checkpoint_status": "No SADBench checkpoint verified."
+    },
+    {
+      "id": "siastegnet",
+      "name": "SiaStegNet",
+      "sadbench_reference": "45",
+      "paper": {
+        "title": "A Siamese CNN for Image Steganalysis",
+        "year": 2021,
+        "url": "https://doi.org/10.1109/TIFS.2020.3013204"
+      },
+      "architecture": {
+        "type": "siamese_CNN_detector",
+        "ambiguity": "The released implementation is named KeNet/kenet. It expects multiple image subregions and returns feature tensors with logits."
+      },
+      "sources": [
+        {
+          "id": "paper_matching_repository",
+          "repository": "https://github.com/SiaStg/SiaStegNet",
+          "commit": "592d9e13f39f287d9c675f1b89272bcfb6a9627c",
+          "role": "Paper-identifying repository with KeNet alias",
+          "license": {
+            "status": "no_explicit_license_observed",
+            "spdx": null,
+            "evidence_url": "https://github.com/SiaStg/SiaStegNet/tree/592d9e13f39f287d9c675f1b89272bcfb6a9627c",
+            "checked": "Repository root license files and README; relevant source files where available",
+            "may_vendor_under_license": false,
+            "decision": "metadata_only_pending_permission_or_licensed_alternative"
+          },
+          "author_link_status": "README cites authors and describes the naming; independent author-page match unverified",
+          "entrypoint": "src/models/KeNet.py:KeNet",
+          "entrypoint_blob_sha": "fff8ff99858d96e074b0ae059eaebe86a818a88b",
+          "runtime": "PyTorch; exact source runtime versions unverified",
+          "training_command_model_argument": "kenet"
+        }
+      ],
+      "input_output": {
+        "input": "forward(*args), at least two N x 1 x H x W subregion tensors",
+        "output": "Tuple of N x 2 logits and the first two extracted feature tensors",
+        "partition_requirement": "Crop/subregion formation is part of the model contract and must be frozen."
+      },
+      "reconstruction_status": "metadata_only_license_and_multi_input_adapter_needed",
+      "vendored": false,
+      "missing": [
+        "Obtain permission or licensed author release",
+        "Document subregion sampling and pairing",
+        "Verify advertised checkpoint accessibility and provenance"
+      ],
+      "checkpoint_status": "README advertises pretrained models, but no downloadable trained checkpoint was verified in this audit."
+    }
+  ],
+  "additional_sources": [
+    {
+      "id": "modern_aggregate_reference",
+      "repository": "https://github.com/albblgb/Deep-Steganalysis",
+      "commit": "1a5b8f88ce3c928e44ca22ad66010d23cd4a1262",
+      "role": "Community aggregate; useful for architecture comparison only",
+      "license": {
+        "status": "no_explicit_license_observed",
+        "spdx": null,
+        "evidence_url": "https://github.com/albblgb/Deep-Steganalysis/tree/1a5b8f88ce3c928e44ca22ad66010d23cd4a1262",
+        "checked": "Repository root license files and README; relevant source files where available",
+        "may_vendor_under_license": false,
+        "decision": "metadata_only_pending_permission_or_licensed_alternative"
+      },
+      "runtime": "README: Python 3.8.13, PyTorch 1.11.0",
+      "limitation": "README says training differs from original papers; uses Adam lr=2e-4 and weight_decay=1e-5. Its StegNet year label says 2017 while the cited Deng paper is 2019."
+    }
+  ],
+  "excluded_substitutions": [
+    {
+      "repository": "https://github.com/GuanshuoXu/caffe_deep_learning_for_steganalysis",
+      "commit": "2139f175ee7fc465261e3896c3e1782b72fc640c",
+      "reason": "Author's 2017 JPEG/J-UNIWARD CNN; different from SADBench's 2016 spatial XuNet reference."
+    },
+    {
+      "repository": "https://github.com/Steganalysis-CNN/residual-steganalysis",
+      "commit": "ca98d6862cdd0f4a1d40b15955d6720ec9215f87",
+      "reason": "2017 MATLAB/MatConvNet residual steganalysis source; exact match to conventional SRNet or SADBench reference unverified."
+    },
+    {
+      "repository": "https://github.com/KQL11/ZhuNet",
+      "reason": "Fork of niefengxxx/SepNet; use pinned upstream for provenance."
+    }
+  ]
+}

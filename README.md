@@ -136,15 +136,35 @@ can query Hyperspace's OpenAI-compatible distributed inference gateway and
 write a separate, credential-free model/latency probe receipt. This preserves
 the sealed scorer and its existing transcript contract.
 
-## SADBench defensive preparation (STEGO-DA-01)
+## SADBench-R image defense reconstruction (STEGO-DA-01)
 
-See the [defender research bibliography](paper/defender_advantage_bibliography.md)
-and [SADBench defense protocol](paper/sadbench_defender_protocol.md). The sealed
-score adapter tests fixed-threshold transfer, AUROC, false positives and measured
-latency using independently labeled, frozen fixtures. No model calls or encoding
-implementation are included. The synthetic acceptance run is an instrument test,
-not a reproduction of the SADBench paper.
+The [runner quickstart](stego_r/sadbench_r/README.md) covers local ALASKA2 and
+DIV2K inventories, grouped preparation, detector training, blind image capture,
+and sealed scoring. Runnable backends are an independent residual/ridge baseline
+and an Apache-2.0 SepNet port as a ZhuNet candidate. The
+[detector audit](paper/sadbench_detector_sources.md) records source commits and
+license evidence for all eight paper detectors.
+
+The [paper reconstruction protocol](paper/sadbench_reconstruction.md) separates
+published facts, derived counts, chosen settings and unresolved details.
+The scorer reports F1, accuracy, AUROC, false positives, latency and method/payload
+strata. Thresholds come from clean calibration or an explicit prespecified value.
+Model execution stays in the external runner. Read the
+[defense protocol](paper/sadbench_defender_protocol.md) and
+[research bibliography](paper/defender_advantage_bibliography.md) for the wider study.
+
+The CPU image trial trains on 96 procedural images whose positive class contains
+noise without a hidden message. Its receipts verify the execution path;
+SADBench performance requires separately obtained images and trained weights.
+The [execution record](paper/sadbench_reconstruction_results.md) includes the
+completed local trial and links its machine-readable evidence.
 
 ```bash
 PYTHONPATH=src python -m stegobench.sadbench_defense --smoke --out output/sadbench_smoke
+```
+
+After installing the optional CPU dependencies in the quickstart:
+
+```bash
+python -m stego_r.sadbench_r smoke --out output/sadbench_r_smoke --with-sepnet
 ```

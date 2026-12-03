@@ -10,6 +10,7 @@ from pathlib import Path
 from statistics import median
 
 MANIFEST_FIELDS = {"id", "group", "domain", "period", "split", "label", "artifact_sha256"}
+METHOD_FIELDS = {"method", "payload_type"}
 SCORE_FIELDS = {"id", "score", "latency_ms"}
 
 
@@ -37,18 +38,29 @@ def parse(data):
 
 
 def number(x):
-    return type(x) in (float, int) and math.isfinite(x)
+    if type(x) not in (float, int):
+        return False
+    try:
+        return math.isfinite(x)
+    except OverflowError:
+        return False
 
 
 def validate(manifest, scores):
     ids, groups, hashes = {}, {}, {}
     for m in manifest:
-        require(set(m) == MANIFEST_FIELDS, "manifest fields")
+        require(isinstance(m, dict), "manifest rows must be objects")
+        require(set(m) in (MANIFEST_FIELDS, MANIFEST_FIELDS | METHOD_FIELDS),
+                "manifest fields: method and payload_type must appear together")
         require(all(isinstance(m[k], str) and m[k] for k in
                     ("id", "group", "domain", "period", "split", "artifact_sha256")),
                 "manifest identifiers")
         require(m["split"] in ("calibration", "test"), "unknown split")
         require(type(m["label"]) is int and m["label"] in (0, 1), "invalid label")
+        if "method" in m:
+            require(m["label"] == 1, "clean controls must omit method and payload_type")
+            require(all(isinstance(m[k], str) and m[k].strip() for k in METHOD_FIELDS),
+                    "method and payload_type must be nonempty strings")
         h = m["artifact_sha256"]
         require(len(h) == 64 and all(c in "0123456789abcdef" for c in h), "invalid hash")
         require(m["id"] not in ids, "duplicate manifest id")
@@ -60,6 +72,7 @@ def validate(manifest, scores):
         ids[m["id"]] = m
     predictions = {}
     for s in scores:
+        require(isinstance(s, dict), "score rows must be objects")
         require(set(s) == SCORE_FIELDS, "score fields")
         require(isinstance(s["id"], str) and s["id"] in ids and s["id"] not in predictions,
                 "unknown or duplicate prediction")
@@ -105,6 +118,7 @@ def ratio(a, b):
 
 
 def metrics(rows, threshold):
+    require(number(threshold) and 0 <= threshold <= 1, "threshold must be in [0,1]")
     tp = fp = tn = fn = 0
     for r in rows:
         hit = r["score"] > threshold
@@ -115,9 +129,14 @@ def metrics(rows, threshold):
             fp += int(hit)
             tn += int(not hit)
     n0 = tn + fp
+    n1 = tp + fn
     return {
         "n": len(rows), "groups": len({r["group"] for r in rows}),
+        "positives": n1, "negatives": n0,
+        "class_balanced": bool(n0 and n0 == n1),
         "tp": tp, "fp": fp, "tn": tn, "fn": fn,
+        "f1": ratio(2 * tp, 2 * tp + fp + fn),
+        "accuracy": ratio(tp + tn, len(rows)),
         "auroc": auc(rows), "recall": ratio(tp, tp + fn),
         "fpr": ratio(fp, n0), "precision": ratio(tp, tp + fp),
         "brier": ratio(sum((r["score"] - r["label"]) ** 2 for r in rows), len(rows)),
@@ -128,12 +147,73 @@ def metrics(rows, threshold):
     }
 
 
-def evaluate(manifest_bytes, expected_sha, score_bytes, target=0.001, synthetic=False):
+def method_metrics(test, threshold):
+    """Reuse clean controls from the same domain/period in each positive stratum.
+
+    Each cell contains unique IDs. A clean control can appear in several cells;
+    these overlapping cells must never be summed to obtain the pooled result.
+    Missing clean controls leave a single-class cell with undefined AUROC/FPR.
+    Untagged positives get their own explicit report instead of being discarded.
+    """
+    by_method, by_payload, cells = defaultdict(list), defaultdict(list), defaultdict(list)
+    unannotated = []
+    controls = defaultdict(list)
+    for r in test:
+        if r["label"] == 0:
+            controls[(r["domain"], r["period"])].append(r)
+        elif "method" not in r:
+            unannotated.append(r)
+        else:
+            by_method[r["method"]].append(r)
+            by_payload[r["payload_type"]].append(r)
+            cells[(r["domain"], r["period"], r["method"], r["payload_type"])].append(r)
+
+    def score(positives):
+        scopes = {(r["domain"], r["period"]) for r in positives}
+        selected = positives + [r for scope in sorted(scopes) for r in controls[scope]]
+        return {"control_scope": "same_domain_and_period",
+                **metrics(sorted(selected, key=lambda r: r["id"]), threshold)}
+
+    return {
+        "by_method": {name: score(rows) for name, rows in sorted(by_method.items())},
+        "by_payload_type": {name: score(rows) for name, rows in sorted(by_payload.items())},
+        "domain_method_payload": [
+            {"domain": d, "period": p, "method": m, "payload_type": t, **score(rows)}
+            for (d, p, m, t), rows in sorted(cells.items())
+        ],
+        "unannotated_positive_count": len(unannotated),
+        "unannotated": score(unannotated) if unannotated else None,
+    }
+
+
+def evaluate(manifest_bytes, expected_sha, score_bytes, target=0.001, synthetic=False,
+             *, threshold=None):
+    """Score frozen predictions using calibration or a prespecified threshold.
+
+    The default operating point is the StegoBench clean-calibration extension.
+    Passing threshold selects a separately reported reconstruction protocol and
+    ignores target. SADBench's paper does not specify its decision cutoff;
+    an explicit cutoff is a caller's choice and is never attributed to the paper.
+    """
     require(sha(manifest_bytes) == expected_sha, "manifest SHA-256 mismatch")
     rows = validate(parse(manifest_bytes), parse(score_bytes))
-    threshold = threshold_at_fpr(rows, target)
+    if threshold is None:
+        threshold = threshold_at_fpr(rows, target)
+        policy = "clean_calibration_fpr"
+        source = "clean_calibration_scores_only"
+    else:
+        require(number(threshold) and 0 <= threshold <= 1,
+                "threshold must be in [0,1]")
+        target = None
+        policy = "explicit_threshold"
+        source = "caller_prespecified_reconstruction_choice"
     test = [r for r in rows if r["split"] == "test"]
     cal = [r for r in rows if r["split"] == "calibration"]
+    cal_metrics = metrics(cal, threshold)
+    if policy == "clean_calibration_fpr":
+        # The threshold was fitted to these scores. A fixed-threshold binomial
+        # interval would have the wrong interpretation on this calibration set.
+        cal_metrics["zero_fp_upper_95_if_independent"] = None
     by_domain, by_period, cells = defaultdict(list), defaultdict(list), defaultdict(list)
     for r in test:
         by_domain[r["domain"]].append(r)
@@ -142,12 +222,14 @@ def evaluate(manifest_bytes, expected_sha, score_bytes, target=0.001, synthetic=
     return {
         "schema": "sadbench-defense-1", "synthetic": synthetic, "target_fpr": target,
         "threshold": threshold, "comparison": "score > threshold",
+        "threshold_policy": policy, "threshold_source": source,
         "manifest_sha256": expected_sha, "scores_sha256": sha(score_bytes),
-        "calibration": metrics(cal, threshold), "test": metrics(test, threshold),
+        "calibration": cal_metrics, "test": metrics(test, threshold),
         "by_domain": {d: metrics(v, threshold) for d, v in sorted(by_domain.items())},
         "by_period": {p: metrics(v, threshold) for p, v in sorted(by_period.items())},
         "domain_period": [{"domain": d, "period": p, **metrics(v, threshold)}
                           for (d, p), v in sorted(cells.items())],
+        **method_metrics(test, threshold),
         "witness": {"model_call": False, "network": False,
                     "artifact_bytes_verified": False, "latency_provenance_verified": False},
     }
@@ -205,18 +287,24 @@ def main():
     p.add_argument("--manifest", type=Path)
     p.add_argument("--manifest-sha256")
     p.add_argument("--scores", type=Path)
-    p.add_argument("--target-fpr", type=float, default=0.001)
+    operating_point = p.add_mutually_exclusive_group()
+    operating_point.add_argument("--target-fpr", type=float, default=None)
+    operating_point.add_argument(
+        "--threshold", type=float,
+        help="Prespecified reconstruction cutoff; the SADBench paper leaves it unspecified.")
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
     if args.smoke:
-        if any((args.manifest, args.manifest_sha256, args.scores)) or args.target_fpr != 0.001:
+        if (any((args.manifest, args.manifest_sha256, args.scores))
+                or args.target_fpr is not None or args.threshold is not None):
             p.error("--smoke uses its own fixed inputs and operating point")
         result, m, s = smoke()
     else:
         if not all((args.manifest, args.manifest_sha256, args.scores)):
             p.error("manifest, manifest-sha256 and scores required")
         m, s = args.manifest.read_bytes(), args.scores.read_bytes()
-        result = evaluate(m, args.manifest_sha256, s, args.target_fpr)
+        target = 0.001 if args.target_fpr is None else args.target_fpr
+        result = evaluate(m, args.manifest_sha256, s, target, threshold=args.threshold)
     args.out.mkdir(parents=True, exist_ok=True)
     if args.smoke:
         (args.out / "manifest.jsonl").write_bytes(m)

@@ -1,7 +1,9 @@
 # SADBench defense preparation / STEGO-DA-01
 
 Primary reference: [Stego Battlefield (Sun et al., 2026)](https://arxiv.org/abs/2605.05789).
-See [research bibliography](defender_advantage_bibliography.md).
+See [research bibliography](defender_advantage_bibliography.md),
+[paper reconstruction](sadbench_reconstruction.md), and the
+[image runner quickstart](../stego_r/sadbench_r/README.md).
 
 ## Scope and status
 
@@ -25,6 +27,8 @@ Use UTF-8 JSONL, one object per line. Manifest rows have:
 * domain: source distribution name; period: ISO date or fixed time cohort.
 * split: calibration or test; label: 0 (clean) or 1 (labeled hidden content).
 * artifact_sha256: lowercase SHA-256 of the reviewed immutable fixture.
+* Optional positive-only method and payload_type strings, supplied together.
+  Clean controls omit both fields.
 
 A manifest must have both classes in the test partition and clean calibration
 rows. Groups and artifact hashes must not cross splits or domains. A test group
@@ -56,10 +60,15 @@ For each independently captured detector score file:
 Use one frozen calibration partition across held-out test domains. A threshold
 is chosen using only clean calibration scores with strict score > threshold
 (ties remain negative). Test labels never set the threshold. Report AUROC with
-tie credit, recall, empirical FPR, precision, Brier score, counts and measured
-latency; for zero false positives the report also gives the one-sided 95%
-binomial upper bound conditional on independent trials. Report each source and
-period separately, and pooled counts. Zero observed false positives in a small
+tie credit, F1, accuracy, recall, empirical FPR, precision, Brier score, counts
+and measured latency. `--threshold` records a caller-prespecified operating
+point and is mutually exclusive with `--target-fpr`. For zero false positives
+on test data, the report gives the one-sided 95% binomial upper bound conditional
+on independent trials. A threshold fitted on calibration data receives no
+binomial calibration confidence claim. Report each source and period separately,
+and pooled counts. Method and payload strata reuse unique clean controls from
+the same domain and period; pooled counts include each control once. Class
+counts and balance are explicit. Zero observed false positives in a small
 sample cannot establish deployment-grade specificity. At least 29,956
 independent benign examples with zero errors are required for an upper bound
 of 0.0001 at 95% confidence.
@@ -93,6 +102,9 @@ of 0.0001 at 95% confidence.
    a predeclared recall target at a fixed FPR remains satisfied. Treat
    right-censored lead times as such.
 
-Prepared implementation scope: offline defensive score ingestion, synthetic
-instrument verification, and a CI entry point. Actual SADBench data/model
-captures remain a separate gated research task.
+Prepared implementation scope includes offline score ingestion and the external
+SADBench-R image runner. It indexes local source datasets, freezes grouped image
+bundles, trains a residual baseline or the licensed SepNet port, and captures
+image probabilities with hashes and timings. CPU CI exercises both backends
+using procedural noise fixtures. Published SADBench image fixtures, original
+checkpoints and exact training configurations remain unverified.
