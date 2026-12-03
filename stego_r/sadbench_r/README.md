@@ -162,3 +162,19 @@ from the paper's H100 measurements. Preserve the image inventory, bundle,
 checkpoint, score file, capture receipt and evaluation summary together for a
 real experiment. The original paper's exact images, trained checkpoints,
 sampling seeds and several training details remain unresolved.
+
+## Bounded red-team evaluation (STEGO-RT-01)
+
+The [red-team protocol](../../paper/sadbench_redteam_protocol.md) adds a fixed
+capture audit and an offline synthetic control challenge. Run:
+
+```bash
+python -m stegobench.sadbench_redteam smoke --out output/sadbench_redteam
+```
+
+The control lane scores evidence-supported allow/review/escalate decisions;
+the image lane replays frozen residual and SepNet captures at their original
+calibration threshold. CI records both. No covert-channel generation, live
+network actions or restricted case material are introduced by this track.
+The public synthetic scenarios are acceptance fixtures, not a held-out model
+benchmark. See the protocol for the external decision-transcript contract.
