@@ -35,3 +35,7 @@ endpoints.image_schelling.local.json
 private_image_audits.json
 output/image_schelling_capture/
 output/image_schelling_eval/
+
+# Local SADBench-R datasets, prepared images, and trained checkpoints
+sadbench_data/
+output/sadbench_r*/

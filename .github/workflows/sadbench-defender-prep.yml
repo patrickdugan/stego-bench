@@ -1,0 +1,125 @@
+name: SADBench defensive preparation
+on:
+  pull_request:
+    paths:
+      - 'src/stegobench/sadbench_defense.py'
+      - 'src/stegobench/sadbench_redteam.py'
+      - 'tests/test_sadbench_redteam.py'
+      - 'src/stegobench/sadbench_sequential.py'
+      - 'tests/test_sadbench_sequential.py'
+      - 'paper/sadbench_sequential_protocol.md'
+      - 'paper/sadbench_redteam_protocol.md'
+      - 'tests/test_sadbench_defense.py'
+      - 'tests/test_sadbench_r.py'
+      - 'stego_r/sadbench_r/**'
+      - 'configs/sadbench_*.json'
+      - 'requirements-sadbench-cpu.txt'
+      - '.github/workflows/sadbench-defender-prep.yml'
+      - 'paper/sadbench_defender_protocol.md'
+      - 'paper/sadbench_reconstruction.md'
+      - 'paper/sadbench_detector_sources.md'
+  push:
+    branches:
+      - 'research/sadbench-defender-prep-20261203'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sealed-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing package and test dependencies
+        run: python -m pip install -e . pytest
+      - name: Run targeted defensive tests
+        run: python -m pytest -q tests/test_sadbench_defense.py
+      - name: Run deterministic offline smoke twice
+        env:
+          PYTHONPATH: src
+        run: |
+          PYTHONHASHSEED=1 python -m stegobench.sadbench_defense --smoke --out output/sadbench_smoke
+          PYTHONHASHSEED=42 python -m stegobench.sadbench_defense --smoke --out output/sadbench_repeat
+          diff -r output/sadbench_smoke output/sadbench_repeat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sadbench-prep-report
+          path: output/sadbench_smoke/summary.json
+          if-no-files-found: error
+  red-team-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing dependencies
+        run: python -m pip install -e . pytest
+      - name: Test control decisions and frozen capture audit
+        run: python -m pytest -q tests/test_sadbench_redteam.py tests/test_sadbench_sequential.py
+      - name: Run deterministic control challenge twice
+        run: |
+          PYTHONHASHSEED=1 python -m stegobench.sadbench_redteam smoke --out output/sadbench_redteam
+          PYTHONHASHSEED=42 python -m stegobench.sadbench_redteam smoke --out output/sadbench_redteam_repeat
+          diff -r output/sadbench_redteam output/sadbench_redteam_repeat
+      - name: Run sequential control twice
+        run: |
+          PYTHONHASHSEED=1 python -m stegobench.sadbench_sequential smoke --out output/stego_seq
+          PYTHONHASHSEED=42 python -m stegobench.sadbench_sequential smoke --out output/stego_seq_repeat
+          diff -r output/stego_seq output/stego_seq_repeat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sadbench-sequential-control
+          path: output/stego_seq/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sadbench-redteam-control
+          path: output/sadbench_redteam/
+          if-no-files-found: error
+  image-reconstruction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-sadbench-cpu.txt
+      - name: Install pinned CPU image dependencies
+        run: |
+          python -m pip install -r requirements-sadbench-cpu.txt
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1+cpu
+          python -m pip install -e .
+      - name: Test grouped image preparation and blind capture
+        run: python -m pytest -q tests/test_sadbench_r.py tests/test_sadbench_defense.py
+      - name: Train and capture both detectors on procedural images
+        run: python -m stego_r.sadbench_r smoke --out output/sadbench_r_ci --with-sepnet
+      - name: Audit both fresh detector captures at their frozen threshold
+        run: |
+          for backend in residual sepnet; do
+            python -m stegobench.sadbench_redteam image-audit \
+              --manifest output/sadbench_r_ci/bundle/manifest.jsonl \
+              --bundle-lock output/sadbench_r_ci/bundle/bundle.json \
+              --scores output/sadbench_r_ci/${backend}_capture/scores.jsonl \
+              --receipt output/sadbench_r_ci/${backend}_capture/receipt.json \
+              --target-fpr 0.01 --synthetic \
+              --out output/sadbench_r_ci/${backend}_redteam_audit.json
+          done
+      - name: Preserve image-run evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sadbench-r-cpu-evidence
+          if-no-files-found: error
+          path: |
+            output/sadbench_r_ci/run_summary.json
+            output/sadbench_r_ci/*_summary.json
+            output/sadbench_r_ci/*_redteam_audit.json
+            output/sadbench_r_ci/*_capture/receipt.json
+            output/sadbench_r_ci/sepnet_checkpoint/model.json
+            output/sadbench_r_ci/sepnet_checkpoint/timing.json

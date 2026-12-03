@@ -1,0 +1,152 @@
+{
+  "schema": "sadbench-vendored-source-1",
+  "checked_date": "2026-12-03",
+  "backend_id": "zhunet_sepnet",
+  "upstream": {
+    "repository": "https://github.com/niefengxxx/SepNet",
+    "commit": "60265229e59a6269b48d52c2cf2e01bf2fb241c3",
+    "license_spdx": "Apache-2.0",
+    "paper_title": "Depth-Wise Separable Convolutions and Multi-Level Pooling for an Efficient Spatial CNN-Based Steganalysis",
+    "paper_url": "https://ieeexplore.ieee.org/document/8809687",
+    "author_repository_identity": "unverified",
+    "exact_SADBench_implementation": "unverified"
+  },
+  "original_files": {
+    "LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    "model.py": {
+      "sha256": "52625ec91f6e7eeb02c837504e7b70c0045114f3993305967945ac573bd9ff3e",
+      "bytes": 5561,
+      "git_blob_sha": "407c3ff92322fa3d57917cadb7e24d622dbbb813"
+    },
+    "kernels_3_3.npy": {
+      "sha256": "da973f5540554aee1a31eca3b0e8986c01ee0ab1b52ad29208f39f2d60ac0a4d",
+      "bytes": 1928,
+      "git_blob_sha": "0b9c93b794e12c2dbce4ad9fa64206c3456e2005"
+    },
+    "kernels_5_5.npy": {
+      "sha256": "63905c11979f74ce7af03624f168539f987fdba9f7d0ef04767420acfe77d798",
+      "bytes": 628,
+      "git_blob_sha": "c2f0043294dd06adacb9c35ccaceb5119d90fadc"
+    }
+  },
+  "local_files": {
+    "LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "model.py": {
+      "sha256": "020192b318bfa828e48a535a954921082b563079cc6f42d1bba67bc5f9d50057",
+      "bytes": 6452
+    },
+    "kernels_3_3.npy": {
+      "sha256": "da973f5540554aee1a31eca3b0e8986c01ee0ab1b52ad29208f39f2d60ac0a4d",
+      "bytes": 1928
+    },
+    "kernels_5_5.npy": {
+      "sha256": "63905c11979f74ce7af03624f168539f987fdba9f7d0ef04767420acfe77d798",
+      "bytes": 628
+    },
+    "__init__.py": {
+      "sha256": "23d52e022d9d58f769ca02c7ade72f0a8d0a1fb6c26afbc5758ff3146efe40ca",
+      "bytes": 825
+    },
+    "README.md": {
+      "sha256": "364679a122e5d6c5f7c5a16cd54acf716fa4a4dc97dbe31a0bdec55b4e901168",
+      "bytes": 2558
+    }
+  },
+  "patches": [
+    "Prominent change notice in model.py",
+    "Load filter assets relative to __file__ using the actual underscore filenames",
+    "Set numpy.load allow_pickle=False explicitly",
+    "Use xavier_uniform_ and normal_ initialization APIs",
+    "Remove forward debug print",
+    "Set the existing two-class softmax dimension to 1",
+    "Add lazy deterministic CPU build_model wrapper without changing model state_dict keys",
+    "Expose existing pre-softmax logits for stable cross-entropy training; preserve forward probabilities and all state_dict keys",
+    "Normalize trailing source whitespace"
+  ],
+  "contract": {
+    "factory": "stego_r.sadbench_r.sepnet.build_model",
+    "upstream_class": "stego_r.sadbench_r.sepnet.model.model",
+    "input": "float NCHW, one grayscale channel",
+    "tested_input_shapes": [
+      [
+        1,
+        1,
+        32,
+        32
+      ],
+      [
+        1,
+        1,
+        64,
+        64
+      ],
+      [
+        1,
+        1,
+        256,
+        256
+      ]
+    ],
+    "normalization": "No normalization inside model; consuming runner must record pixel scaling.",
+    "output": "N x 2 softmax probabilities",
+    "class_order": "Caller must record label mapping; upstream repository has no training loader to establish it.",
+    "parameters": "Random initialization plus supplied SRM filter arrays",
+    "trained_checkpoint_included": false,
+    "training_output": "forward_logits returns N x 2 unnormalized logits"
+  },
+  "performance_claim": "Plumbing tests only until a documented training run or independently verified checkpoint is supplied.",
+  "validation": {
+    "kind": "synthetic_untrained_cpu_forward",
+    "date": "2026-12-03",
+    "python": "3.12.16",
+    "torch": "2.7.1+cpu",
+    "numpy": "2.3.5",
+    "input_shape": [
+      1,
+      1,
+      256,
+      256
+    ],
+    "output_shape": [
+      1,
+      2
+    ],
+    "parameters": 2871730,
+    "state_dict_key_count": 54,
+    "seed": 0,
+    "caller_cpu_rng_preserved": true,
+    "repeat_initialization_equal": true,
+    "finite_probabilities_sum_to_one": true,
+    "local_file_hashes_verified": true,
+    "detection_performance_measured": false,
+    "forward_equals_softmax_of_logits": true,
+    "extreme_logits_regression": {
+      "logits": [
+        40.0,
+        0.0
+      ],
+      "true_label": 1,
+      "cross_entropy": 40.0,
+      "bias_gradient": [
+        1.0,
+        -1.0
+      ]
+    },
+    "training_regression": {
+      "test": "test_extreme_logits_keep_training_gradient_and_uncapped_validation_loss",
+      "passed": true
+    },
+    "focused_test_result": {
+      "path": "tests/test_sadbench_r.py",
+      "tests_passed": 17,
+      "subtests_passed": 12
+    }
+  }
+}

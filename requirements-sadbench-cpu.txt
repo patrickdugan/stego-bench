@@ -1,0 +1,6 @@
+# Install torch from the CPU wheel index in a separate command:
+# python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1+cpu
+# The image path is separate from the sealed scorer and its model-free dependencies.
+numpy==2.2.6
+Pillow==11.2.1
+pytest==8.4.2

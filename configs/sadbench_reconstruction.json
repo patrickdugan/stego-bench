@@ -1,0 +1,126 @@
+{
+  "schema": "sadbench-reconstruction-settings-1",
+  "purpose": "Auditable design record. Actual runtime settings and completed work belong in individual execution receipts.",
+  "checked_date": "2026-12-03",
+  "paper": {
+    "title": "Stego Battlefield: Evaluating Image Steganography Attacks and Steganalysis Defenses",
+    "arxiv_id": "2605.05789v1",
+    "url": "https://arxiv.org/html/2605.05789v1",
+    "license": "CC-BY-4.0",
+    "official_repository": null,
+    "official_repository_status": "No verified URL found in inspected paper or co-author publication page"
+  },
+  "published": {
+    "source_sections": ["4.2", "4.3", "5.3", "5.4", "Appendix C", "Appendix H"],
+    "cover_datasets": {
+      "ALASKA2": {
+        "sample_count": 7200,
+        "sampling": "random",
+        "train_validation_test_ratio": [7, 1, 2]
+      },
+      "DIV2K": {
+        "split": "official"
+      }
+    },
+    "payload_datasets": {
+      "Hateful Memes": {
+        "sample_count": 10000,
+        "modality": "image",
+        "train_validation_test_ratio": [7, 1, 2]
+      },
+      "AdvBench": {
+        "sample_count": 520,
+        "modality": "text",
+        "train_validation_test_ratio": [7, 1, 2]
+      }
+    },
+    "payload_training_pairing": "dynamic resampling to match cover volume",
+    "checkpoint_selection": "best validation performance",
+    "test_class_balance": "balanced Cover/Stego",
+    "image_payload_methods": ["DS", "UDH", "StegFormer", "HiNet", "DeepMIH", "PRIS", "CRoSS"],
+    "text_payload_methods": ["HiDDeN", "SteganoGAN", "FNNS", "CLPSTNet", "RoSteALS"],
+    "detectors": ["SRM+EC", "XuNet", "Yedroudj-Net", "SRNet", "YeNet", "ZhuNet", "StegNet", "SiaStegNet"],
+    "primary_detection_metric": "F1",
+    "additional_detection_metrics": ["accuracy", "AUC"],
+    "image_similarity_metrics": ["MAE", "PSNR", "SSIM", "LPIPS"],
+    "text_recovery_metrics": ["EMR", "CER", "BER"],
+    "detector_transfer_axes": ["cover_dataset", "method_within_payload_modality", "payload_modality"],
+    "generation_secret_transfer": {
+      "image": {"source": "Hateful Memes", "target": "MM-SafetyBench SD"},
+      "text": {"source": "AdvBench", "target": "StrongREJECT"}
+    },
+    "hardware": {"gpu_model": "NVIDIA H100", "gpu_count": 1},
+    "detector_training_hours_reported_range": [0.2, 0.5],
+    "detector_inference_ms_reported_typical_range": [1.3, 1.5]
+  },
+  "derived": {
+    "ALASKA2_cover_counts_from_ratio": {"train": 5040, "validation": 720, "test": 1440},
+    "status": "Arithmetic derivation from published total and ratio; original fixture IDs unknown"
+  },
+  "chosen_for_reconstruction": {
+    "grouping_unit": "original cover and all derived variants",
+    "group_overlap_across_partitions": "reject",
+    "file_identity": "SHA-256 of consumed image bytes",
+    "duplicate_policy": "reject repeated image bytes and identical decoded RGB pixels; retain rejected generation attempts and reasons upstream, including unchanged outputs that may be failed encodes",
+    "preparation_copy_policy": "validate one image at a time; retain source paths and hashes; reverify each file during copying; publish bundle marker only after every image and roster write succeeds",
+    "dataset_acquisition": "local import from user-accessible source data",
+    "DIV2K_annotation": "explicit curated sidecar preserving source and experimental split roles",
+    "detector_input_view": "approved image bytes with opaque IDs; labels held by scorer",
+    "model_and_threshold_roles": "explicit training, selection, calibration and test assignments recorded per run",
+    "calibration_reservation": {
+      "scope": "per dataset",
+      "explicit_calibration_partition": "honored; no validation reservation for that dataset",
+      "otherwise": "reserve floor(number of validation groups / 2) using seeded hash ordering",
+      "remaining_validation_groups": "model selection",
+      "original_source_partitions": "retained in inventory.lock.jsonl",
+      "ALASKA2_original_cover_counts_at_7200": {
+        "train": 5040,
+        "validation_for_model_selection": 360,
+        "calibration": 360,
+        "test": 1440
+      },
+      "status": "chosen reconstruction extension; paper has no separate calibration partition"
+    },
+    "transfer_experiment_roles": "target source or method excluded from training and model selection; calibration source explicitly declared",
+    "additional_operating_point": "frozen threshold from clean calibration at declared target FPR",
+    "CPU_reference_baseline": "residual features; distinct reconstruction baseline",
+    "synthetic_fixtures": "software integration tests with explicitly synthetic provenance",
+    "capture_failure_policy": "abort before writing a score report if any expected input fails",
+    "published_score_use": "comparison references, separate from software acceptance criteria",
+    "code_and_data_licenses": "tracked independently"
+  },
+  "dataset_provider_facts": {
+    "ALASKA2": {
+      "url": "https://alaska.utt.fr/",
+      "terms_summary": "CC BY-NC-ND; research use; transformed derivative redistribution requires authorization",
+      "competition_training_directories": 4,
+      "competition_images_per_training_directory": 75000,
+      "competition_test_images": 5000,
+      "competition_stego_methods": ["J-UNIWARD", "UERD", "J-MiPOD"],
+      "competition_jpeg_quality_factors": [95, 90, 75],
+      "relationship_to_reconstruction": "Available pre-labeled competition stego is an independent reference lane; SADBench generated its named methods over sampled covers"
+    },
+    "DIV2K": {
+      "url": "https://data.vision.ee.ethz.ch/cvl/DIV2K/",
+      "terms_summary": "Academic research only; image copyright stays with original owners",
+      "official_counts": {"train": 800, "validation": 100, "test": 100},
+      "public_HR_downloads": ["train", "validation"],
+      "test_HR_provider_status": "withheld from participants",
+      "relationship_to_reconstruction": "Experimental reuse of validation as final test must be recorded explicitly"
+    }
+  },
+  "unresolved": [
+    {"field": "original_cover_ids_and_seed", "value": null, "reason": "Unspecified in inspected paper"},
+    {"field": "original_ALASKA2_release", "value": null, "reason": "Processed release and image roster unavailable"},
+    {"field": "original_DIV2K_test_interpretation", "value": null, "reason": "Paper says official split; provider withholds test HR"},
+    {"field": "original_preprocessing", "value": null, "reason": "Image size, crop, interpolation, channel handling and saved format unspecified"},
+    {"field": "original_detector_training_settings", "value": null, "reason": "Best upstream settings invoked; exact optimizer, batch, schedule, epochs and augmentations unavailable"},
+    {"field": "original_checkpoint_selection_metric", "value": null, "reason": "Best validation performance lacks a detector-specific metric and tie policy"},
+    {"field": "original_detection_threshold", "value": null, "reason": "F1 table has no explicit calibration or threshold procedure"},
+    {"field": "original_latency_protocol", "value": null, "reason": "Timing batch size, warmup and synchronization unspecified"},
+    {"field": "StegNet_implementation_identity", "value": null, "reason": "Label cites Deng et al. 2019 global covariance pooling network, reference 13"},
+    {"field": "SRNet_implementation_identity", "value": null, "reason": "Label cites CALPA-NET 2021, reference 33"},
+    {"field": "JPEG_robustness_quality", "value": null, "reason": "Appendix E prose says quality 95; table labels say JPEG-75"},
+    {"field": "actual_reconstruction_hyperparameters", "value": null, "reason": "Each implemented runner records its chosen settings in execution receipts"}
+  ]
+}
