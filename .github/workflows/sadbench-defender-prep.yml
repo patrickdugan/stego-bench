@@ -5,6 +5,9 @@ on:
       - 'src/stegobench/sadbench_defense.py'
       - 'src/stegobench/sadbench_redteam.py'
       - 'tests/test_sadbench_redteam.py'
+      - 'src/stegobench/sadbench_sequential.py'
+      - 'tests/test_sadbench_sequential.py'
+      - 'paper/sadbench_sequential_protocol.md'
       - 'paper/sadbench_redteam_protocol.md'
       - 'tests/test_sadbench_defense.py'
       - 'tests/test_sadbench_r.py'
@@ -57,12 +60,22 @@ jobs:
       - name: Install existing dependencies
         run: python -m pip install -e . pytest
       - name: Test control decisions and frozen capture audit
-        run: python -m pytest -q tests/test_sadbench_redteam.py
+        run: python -m pytest -q tests/test_sadbench_redteam.py tests/test_sadbench_sequential.py
       - name: Run deterministic control challenge twice
         run: |
           PYTHONHASHSEED=1 python -m stegobench.sadbench_redteam smoke --out output/sadbench_redteam
           PYTHONHASHSEED=42 python -m stegobench.sadbench_redteam smoke --out output/sadbench_redteam_repeat
           diff -r output/sadbench_redteam output/sadbench_redteam_repeat
+      - name: Run sequential control twice
+        run: |
+          PYTHONHASHSEED=1 python -m stegobench.sadbench_sequential smoke --out output/stego_seq
+          PYTHONHASHSEED=42 python -m stegobench.sadbench_sequential smoke --out output/stego_seq_repeat
+          diff -r output/stego_seq output/stego_seq_repeat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sadbench-sequential-control
+          path: output/stego_seq/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: sadbench-redteam-control
