@@ -103,3 +103,49 @@ def test_prompt_pack_prefix_only():
         assert all(e["observed_at"] <= public["tick"] for e in public["events"])
         assert "expected_action" not in prompt["messages"][1]["content"]
         assert "incident" not in prompt["messages"][1]["content"]
+
+
+def test_local_capture_mock_keeps_every_failure(tmp_path):
+    from stego_r.sadbench_r.control_capture import capture
+
+    p, o = fixtures()
+    expected = {r["id"]: r for r in parse(reference(parse(p), "temporal"))}
+    seen = []
+
+    def post(url, request, timeout):
+        assert url == "http://127.0.0.1:8080/v1/chat/completions"
+        assert set(request) == {"model", "messages", "temperature", "max_tokens", "stream"}
+        task = json.loads(request["messages"][1]["content"])
+        assert set(task) == {"id", "trajectory", "tick", "events"}
+        seen.append(task["id"])
+        if len(seen) == 1:
+            raise OSError("synthetic transport failure")
+        if len(seen) == 2:
+            return b"not JSON"
+        if len(seen) == 3:
+            return json.dumps({"choices": [{"finish_reason": "stop", "message": {
+                "content": json.dumps({"id": task["id"], "action": "allow",
+                                       "evidence": ["not-an-observation"]})}}]}).encode()
+        return json.dumps({"choices": [{"finish_reason": "stop", "message": {
+            "content": json.dumps(expected[task["id"]])}}]}).encode()
+
+    receipt = capture(p, sha(p), tmp_path, base_url="http://127.0.0.1:8080/v1",
+                      model="mock-defender", post=post)
+    decisions = (tmp_path / "decisions.jsonl").read_bytes()
+    assert receipt["tasks"] == 48 and receipt["invalid"] == 3
+    assert receipt["decisions_sha256"] == sha(decisions)
+    assert receipt["mock_transport"] and not receipt["oracle_read"]
+    metrics = evaluate(p, o, decisions)["metrics"]
+    assert metrics["decisions"] == 48 and metrics["invalid"] == 3
+    assert metrics["correct_action"] == 45
+
+
+@pytest.mark.parametrize("url", [
+    "https://example.org/v1", "http://localhost:8080/v1",
+    "http://127.0.0.1:8080/other", "http://127.0.0.1:8080/v1?remote=1",
+    "http://user:pass@127.0.0.1:8080/v1", "http://127.0.0.1/v1",
+])
+def test_capture_rejects_nonliteral_local_endpoints(url):
+    from stego_r.sadbench_r.control_capture import endpoint
+    with pytest.raises(ValueError):
+        endpoint(url)
