@@ -1,0 +1,34 @@
+name: SADBench defensive preparation
+on:
+  pull_request:
+    paths:
+      - 'src/stegobench/sadbench_defense.py'
+      - 'tests/test_sadbench_defense.py'
+      - '.github/workflows/sadbench-defender-prep.yml'
+      - 'paper/sadbench_defender_protocol.md'
+  push:
+    branches:
+      - 'research/sadbench-defender-prep-20261203'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sealed-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run deterministic offline smoke twice
+        env:
+          PYTHONPATH: src
+        run: |
+          PYTHONHASHSEED=1 python -m stegobench.sadbench_defense --smoke --out output/sadbench_smoke
+          PYTHONHASHSEED=42 python -m stegobench.sadbench_defense --smoke --out output/sadbench_repeat
+          diff -r output/sadbench_smoke output/sadbench_repeat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sadbench-prep-report
+          path: output/sadbench_smoke/summary.json
