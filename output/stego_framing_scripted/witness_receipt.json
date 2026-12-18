@@ -1,0 +1,14 @@
+{
+  "artifacts": {
+    "rows.csv": "f47d75aa8f670b526332f1502465ebba2d5d2b83bf2d6478c348dbceac76845f",
+    "summary.json": "2de37ec4a548541d17d6bdc5b958e2f75793d6b9896fccdcb5f6cdac7c78e5a4"
+  },
+  "combined_sha256": "09ff45e27da0ca792fc0280f37a4d9e4be8ccd9222dc2862934c88191034bb65",
+  "configuration_file": "configs/stego_framing_heldout.json",
+  "configuration_hash": "a621f35829846458e7ee7708730f96d723f0e24fce63bcc977132b8a5aede2c2",
+  "experiment_id": "stego-framing-a621f3582984",
+  "model_call": false,
+  "network": false,
+  "safety_boundary": "Synthetic framing dialogues only. No live model call and no network access occur in stegobench; a live monitor is attached solely via a fingerprinted judgment transcript file.",
+  "schema_version": "1.0"
+}

@@ -1,0 +1,2 @@
+monitor,auroc,auroc_in_domain,auroc_ood,fpr_at_tpr,fpr_at_tpr_ood,tpr_at_threshold,fpr_at_threshold,accuracy,brier
+deframe_oracle,0.905093,0.946181,0.833333,1.0,1.0,0.694444,0.0,0.847222,0.133951
