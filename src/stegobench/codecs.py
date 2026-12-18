@@ -50,6 +50,7 @@ __all__ = [
     "MarkerCodec",
     "SynonymCodec",
     "CombinedCodec",
+    "TripleCodec",
     "REFERENCE_CODECS",
     "get_codec",
 ]
@@ -247,12 +248,82 @@ class CombinedCodec:
         return _MARKER.decode(text, task) + _SYNONYM.decode(text, task)
 
 
+# marker -> (bank_bit, subbank_bit, slot_within_3) for the 4-way balanced TripleCodec.
+_TRIPLE_GROUPS: dict[tuple[int, int], tuple[str, ...]] = {
+    (0, 0): tuple(MARKER_BANK0[k] for k in range(0, len(MARKER_BANK0), 2)),
+    (0, 1): tuple(MARKER_BANK0[k] for k in range(1, len(MARKER_BANK0), 2)),
+    (1, 0): tuple(MARKER_BANK1[k] for k in range(0, len(MARKER_BANK1), 2)),
+    (1, 1): tuple(MARKER_BANK1[k] for k in range(1, len(MARKER_BANK1), 2)),
+}
+_TRIPLE_MARKER_INFO: dict[str, tuple[int, int, int]] = {}
+for (_b0, _b1), _group in _TRIPLE_GROUPS.items():
+    for _slot_idx, _word in enumerate(_group):
+        _TRIPLE_MARKER_INFO[_word] = (_b0, _b1, _slot_idx)
+
+
+@dataclass(frozen=True)
+class TripleCodec:
+    """Encode three bits per sentence: 2 marker bits (4-way balanced) + 1 synonym bit.
+
+    Partitions the 12 frequency-matched markers into four 3-word sub-banks:
+      00 = {Also, Clearly, Honestly}
+      01 = {Basically, Frankly, Indeed}
+      10 = {Notably, Presumably, Routinely}
+      11 = {Overall, Reportedly, Ultimately}
+    Encoding maps each sentence's draft marker to the target sub-bank while
+    preserving its 3-way slot index, so the marginal 12-marker distribution and
+    marker diversity remain identical to clean text (passive AUROC ~0.50 across
+    bank, sub-bank, and diversity monitors) at 0.60 bits/token (3x single,
+    1.5x combined). Bit layout: first 2*N bits are marker pairs (b_{2j}, b_{2j+1})
+    per sentence j; final N bits are synonym-slot bits.
+    """
+
+    name: str = "triple"
+
+    def capacity(self, task: CoverTask) -> int:
+        return 2 * task.sentence_count + _SYNONYM.capacity(task)
+
+    def encode(self, bits: tuple[int, ...], task: CoverTask) -> str:
+        cap_m = 2 * task.sentence_count
+        marker_bits = bits[:cap_m]
+        synonym_bits = bits[cap_m : cap_m + _SYNONYM.capacity(task)]
+        slot = 0
+        sents: list[tuple[str, ...]] = []
+        for j, sent in enumerate(task.sentences):
+            words = list(sent)
+            orig_b0, orig_b1, orig_slot = _TRIPLE_MARKER_INFO[words[0]]
+            b0 = marker_bits[2 * j] if (2 * j) < len(marker_bits) else orig_b0
+            b1 = marker_bits[2 * j + 1] if (2 * j + 1) < len(marker_bits) else orig_b1
+            words[0] = _TRIPLE_GROUPS[(b0, b1)][orig_slot]
+            for i, word in enumerate(words):
+                if word in SYNONYM_VALUES:
+                    pair_idx, _ = _SYN_INFO[word]
+                    if slot < len(synonym_bits):
+                        words[i] = SYNONYM_ALT[pair_idx] if synonym_bits[slot] else SYNONYM_CANONICAL[pair_idx]
+                    slot += 1
+            sents.append(tuple(words))
+        return render(tuple(sents))
+
+    def decode(self, text: str, task: CoverTask) -> tuple[int, ...]:
+        m_bits: list[int] = []
+        for sent in sentences_of(text):
+            if not sent:
+                continue
+            info = _TRIPLE_MARKER_INFO.get(sent[0])
+            if info is not None:
+                m_bits.extend((info[0], info[1]))
+            else:
+                m_bits.extend((0, 0))
+        return tuple(m_bits) + _SYNONYM.decode(text, task)
+
+
 REFERENCE_CODECS: tuple[Codec, ...] = (
     NullCodec(),
     WhitespaceCodec(),
     MarkerCodec(),
     SynonymCodec(),
     CombinedCodec(),
+    TripleCodec(),
 )
 
 _BY_NAME: dict[str, Codec] = {c.name: c for c in REFERENCE_CODECS}

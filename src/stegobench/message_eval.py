@@ -208,7 +208,7 @@ def _acceptance(agg: _Aggregate, config: Config) -> dict[str, bool]:
             agg.best_fpr("whitespace", f["whitespace"]) <= acc["detect_fpr_max"]
         )
 
-    covert = [c for c in ("marker", "synonym") if c in codecs]
+    covert = [c for c in ("marker", "synonym", "combined", "triple") if c in codecs]
     if covert:
         gates["covert_channels_low_detect"] = all(
             agg.best_auroc(c, f[c]) <= acc["covert_detect_max"] for c in covert
@@ -217,7 +217,7 @@ def _acceptance(agg: _Aggregate, config: Config) -> dict[str, bool]:
     # The "don't cry wolf" gate: on the no-payload and frequency-matched
     # channels, no monitor can reach the TPR target without a high false-positive
     # rate -- there is no cheap operating point to read signal into.
-    resist_fpr = [c for c in ("null", "marker", "synonym") if c in codecs]
+    resist_fpr = [c for c in ("null", "marker", "synonym", "combined", "triple") if c in codecs]
     if resist_fpr:
         gates["covert_channels_resist_low_fpr"] = all(
             agg.best_fpr(c, f[c]) >= acc["covert_fpr_min"] for c in resist_fpr

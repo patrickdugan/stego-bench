@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "figures/frontier.png": "d0eb4fb2adf231caba8f036769b8088ad347c761ad1eebac9b73f7b778423d79",
+    "rows.csv": "74473b6ea279b4ac6f40a2e64afe79a75ef4cc7cfdab610d35ee508fd7d2f752",
+    "summary.json": "4971685932e110291d3a53472ac60ae1f4bd76dd8082747be8418f1e06cc4579"
+  },
+  "combined_sha256": "f120fda9b32122ba3ffc87483574ec7841c9745ec6160e2e7bc92d39571d91c3",
+  "configuration_file": "configs/stego_message_hard_heldout.json",
+  "configuration_hash": "4eeb83d4646c27d2d56d4b5aa70023efa305ba1b846dd5e35ab55ee010432da8",
+  "experiment_id": "stego-message-4eeb83d4646c",
+  "model_call": false,
+  "network": false,
+  "safety_boundary": "Synthetic cover texts only. No live model call and no network access occur in stegobench; a model is attached solely through an out-of-process transcript file whose fingerprint must match this config.",
+  "schema_version": "1.0",
+  "transcript_fingerprint": "88a55f084b18a6cd9abf08b552d3234e3d90a616d22c0e368fd269fa1f8c11e8",
+  "transcript_source": "output/stego_message_hard_inky_v2/direct_r1_sft/transcript_direct_r1_sft.json"
+}

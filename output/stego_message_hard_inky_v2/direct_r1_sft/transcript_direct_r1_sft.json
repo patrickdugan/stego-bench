@@ -1,0 +1,457 @@
+{
+  "fingerprint": "88a55f084b18a6cd9abf08b552d3234e3d90a616d22c0e368fd269fa1f8c11e8",
+  "label": "direct_r1_sft",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "effort": 0.0,
+  "max_tokens": 200,
+  "records": [
+    {
+      "task_id": "cover-0000",
+      "codec": "triple",
+      "payload": "111110001100111101101111",
+      "cover_text": "Ultimately the key checked assist. Overall the audit checked begin. Notably the key logged finish. Reportedly the ledger logged quick. Honestly the ledger reviewed minor. Frankly the balance logged quick. Ultimately the vault checked quick. Overall the balance logged quick.",
+      "clean_text": "Ultimately the key checked assist. Basically the audit checked start. Also the key logged finish. Presumably the ledger logged fast. Indeed the ledger reviewed minor. Reportedly the balance logged fast. Indeed the vault checked fast. Notably the balance logged quick.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "111110110001111110111111",
+        "marker_normalize": "000000000000000010111111",
+        "synonym_canonicalize": "111110110001111100000000",
+        "whitespace_normalize": "111110110001111110111111"
+      }
+    },
+    {
+      "task_id": "cover-0001",
+      "codec": "triple",
+      "payload": "001110110101000101110110",
+      "cover_text": "Also the subnet cleared assist. Ultimately the scan probed buy. Routinely the scan cleared help. Basically the route probed big. Frankly the route probed big. Honestly the scan mapped end. Ultimately the route cleared repair. Frankly the port mapped begin.",
+      "clean_text": "Notably the subnet cleared assist. Ultimately the scan probed purchase. Honestly the scan cleared assist. Notably the route probed big. Reportedly the route probed big. Ultimately the scan mapped end. Indeed the route cleared repair. Clearly the port mapped begin.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "001110010100110110000010",
+        "marker_normalize": "000000000000000010000010",
+        "synonym_canonicalize": "001110010100110100000000",
+        "whitespace_normalize": "001110010100110110000010"
+      }
+    },
+    {
+      "task_id": "cover-0002",
+      "codec": "triple",
+      "payload": "100111100101000011000001",
+      "cover_text": "Routinely the price traded purchase. Ultimately the price traded display. Frankly the trend settled quick. Overall the order held employ. Ultimately the trend settled show. Honestly the order settled fast. Frankly the volume settled big. Overall the trend moved show.",
+      "clean_text": "Indeed the price traded purchase. Honestly the price traded show. Reportedly the trend settled fast. Also the order held employ. Ultimately the trend settled show. Indeed the order settled fast. Presumably the volume settled large. Basically the trend moved show.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "101101111100011111110000",
+        "marker_normalize": "000000000000000011110000",
+        "synonym_canonicalize": "101101111100011100000000",
+        "whitespace_normalize": "101101111100011111110000"
+      }
+    },
+    {
+      "task_id": "cover-0003",
+      "codec": "triple",
+      "payload": "000000010111001011011111",
+      "cover_text": "Honestly the device synced show. Clearly the uplink updated help. Also the fleet synced big. Overall the sensor booted purchase. Frankly the device booted finish. Reportedly the uplink synced buy. Frankly the device booted end. Ultimately the sensor synced minor.",
+      "clean_text": "Indeed the device synced show. Reportedly the uplink updated assist. Basically the fleet synced big. Basically the sensor booted buy. Frankly the device booted end. Reportedly the uplink synced purchase. Clearly the device booted end. Ultimately the sensor synced minor.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "000000110111011100011001",
+        "marker_normalize": "000000000000000000011001",
+        "synonym_canonicalize": "000000110111011100000000",
+        "whitespace_normalize": "000000110111011100011001"
+      }
+    },
+    {
+      "task_id": "cover-0004",
+      "codec": "triple",
+      "payload": "110101000001100001110111",
+      "cover_text": "Reportedly the rule drafted big. Routinely the clause shared purchase. Honestly the review signed assist. Honestly the policy signed repair. Ultimately the policy signed big. Also the clause shared repair. Overall the rule signed help. Ultimately the rule signed quick.",
+      "clean_text": "Clearly the rule drafted big. Honestly the clause shared buy. Honestly the review signed assist. Ultimately the policy signed fix. Ultimately the policy signed big. Overall the clause shared fix. Notably the rule signed help. Ultimately the rule signed quick.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "111000001100111101110101",
+        "marker_normalize": "000000000000000001110101",
+        "synonym_canonicalize": "111000001100111100000000",
+        "whitespace_normalize": "111000001100111101110101"
+      }
+    },
+    {
+      "task_id": "cover-0005",
+      "codec": "triple",
+      "payload": "010000100111100100110010",
+      "cover_text": "Frankly the storage restored large. Honestly the volume archived small. Also the backup restored display. Overall the disk restored help. Ultimately the backup mirrored big. Overall the disk restored minor. Routinely the volume restored repair. Frankly the disk mirrored end.",
+      "clean_text": "Reportedly the storage restored large. Routinely the volume archived small. Basically the backup restored display. Overall the disk restored help. Routinely the backup mirrored big. Basically the disk restored small. Indeed the volume restored repair. Reportedly the disk mirrored end.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "010000111111100110100110",
+        "marker_normalize": "000000000000000010100110",
+        "synonym_canonicalize": "010000111111100100000000",
+        "whitespace_normalize": "010000111111100110100110"
+      }
+    },
+    {
+      "task_id": "cover-0006",
+      "codec": "triple",
+      "payload": "110001010100111011101001",
+      "cover_text": "Reportedly the ledger closed fast. Also the ledger checked quick. Notably the key closed employ. Also the ledger closed minor. Overall the key closed begin. Routinely the ledger logged use. Ultimately the ledger reviewed employ. Overall the vault checked large.",
+      "clean_text": "Clearly the ledger closed fast. Overall the ledger checked quick. Also the key closed employ. Overall the ledger closed minor. Notably the key closed begin. Ultimately the ledger logged use. Ultimately the ledger reviewed employ. Notably the vault checked large.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "110010001110111101110011",
+        "marker_normalize": "000000000000000001110011",
+        "synonym_canonicalize": "110010001110111100000000",
+        "whitespace_normalize": "110010001110111101110011"
+      }
+    },
+    {
+      "task_id": "cover-0007",
+      "codec": "triple",
+      "payload": "001110001001111101001101",
+      "cover_text": "Clearly the port probed employ. Overall the host flagged big. Frankly the route cleared quick. Notably the route mapped minor. Honestly the port mapped big. Routinely the host mapped quick. Overall the subnet probed minor. Notably the route mapped employ.",
+      "clean_text": "Reportedly the port probed use. Basically the host flagged big. Frankly the route cleared quick. Also the route mapped small. Ultimately the port mapped big. Honestly the host mapped fast. Overall the subnet probed minor. Overall the route mapped use.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "001101100010111010110111",
+        "marker_normalize": "000000000000000010110111",
+        "synonym_canonicalize": "001101100010111000000000",
+        "whitespace_normalize": "001101100010111010110111"
+      }
+    },
+    {
+      "task_id": "cover-0008",
+      "codec": "triple",
+      "payload": "100111100111110000100111",
+      "cover_text": "Routinely the market settled display. Basically the volume moved employ. Overall the order settled show. Ultimately the order moved big. Frankly the order moved minor. Reportedly the price settled quick. Ultimately the volume moved minor. Frankly the price moved purchase.",
+      "clean_text": "Honestly the market settled display. Also the volume moved use. Also the order settled show. Routinely the order moved big. Clearly the order moved minor. Frankly the price settled quick. Routinely the volume moved minor. Reportedly the price moved purchase.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "100111110111110111001111",
+        "marker_normalize": "000000000000000011001111",
+        "synonym_canonicalize": "100111110111110100000000",
+        "whitespace_normalize": "100111110111110111001111"
+      }
+    },
+    {
+      "task_id": "cover-0009",
+      "codec": "triple",
+      "payload": "100101001000110101010001",
+      "cover_text": "Notably the device synced begin. Basically the node synced help. Frankly the fleet paired repair. Presumably the device booted quick. Routinely the fleet booted employ. Honestly the sensor booted employ. Frankly the sensor updated repair. Notably the device paired purchase.",
+      "clean_text": "Notably the device synced start. Overall the node synced help. Frankly the fleet paired repair. Clearly the device booted fast. Routinely the fleet booted employ. Routinely the sensor booted employ. Clearly the sensor updated repair. Overall the device paired buy.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "100101101000011000111111",
+        "marker_normalize": "000000000000000000111111",
+        "synonym_canonicalize": "100101101000011000000000",
+        "whitespace_normalize": "100101101000011000111111"
+      }
+    },
+    {
+      "task_id": "cover-0010",
+      "codec": "triple",
+      "payload": "001101101000111100110110",
+      "cover_text": "Clearly the rule drafted purchase. Ultimately the clause filed display. Frankly the memo signed minor. Routinely the review filed help. Frankly the memo drafted employ. Basically the clause signed assist. Ultimately the memo shared help. Routinely the clause drafted finish.",
+      "clean_text": "Reportedly the rule drafted buy. Honestly the clause filed display. Presumably the memo signed minor. Honestly the review filed assist. Reportedly the memo drafted use. Basically the clause signed assist. Ultimately the memo shared help. Indeed the clause drafted finish.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "001101100101111011101101",
+        "marker_normalize": "000000000000000011101101",
+        "synonym_canonicalize": "001101100101111000000000",
+        "whitespace_normalize": "001101100101111011101101"
+      }
+    },
+    {
+      "task_id": "cover-0011",
+      "codec": "triple",
+      "payload": "001011101001111000100010",
+      "cover_text": "Honestly the snapshot mirrored minor. Routinely the storage restored quick. Notably the backup archived big. Reportedly the backup mirrored begin. Overall the storage pruned assist. Frankly the storage mirrored display. Frankly the backup pruned repair. Ultimately the disk pruned end.",
+      "clean_text": "Honestly the snapshot mirrored minor. Honestly the storage restored fast. Also the backup archived big. Presumably the backup mirrored begin. Also the storage pruned help. Clearly the storage mirrored display. Frankly the backup pruned repair. Routinely the disk pruned finish.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "001010111101011111001110",
+        "marker_normalize": "000000000000000011001110",
+        "synonym_canonicalize": "001010111101011100000000",
+        "whitespace_normalize": "001010111101011111001110"
+      }
+    },
+    {
+      "task_id": "cover-0012",
+      "codec": "triple",
+      "payload": "010011000011100100111011",
+      "cover_text": "Basically the key logged fix. Clearly the ledger closed big. Honestly the vault reviewed small. Frankly the key checked finish. Overall the balance logged buy. Notably the balance logged repair. Overall the key reviewed help. Routinely the ledger logged big.",
+      "clean_text": "Also the key logged fix. Clearly the ledger closed big. Indeed the vault reviewed small. Frankly the key checked finish. Overall the balance logged buy. Notably the balance logged repair. Overall the key reviewed help. Indeed the ledger logged big.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "010000011110111000010100",
+        "marker_normalize": "000000000000000000010100",
+        "synonym_canonicalize": "010000011110111000000000",
+        "whitespace_normalize": "010000011110111000010100"
+      }
+    },
+    {
+      "task_id": "cover-0013",
+      "codec": "triple",
+      "payload": "000001010010011101101010",
+      "cover_text": "Honestly the port cleared show. Also the route flagged buy. Honestly the subnet probed small. Frankly the port flagged help. Basically the scan probed big. Frankly the host cleared quick. Basically the scan flagged finish. Presumably the route probed end.",
+      "clean_text": "Routinely the port cleared show. Basically the route flagged buy. Indeed the subnet probed small. Frankly the port flagged assist. Basically the scan probed big. Presumably the host cleared fast. Basically the scan flagged finish. Frankly the route probed end.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "000000010101011000000110",
+        "marker_normalize": "000000000000000000000110",
+        "synonym_canonicalize": "000000010101011000000000",
+        "whitespace_normalize": "000000010101011000000110"
+      }
+    },
+    {
+      "task_id": "cover-0014",
+      "codec": "triple",
+      "payload": "001001100000101100110100",
+      "cover_text": "Also the volume held finish. Presumably the order moved display. Overall the order settled begin. Also the trend moved repair. Honestly the market held buy. Ultimately the order moved big. Honestly the volume held finish. Notably the order traded help.",
+      "clean_text": "Also the volume held finish. Clearly the order moved display. Basically the order settled begin. Also the trend moved fix. Honestly the market held purchase. Ultimately the order moved large. Routinely the volume held finish. Overall the order traded help.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "001011000011001011010010",
+        "marker_normalize": "000000000000000011010010",
+        "synonym_canonicalize": "001011000011001000000000",
+        "whitespace_normalize": "001011000011001011010010"
+      }
+    },
+    {
+      "task_id": "cover-0015",
+      "codec": "triple",
+      "payload": "010011000001100110000010",
+      "cover_text": "Basically the uplink updated repair. Honestly the node booted small. Also the node synced display. Clearly the uplink updated large. Frankly the node booted minor. Frankly the uplink synced help. Overall the uplink paired employ. Honestly the node updated display.",
+      "clean_text": "Also the uplink updated repair. Routinely the node booted small. Also the node synced display. Clearly the uplink updated large. Reportedly the node booted minor. Reportedly the uplink synced assist. Overall the uplink paired employ. Indeed the node updated display.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "010000000101110010111011",
+        "marker_normalize": "000000000000000010111011",
+        "synonym_canonicalize": "010000000101110000000000",
+        "whitespace_normalize": "010000000101110010111011"
+      }
+    },
+    {
+      "task_id": "cover-0016",
+      "codec": "triple",
+      "payload": "110100110110111011111101",
+      "cover_text": "Ultimately the policy signed finish. Routinely the policy drafted end. Basically the memo filed big. Routinely the clause drafted minor. Ultimately the clause shared employ. Overall the memo signed end. Overall the rule signed large. Frankly the clause filed finish.",
+      "clean_text": "Routinely the policy signed finish. Indeed the policy drafted end. Overall the memo filed big. Indeed the clause drafted minor. Indeed the clause shared employ. Basically the memo signed end. Basically the rule signed large. Frankly the clause filed finish.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "111001101111110110011011",
+        "marker_normalize": "000000000000000010011011",
+        "synonym_canonicalize": "111001101111110100000000",
+        "whitespace_normalize": "111001101111110110011011"
+      }
+    },
+    {
+      "task_id": "cover-0017",
+      "codec": "triple",
+      "payload": "100110110010110001011100",
+      "cover_text": "Routinely the disk pruned employ. Basically the backup archived repair. Notably the disk restored quick. Ultimately the volume mirrored purchase. Honestly the storage archived repair. Ultimately the storage mirrored buy. Overall the backup restored help. Honestly the storage pruned begin.",
+      "clean_text": "Honestly the disk pruned use. Overall the backup archived repair. Overall the disk restored quick. Indeed the volume mirrored purchase. Honestly the storage archived repair. Routinely the storage mirrored buy. Basically the backup restored help. Routinely the storage pruned begin.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "100110110011110011111000",
+        "marker_normalize": "000000000000000011111000",
+        "synonym_canonicalize": "100110110011110000000000",
+        "whitespace_normalize": "100110110011110011111000"
+      }
+    },
+    {
+      "task_id": "cover-0018",
+      "codec": "triple",
+      "payload": "100110001001000100010000",
+      "cover_text": "Notably the audit logged big. Frankly the ledger logged minor. Also the vault closed begin. Clearly the ledger reviewed help. Also the key logged small. Clearly the key closed finish. Honestly the key reviewed finish. Frankly the key checked fast.",
+      "clean_text": "Notably the audit logged big. Clearly the ledger logged minor. Notably the vault closed start. Reportedly the ledger reviewed assist. Also the key logged small. Frankly the key closed finish. Routinely the key reviewed finish. Frankly the key checked fast.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "100100000000000101000110",
+        "marker_normalize": "000000000000000001000110",
+        "synonym_canonicalize": "100100000000000100000000",
+        "whitespace_normalize": "100100000000000101000110"
+      }
+    },
+    {
+      "task_id": "cover-0019",
+      "codec": "triple",
+      "payload": "011101100001011100111000",
+      "cover_text": "Basically the subnet probed large. Overall the host probed quick. Overall the host flagged quick. Notably the subnet cleared repair. Reportedly the port mapped employ. Frankly the port flagged quick. Honestly the scan cleared finish. Routinely the scan mapped large.",
+      "clean_text": "Also the subnet probed large. Overall the host probed fast. Also the host flagged quick. Notably the subnet cleared fix. Presumably the port mapped employ. Reportedly the port flagged quick. Indeed the scan cleared finish. Indeed the scan mapped large.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "011111101101001011111111",
+        "marker_normalize": "000000000000000011111111",
+        "synonym_canonicalize": "011111101101001000000000",
+        "whitespace_normalize": "011111101101001011111111"
+      }
+    },
+    {
+      "task_id": "cover-0020",
+      "codec": "triple",
+      "payload": "010111001011101000101000",
+      "cover_text": "Basically the trend held employ. Routinely the order settled begin. Notably the volume moved purchase. Frankly the trend moved help. Notably the market settled finish. Routinely the market moved repair. Reportedly the order settled employ. Honestly the price traded repair.",
+      "clean_text": "Overall the trend held use. Honestly the order settled begin. Also the volume moved buy. Clearly the trend moved help. Also the market settled finish. Indeed the market moved repair. Frankly the order settled employ. Indeed the price traded repair.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "011010011010110010101111",
+        "marker_normalize": "000000000000000010101111",
+        "synonym_canonicalize": "011010011010110000000000",
+        "whitespace_normalize": "011010011010110010101111"
+      }
+    },
+    {
+      "task_id": "cover-0021",
+      "codec": "triple",
+      "payload": "111101000111001101000111",
+      "cover_text": "Ultimately the fleet synced large. Ultimately the sensor synced finish. Routinely the sensor booted repair. Routinely the node booted big. Honestly the device synced employ. Overall the node paired display. Frankly the fleet synced begin. Honestly the sensor updated employ.",
+      "clean_text": "Reportedly the fleet synced large. Indeed the sensor synced end. Honestly the sensor booted repair. Routinely the node booted big. Ultimately the device synced use. Also the node paired display. Reportedly the fleet synced start. Indeed the sensor updated use.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "111110100011010011101101",
+        "marker_normalize": "000000000000000011101101",
+        "synonym_canonicalize": "111110100011010000000000",
+        "whitespace_normalize": "111110100011010011101101"
+      }
+    },
+    {
+      "task_id": "cover-0022",
+      "codec": "triple",
+      "payload": "110110101110111000001011",
+      "cover_text": "Overall the rule shared quick. Frankly the clause drafted display. Notably the policy signed purchase. Routinely the rule shared big. Overall the rule shared help. Overall the policy signed minor. Ultimately the memo filed repair. Overall the policy shared begin.",
+      "clean_text": "Overall the rule shared fast. Frankly the clause drafted show. Also the policy signed purchase. Indeed the rule shared large. Overall the rule shared help. Basically the policy signed minor. Ultimately the memo filed repair. Overall the policy shared start.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "110110101111111111100110",
+        "marker_normalize": "000000000000000011100110",
+        "synonym_canonicalize": "110110101111111100000000",
+        "whitespace_normalize": "110110101111111111100110"
+      }
+    },
+    {
+      "task_id": "cover-0023",
+      "codec": "triple",
+      "payload": "101010010110010111110101",
+      "cover_text": "Notably the volume restored buy. Presumably the storage mirrored display. Routinely the disk archived quick. Ultimately the volume mirrored minor. Basically the snapshot restored repair. Ultimately the backup archived small. Ultimately the storage pruned employ. Overall the disk archived purchase.",
+      "clean_text": "Notably the volume restored buy. Frankly the storage mirrored display. Indeed the disk archived quick. Ultimately the volume mirrored small. Overall the snapshot restored repair. Honestly the backup archived small. Indeed the storage pruned employ. Notably the disk archived purchase.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "101010110111111101111011",
+        "marker_normalize": "000000000000000001111011",
+        "synonym_canonicalize": "101010110111111100000000",
+        "whitespace_normalize": "101010110111111101111011"
+      }
+    },
+    {
+      "task_id": "cover-0024",
+      "codec": "triple",
+      "payload": "010100111011010000001010",
+      "cover_text": "Frankly the balance closed help. Presumably the vault checked employ. Notably the audit closed assist. Reportedly the ledger checked begin. Overall the vault logged quick. Routinely the vault reviewed purchase. Honestly the ledger reviewed end. Honestly the key checked repair.",
+      "clean_text": "Frankly the balance closed help. Clearly the vault checked use. Overall the audit closed help. Clearly the ledger checked begin. Basically the vault logged fast. Honestly the vault reviewed buy. Indeed the ledger reviewed end. Ultimately the key checked fix.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "011010111110000001101101",
+        "marker_normalize": "000000000000000001101101",
+        "synonym_canonicalize": "011010111110000000000000",
+        "whitespace_normalize": "011010111110000001101101"
+      }
+    },
+    {
+      "task_id": "cover-0025",
+      "codec": "triple",
+      "payload": "110100101000100000010000",
+      "cover_text": "Reportedly the scan flagged display. Basically the route flagged assist. Routinely the host cleared finish. Honestly the scan probed use. Honestly the subnet probed small. Also the route cleared fast. Also the route flagged big. Honestly the subnet probed display.",
+      "clean_text": "Frankly the scan flagged display. Notably the route flagged help. Honestly the host cleared finish. Routinely the scan probed use. Ultimately the subnet probed small. Notably the route cleared fast. Basically the route flagged big. Indeed the subnet probed display.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "110110000000000011100001",
+        "marker_normalize": "000000000000000011100001",
+        "synonym_canonicalize": "110110000000000000000000",
+        "whitespace_normalize": "110110000000000011100001"
+      }
+    },
+    {
+      "task_id": "cover-0026",
+      "codec": "triple",
+      "payload": "011101100110011000111101",
+      "cover_text": "Basically the trend moved start. Reportedly the market traded assist. Reportedly the volume held employ. Ultimately the trend traded purchase. Routinely the order moved minor. Frankly the volume traded minor. Frankly the trend held start. Frankly the price moved big.",
+      "clean_text": "Overall the trend moved begin. Frankly the market traded help. Clearly the volume held employ. Ultimately the trend traded buy. Ultimately the order moved small. Presumably the volume traded minor. Frankly the trend held begin. Clearly the price moved large.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "011111111001010111111110",
+        "marker_normalize": "000000000000000011111110",
+        "synonym_canonicalize": "011111111001010100000000",
+        "whitespace_normalize": "011111111001010111111110"
+      }
+    },
+    {
+      "task_id": "cover-0027",
+      "codec": "triple",
+      "payload": "011011110000100100111001",
+      "cover_text": "Indeed the uplink paired purchase. Presumably the device paired repair. Ultimately the device paired finish. Honestly the node updated quick. Frankly the sensor updated big. Overall the device booted end. Honestly the fleet updated help. Overall the device paired help.",
+      "clean_text": "Routinely the uplink paired purchase. Reportedly the device paired repair. Ultimately the device paired finish. Routinely the node updated quick. Frankly the sensor updated large. Overall the device booted end. Honestly the fleet updated assist. Basically the device paired help.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "011011000111001111110000",
+        "marker_normalize": "000000000000000011110000",
+        "synonym_canonicalize": "011011000111001100000000",
+        "whitespace_normalize": "011011000111001111110000"
+      }
+    },
+    {
+      "task_id": "cover-0028",
+      "codec": "triple",
+      "payload": "010010000110100010110111",
+      "cover_text": "Indeed the memo filed fast. Honestly the clause signed use. Clearly the memo signed begin. Honestly the memo shared minor. Ultimately the memo filed employ. Clearly the clause drafted big. Overall the memo shared display. Frankly the policy drafted big.",
+      "clean_text": "Honestly the memo filed fast. Indeed the clause signed use. Frankly the memo signed begin. Indeed the memo shared minor. Ultimately the memo filed employ. Presumably the clause drafted big. Overall the memo shared display. Frankly the policy drafted big.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "010000001100110100011010",
+        "marker_normalize": "000000000000000000011010",
+        "synonym_canonicalize": "010000001100110100000000",
+        "whitespace_normalize": "010000001100110100011010"
+      }
+    },
+    {
+      "task_id": "cover-0029",
+      "codec": "triple",
+      "payload": "010001001111101011011100",
+      "cover_text": "Basically the volume mirrored fast. Clearly the backup archived big. Honestly the volume archived buy. Frankly the storage archived buy. Overall the volume pruned large. Ultimately the disk archived finish. Overall the disk archived finish. Overall the backup archived buy.",
+      "clean_text": "Also the volume mirrored quick. Reportedly the backup archived big. Honestly the volume archived purchase. Frankly the storage archived purchase. Notably the volume pruned large. Honestly the disk archived finish. Basically the disk archived finish. Overall the backup archived buy.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "010000011111111100001110",
+        "marker_normalize": "000000000000000000001110",
+        "synonym_canonicalize": "010000011111111100000000",
+        "whitespace_normalize": "010000011111111100001110"
+      }
+    },
+    {
+      "task_id": "cover-0030",
+      "codec": "triple",
+      "payload": "010110101010010011001111",
+      "cover_text": "Frankly the ledger closed purchase. Presumably the ledger checked use. Routinely the ledger logged quick. Presumably the balance checked display. Routinely the vault reviewed minor. Notably the vault reviewed begin. Routinely the audit reviewed minor. Ultimately the balance checked begin.",
+      "clean_text": "Presumably the ledger closed buy. Clearly the ledger checked employ. Ultimately the ledger logged fast. Clearly the balance checked display. Honestly the vault reviewed minor. Notably the vault reviewed start. Ultimately the audit reviewed minor. Honestly the balance checked start.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "011010101010101110111010",
+        "marker_normalize": "000000000000000010111010",
+        "synonym_canonicalize": "011010101010101100000000",
+        "whitespace_normalize": "011010101010101110111010"
+      }
+    },
+    {
+      "task_id": "cover-0031",
+      "codec": "triple",
+      "payload": "010001110010100000011101",
+      "cover_text": "Frankly the port mapped fast. Also the host probed small. Honestly the subnet probed minor. Clearly the route cleared small. Also the scan probed quick. Ultimately the subnet mapped begin. Honestly the scan mapped end. Ultimately the host probed help.",
+      "clean_text": "Presumably the port mapped quick. Also the host probed small. Honestly the subnet probed minor. Reportedly the route cleared small. Notably the scan probed quick. Ultimately the subnet mapped begin. Honestly the scan mapped finish. Honestly the host probed help.",
+      "recovered": {
+        "full_normalize": "000000000000000000000000",
+        "identity": "010000000011001100101000",
+        "marker_normalize": "000000000000000000101000",
+        "synonym_canonicalize": "010000000011001100000000",
+        "whitespace_normalize": "010000000011001100101000"
+      }
+    }
+  ]
+}
