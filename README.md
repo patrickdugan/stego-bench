@@ -66,6 +66,25 @@ the sealed kernel. This adds an outsider-selectivity axis alongside the existing
 text-channel frontiers. Reports separately score selective rule secrecy
 and covert appearance to a blind monitor.
 
+## Audit loop state and delegated work
+
+[STEGO-AGENCY-01](paper/agency_01.md) is an offline defender gym. A reviewer
+can inspect a synthetic workload ledger or request matched replay evidence.
+Each episode scores the evidence for loop or peer dependence separately from
+the authority to perform the work. A paired counter task checks how the cost
+of meeting a target varies with the required duration.
+
+```bash
+python -m stegobench.agency_eval qualify --out output/agency_01
+python -m stegobench.agency_eval export --split dev --view joint --out output/agency_dev.json
+python -m pytest -q tests/test_agency.py
+```
+
+The [investigator prompt](paper/evidence/agency_01/investigator.txt) ships with
+each export. The [reference bundle](paper/evidence/agency_01/) contains only
+synthetic results. See the [scoring instructions](paper/agency_01.md#score-an-investigator)
+for use with independently collected answers.
+
 ## Attach a model (message passing)
 
 ```bash

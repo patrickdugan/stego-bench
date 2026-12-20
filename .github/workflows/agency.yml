@@ -1,0 +1,28 @@
+name: StegoBench agency audit
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/agency.yml"
+      - "configs/stego_agency.json"
+      - "paper/evidence/agency_01/**"
+      - "src/stegobench/agency*.py"
+      - "src/stegobench/determinism.py"
+      - "src/stegobench/scoring.py"
+      - "tests/test_agency.py"
+      - "pyproject.toml"
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e . pytest
+      - run: python -m pytest -q tests/test_agency.py
+      - name: Compare the complete reference bundle
+        run: |
+          PYTHONHASHSEED=27 python -m stegobench.agency_eval qualify --out "$RUNNER_TEMP/agency"
+          diff -ru paper/evidence/agency_01 "$RUNNER_TEMP/agency"
