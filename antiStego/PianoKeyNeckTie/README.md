@@ -6,6 +6,8 @@ If correct reasoning uses nearly every distinguishable state at a loop boundary,
 
 [Proofs and hypotheses](PROOFS.md) · [Lean source](PianoKeyNeckTie.lean) · [Exact checks](audit.py) · [Receipt](receipt.json) · [Upstream trained cells](https://github.com/MoralityLabAI/Compactification-Theory/blob/f4a0fed9c39d06769859bd4dba3dae5031f39f8b/research/bpd_continuation_audits/PILOT.md)
 
+**[Third study on task-conditioned decisions](conditioned/README.md)** · After removing the original cache, we gave both members of each pair the same cue. A cue contradicting the task exposed five differences in the next answer across 192 comparisons. All earlier binary answers agreed. The study proves the minimum score precision that resolves those five cases under a fixed rounding rule.
+
 **[Second study with a jointly trained looped transformer](gain/README.md)** · A controlled change in an irrelevant input left the binary answers identical in all 32 cache-only pairs. Full scores separated every pair. Bounds on the best achievable gain show why the proposed uniform error argument cannot exclude residual differences on this domain.
 
 **[Matched training result](CONTROL.md)** · With perfect task scores, 24 of 32 cells with randomly initialized, ungraded outputs kept at least one same-task state difference indefinitely. The canonical training control and both zero-start arms lost every difference in one update. The distinction had no effect on the task answers.
