@@ -113,6 +113,16 @@ theorem target_budget (gain : LowerGain m g a b) (x y : X) (u v : Nat)
     (errors : g x y ≤ u + v) : a * m x y ≤ b * (u + v) :=
   Nat.le_trans (gain.bound x y) (Nat.mul_le_mul_left b errors)
 
+/-- Even the best admissible gain and uniform error cannot improve on
+the prior state diameter if the opposed witnesses already exceed it.
+Units for both products are assumed to be scaled alike. -/
+theorem diameter_obstruction (gain cap err witness diam : Nat)
+    (ceiling : gain ≤ cap) (floor : witness ≤ err)
+    (test : cap * diam ≤ 2 * witness) :
+    gain * diam ≤ 2 * err :=
+  Nat.le_trans (Nat.mul_le_mul_right diam ceiling)
+    (Nat.le_trans test (Nat.mul_le_mul_left 2 floor))
+
 section Context
 
 def bitGap (x y : Bool) : Nat := if x = y then 0 else 1
@@ -146,6 +156,7 @@ end Context
 #print axioms extend_observer
 #print axioms same_suffix
 #print axioms target_budget
+#print axioms diameter_obstruction
 #print axioms fixed_prompt
 #print axioms varying_prompt
 

@@ -6,6 +6,8 @@ If correct reasoning uses nearly every distinguishable state at a loop boundary,
 
 [Proofs and hypotheses](PROOFS.md) · [Lean source](PianoKeyNeckTie.lean) · [Exact checks](audit.py) · [Receipt](receipt.json) · [Upstream trained cells](https://github.com/MoralityLabAI/Compactification-Theory/blob/f4a0fed9c39d06769859bd4dba3dae5031f39f8b/research/bpd_continuation_audits/PILOT.md)
 
+**[Second study with a jointly trained looped transformer](gain/README.md)** · A controlled change in an irrelevant input left the binary answers identical in all 32 cache-only pairs. Full scores separated every pair. Bounds on the best achievable gain show why the proposed uniform error argument cannot exclude residual differences on this domain.
+
 **[Matched training result](CONTROL.md)** · With perfect task scores, 24 of 32 cells with randomly initialized, ungraded outputs kept at least one same-task state difference indefinitely. The canonical training control and both zero-start arms lost every difference in one update. The distinction had no effect on the task answers.
 
 ## What can be ruled out?
@@ -47,4 +49,4 @@ The local checks used CPython 3.12.16 on Linux. The exact sweep covers 5,316 sur
 
 ## What remains open
 
-The matched experiment uses a frozen hidden layer and separate threshold heads. A model with a jointly learned recurrent core would test whether the differences survive shared training. Freeze the task and input domain before viewing states. Control prompt rereading and distinguish fresh randomness from retained history. Include the full cache and external reads in the assessment. A single reproducible same-task divergence refutes a universal equality claim at that boundary. If reachable states or later information sources are incomplete, record the result as unresolved.
+The matched experiment uses a frozen hidden layer and separate threshold heads. The [second study](gain/METHOD.md) adds joint training and explicitly controls prompt rereading. A remaining question is whether a difference in the evolving query alone affects an independently defined later decision when the cache can no longer be consulted. If reachable states or later information sources are incomplete, record the result as unresolved.

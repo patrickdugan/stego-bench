@@ -30,7 +30,7 @@ jobs:
           sha256sum -c SHA256SUMS
           python3 -B -S -m unittest -v
           python3 -I -B audit.py | cmp - receipt.json
-          (cd gain && sha256sum -c SHA256SUMS && python3 -B -S -m unittest -v)
+          (cd gain && sha256sum -c SHA256SUMS && python3 -B -S -m unittest -v && python3 -B -S certify.py | cmp - certificate.json)
       - name: Compile proof with Lean 4.35.0
         run: |
           set -euo pipefail
