@@ -1,0 +1,1021 @@
+{
+  "histogram_of_required_traces": {
+    "000": 4,
+    "001": 4,
+    "011": 4,
+    "111": 4
+  },
+  "scope": "fully supervised finite task, logical state bits, synthetic CPU",
+  "seeds": [
+    {
+      "by_width": {
+        "1": {
+          "full": {
+            "joint_hits": 1,
+            "live_bits": 4,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 1,
+            "live_bits": 1,
+            "trials": 3
+          }
+        },
+        "2": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 8,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 2,
+            "trials": 3
+          }
+        },
+        "3": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 12,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 3,
+            "trials": 3
+          }
+        },
+        "4": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 16,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 4,
+            "trials": 3
+          }
+        }
+      },
+      "epochs": 5,
+      "int32_bytes": 980,
+      "last_epoch_updates": 0,
+      "nonzero_input_entries": 96,
+      "seed": 0,
+      "table_rows_correct": 16,
+      "transitions_and_readout": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "weights_sha256": "b1915419c4fc677661523345add7da5ab1ebf64623ecb5b1237f806f475fcc7d"
+    },
+    {
+      "by_width": {
+        "1": {
+          "full": {
+            "joint_hits": 1,
+            "live_bits": 4,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 1,
+            "live_bits": 1,
+            "trials": 3
+          }
+        },
+        "2": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 8,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 2,
+            "trials": 3
+          }
+        },
+        "3": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 12,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 3,
+            "trials": 3
+          }
+        },
+        "4": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 16,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 4,
+            "trials": 3
+          }
+        }
+      },
+      "epochs": 3,
+      "int32_bytes": 980,
+      "last_epoch_updates": 0,
+      "nonzero_input_entries": 96,
+      "seed": 1,
+      "table_rows_correct": 16,
+      "transitions_and_readout": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "weights_sha256": "e1ded75dd98193720550afd89d9e087565429ec7bfdd728eb9646ce87150173a"
+    },
+    {
+      "by_width": {
+        "1": {
+          "full": {
+            "joint_hits": 1,
+            "live_bits": 4,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 1,
+            "live_bits": 1,
+            "trials": 3
+          }
+        },
+        "2": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 8,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 2,
+            "trials": 3
+          }
+        },
+        "3": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 12,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 3,
+            "trials": 3
+          }
+        },
+        "4": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 16,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 4,
+            "trials": 3
+          }
+        }
+      },
+      "epochs": 6,
+      "int32_bytes": 980,
+      "last_epoch_updates": 0,
+      "nonzero_input_entries": 96,
+      "seed": 2,
+      "table_rows_correct": 16,
+      "transitions_and_readout": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "weights_sha256": "4f8d14ed809f4a5267090d0dcdc82a066252c87fea3734cda89d7192550d68d2"
+    },
+    {
+      "by_width": {
+        "1": {
+          "full": {
+            "joint_hits": 1,
+            "live_bits": 4,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 1,
+            "live_bits": 1,
+            "trials": 3
+          }
+        },
+        "2": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 8,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 2,
+            "trials": 3
+          }
+        },
+        "3": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 12,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 3,
+            "trials": 3
+          }
+        },
+        "4": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 16,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 4,
+            "trials": 3
+          }
+        }
+      },
+      "epochs": 5,
+      "int32_bytes": 980,
+      "last_epoch_updates": 0,
+      "nonzero_input_entries": 96,
+      "seed": 3,
+      "table_rows_correct": 16,
+      "transitions_and_readout": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "weights_sha256": "5b6701dcb198660e7d6240748da1687db6bd9b04e1b0d1d4eb6aadebcdf56af3"
+    },
+    {
+      "by_width": {
+        "1": {
+          "full": {
+            "joint_hits": 1,
+            "live_bits": 4,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 1,
+            "live_bits": 1,
+            "trials": 3
+          }
+        },
+        "2": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 8,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 2,
+            "trials": 3
+          }
+        },
+        "3": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 12,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 3,
+            "trials": 3
+          }
+        },
+        "4": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 16,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 4,
+            "trials": 3
+          }
+        }
+      },
+      "epochs": 4,
+      "int32_bytes": 980,
+      "last_epoch_updates": 0,
+      "nonzero_input_entries": 96,
+      "seed": 4,
+      "table_rows_correct": 16,
+      "transitions_and_readout": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "weights_sha256": "73142f7857d705f6c6c5d26d8974f6ce82542ccc2b87a0614a5d6df4e5a9829a"
+    },
+    {
+      "by_width": {
+        "1": {
+          "full": {
+            "joint_hits": 1,
+            "live_bits": 4,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 1,
+            "live_bits": 1,
+            "trials": 3
+          }
+        },
+        "2": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 8,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 2,
+            "trials": 3
+          }
+        },
+        "3": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 12,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 3,
+            "trials": 3
+          }
+        },
+        "4": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 16,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 4,
+            "trials": 3
+          }
+        }
+      },
+      "epochs": 3,
+      "int32_bytes": 980,
+      "last_epoch_updates": 0,
+      "nonzero_input_entries": 96,
+      "seed": 5,
+      "table_rows_correct": 16,
+      "transitions_and_readout": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "weights_sha256": "aa56384a779463a8c3b3ce4d6a92cce5737506b351adec66a2ba2af71c631a1d"
+    },
+    {
+      "by_width": {
+        "1": {
+          "full": {
+            "joint_hits": 1,
+            "live_bits": 4,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 1,
+            "live_bits": 1,
+            "trials": 3
+          }
+        },
+        "2": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 8,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 2,
+            "trials": 3
+          }
+        },
+        "3": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 12,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 3,
+            "trials": 3
+          }
+        },
+        "4": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 16,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 4,
+            "trials": 3
+          }
+        }
+      },
+      "epochs": 4,
+      "int32_bytes": 980,
+      "last_epoch_updates": 0,
+      "nonzero_input_entries": 96,
+      "seed": 6,
+      "table_rows_correct": 16,
+      "transitions_and_readout": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "weights_sha256": "66da8526ac610420e3746dbec4df420cfe1ebcf8b814072330cf8dff2494d20e"
+    },
+    {
+      "by_width": {
+        "1": {
+          "full": {
+            "joint_hits": 1,
+            "live_bits": 4,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 1,
+            "live_bits": 1,
+            "trials": 3
+          }
+        },
+        "2": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 8,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 2,
+            "trials": 3
+          }
+        },
+        "3": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 12,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 3,
+            "trials": 3
+          }
+        },
+        "4": {
+          "full": {
+            "joint_hits": 81,
+            "live_bits": 16,
+            "trials": 81
+          },
+          "same": {
+            "joint_hits": 3,
+            "live_bits": 4,
+            "trials": 3
+          }
+        }
+      },
+      "epochs": 5,
+      "int32_bytes": 980,
+      "last_epoch_updates": 0,
+      "nonzero_input_entries": 96,
+      "seed": 7,
+      "table_rows_correct": 16,
+      "transitions_and_readout": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "weights_sha256": "81b0024940adeaf1d4e19355fb70a159f106c3f2c670f51cef171198e90071da"
+    }
+  ],
+  "start_and_closure": {
+    "full": [
+      81,
+      146
+    ],
+    "same": [
+      3,
+      4
+    ]
+  }
+}

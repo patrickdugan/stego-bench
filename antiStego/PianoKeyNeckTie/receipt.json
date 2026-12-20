@@ -1,0 +1,127 @@
+{
+  "dense": {
+    "reflection": {
+      "absolute_weights": [
+        [
+          "3/5",
+          "4/5"
+        ],
+        [
+          "4/5",
+          "3/5"
+        ]
+      ],
+      "second_readout": [
+        "2",
+        "1"
+      ],
+      "squared_gains": [
+        "0",
+        "10"
+      ]
+    },
+    "rotation": {
+      "absolute_weights": [
+        [
+          "3/5",
+          "4/5"
+        ],
+        [
+          "4/5",
+          "3/5"
+        ]
+      ],
+      "second_readout": [
+        "2/5",
+        "11/5"
+      ],
+      "squared_gains": [
+        "2",
+        "8"
+      ]
+    }
+  },
+  "finite_sweep": {
+    "saturated": 873,
+    "sharp_ambiguity_bound": 4296,
+    "surjections": 5316
+  },
+  "fixture": [
+    [
+      2,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "illustrative_separation_tail": "1/5000",
+  "learned": {
+    "cells_per_initial_task": [
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "rows_checked": 128,
+    "seeds": 8,
+    "source_sha256": "9bf96093fbaa3d87a453bc1057aa7b7bef5390f7f407bc92aa350a113b2ba5a9"
+  },
+  "near_full": {
+    "ambiguous": 1,
+    "cells": 100,
+    "classes": 99,
+    "saturated": false,
+    "uniform_ambiguity_bound": "1/99"
+  },
+  "pair_sweep": {
+    "bpd_actual_at_next_cut": "0",
+    "bpd_bound_at_initial_cut": "1/8",
+    "compositions": 4095,
+    "cpu_after_one": "0",
+    "cpu_uniform_initial": "3/4",
+    "one_surplus_cell_for_99_tasks": "1/198"
+  },
+  "scope": "finite cuts, constructed geometry and pinned CPU task only",
+  "task_only_tables": {
+    "canonical_per_class": 256,
+    "possible": 4294967296
+  }
+}
