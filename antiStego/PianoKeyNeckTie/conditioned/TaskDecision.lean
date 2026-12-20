@@ -99,16 +99,16 @@ theorem region_iff (cap i : Nat) (b : Bool) (tail : List Bool) :
     · rintro ⟨j, monotone, same, after⟩
       have bound := (ih j c).mp after
       by_cases eq : b = c
-      · rw [if_pos eq]
+      · rw [ite_eq_left eq]
         omega
       · have distinct : i ≠ j := fun h => eq (same h)
-        rw [if_neg eq]
+        rw [ite_eq_right eq]
         omega
     · intro budget
       by_cases eq : b = c
-      · rw [if_pos eq] at budget
+      · rw [ite_eq_left eq] at budget
         exact ⟨i, Nat.le_refl i, fun _ => eq, (ih i c).mpr (by omega)⟩
-      · rw [if_neg eq] at budget
+      · rw [ite_eq_right eq] at budget
         exact ⟨i + 1, by omega, fun h => False.elim (by omega), (ih (i + 1) c).mpr (by omega)⟩
 
 #print axioms zero_iff
