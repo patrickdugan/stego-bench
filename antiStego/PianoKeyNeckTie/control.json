@@ -1,0 +1,2152 @@
+{
+  "roots": 32,
+  "signed": {
+    "canonical": {
+      "mean_iid_disagreement": [
+        "3/4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "nonconverged": 0,
+      "perfect_task_roots": 32,
+      "task_hits": 512,
+      "with_different_states": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "rows": [
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 0,
+        "task_only": {
+          "canonical_hits": 5,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            17,
+            9,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 1,
+        "task_only": {
+          "canonical_hits": 3,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            18,
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 2,
+        "task_only": {
+          "canonical_hits": 12,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            10,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 3,
+        "task_only": {
+          "canonical_hits": 1,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            17,
+            12,
+            5,
+            5,
+            5
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 4,
+        "task_only": {
+          "canonical_hits": 0,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            10,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 5,
+        "task_only": {
+          "canonical_hits": 0,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            4,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 6,
+        "task_only": {
+          "canonical_hits": 7,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            9,
+            6,
+            6,
+            6,
+            6
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 7,
+        "task_only": {
+          "canonical_hits": 10,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            16,
+            8,
+            5,
+            5,
+            5
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 8,
+        "task_only": {
+          "canonical_hits": 1,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            10,
+            6,
+            6,
+            6,
+            6
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 9,
+        "task_only": {
+          "canonical_hits": 1,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            6,
+            3,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 10,
+        "task_only": {
+          "canonical_hits": 2,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            11,
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 11,
+        "task_only": {
+          "canonical_hits": 6,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            16,
+            13,
+            13,
+            13,
+            13
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 12,
+        "task_only": {
+          "canonical_hits": 5,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            16,
+            6,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 15,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 13,
+        "task_only": {
+          "canonical_hits": 6,
+          "epochs": 15,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            21,
+            19,
+            19,
+            19,
+            19
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 14,
+        "task_only": {
+          "canonical_hits": 6,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            15,
+            14,
+            14,
+            14,
+            14
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 6,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 15,
+        "task_only": {
+          "canonical_hits": 3,
+          "epochs": 6,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            12,
+            7,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 16,
+        "task_only": {
+          "canonical_hits": 11,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            9,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 17,
+        "task_only": {
+          "canonical_hits": 6,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 18,
+        "task_only": {
+          "canonical_hits": 0,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            15,
+            9,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 19,
+        "task_only": {
+          "canonical_hits": 3,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            13,
+            13,
+            13,
+            13,
+            13
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 20,
+        "task_only": {
+          "canonical_hits": 3,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            16,
+            15,
+            15,
+            15,
+            15
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 21,
+        "task_only": {
+          "canonical_hits": 6,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            17,
+            11,
+            4,
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 22,
+        "task_only": {
+          "canonical_hits": 1,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            16,
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 23,
+        "task_only": {
+          "canonical_hits": 0,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            10,
+            8,
+            8,
+            8,
+            8
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 6,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 24,
+        "task_only": {
+          "canonical_hits": 6,
+          "epochs": 6,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            18,
+            12,
+            9,
+            9,
+            9
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 25,
+        "task_only": {
+          "canonical_hits": 2,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            11,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 26,
+        "task_only": {
+          "canonical_hits": 0,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 27,
+        "task_only": {
+          "canonical_hits": 2,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            11,
+            7,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 28,
+        "task_only": {
+          "canonical_hits": 0,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            11,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 29,
+        "task_only": {
+          "canonical_hits": 8,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 30,
+        "task_only": {
+          "canonical_hits": 6,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 8,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 31,
+        "task_only": {
+          "canonical_hits": 4,
+          "epochs": 8,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            18,
+            15,
+            15,
+            15,
+            15
+          ]
+        }
+      }
+    ],
+    "task_only": {
+      "mean_iid_disagreement": [
+        "3/4",
+        "399/1024",
+        "245/1024",
+        "49/256",
+        "49/256",
+        "49/256"
+      ],
+      "nonconverged": 0,
+      "perfect_task_roots": 32,
+      "task_hits": 512,
+      "with_different_states": [
+        32,
+        30,
+        26,
+        24,
+        24,
+        24
+      ]
+    }
+  },
+  "states": 16,
+  "visits": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    120
+  ],
+  "zero": {
+    "canonical": {
+      "mean_iid_disagreement": [
+        "3/4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "nonconverged": 0,
+      "perfect_task_roots": 32,
+      "task_hits": 512,
+      "with_different_states": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "rows": [
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 0,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 1,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 6,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 2,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 6,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 3,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 4,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 5,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 6,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 7,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 8,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 9,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 10,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 5,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 2,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 11,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 2,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 12,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 12,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 13,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 12,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 14,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 15,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 16,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 17,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 2,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 18,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 2,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 19,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 20,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 2,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 21,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 2,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 22,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 23,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 6,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 24,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 6,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 25,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 26,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 27,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 28,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 3,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 29,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 30,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 4,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "canonical": {
+          "canonical_hits": 16,
+          "epochs": 7,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_feature_vectors": 16,
+        "seed": 31,
+        "task_only": {
+          "canonical_hits": 16,
+          "epochs": 7,
+          "last_updates": 0,
+          "task_hits": 16,
+          "unequal_pairs": [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "task_only": {
+      "mean_iid_disagreement": [
+        "3/4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "nonconverged": 0,
+      "perfect_task_roots": 32,
+      "task_hits": 512,
+      "with_different_states": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
