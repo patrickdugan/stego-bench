@@ -1,0 +1,42 @@
+name: PianoKeyNeckTie finite proofs
+on:
+  push:
+    paths:
+      - 'antiStego/PianoKeyNeckTie/**'
+      - '.github/workflows/antistego-pianokeynecktie.yml'
+  pull_request:
+    paths:
+      - 'antiStego/PianoKeyNeckTie/**'
+      - '.github/workflows/antistego-pianokeynecktie.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: antiStego/PianoKeyNeckTie
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check exact receipts
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 -B -S -m unittest -v
+          python3 -I -B audit.py | cmp - receipt.json
+      - name: Compile proof with Lean 4.35.0
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 --proto '=https' 'https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst' -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.35.0-linux/bin/lean"
+          "$lean" --version
+          "$lean" -DwarningAsError=true PianoKeyNeckTie.lean | tee "$RUNNER_TEMP/lean.log"
+          ! grep -E 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/lean.log"
