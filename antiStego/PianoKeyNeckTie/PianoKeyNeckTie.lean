@@ -236,4 +236,77 @@ theorem recorded_suffix {Output : Type} (suffix : Fin 16 → Output)
 #print axioms separation_error
 #print axioms after_update
 
+/-- Ordered pairs of histories from different cells of a single task.
+All counts are natural numbers. For independent uniform draws with replacement,
+divide this count by the square of the positive total history count. -/
+def pairDisagreements (cs : List Nat) : Nat :=
+  cs.sum * cs.sum - (cs.map (fun c => c * c)).sum
+
+private theorem pair_cross_bound (a b : Nat) : a * b + a * b ≤ a * a + b * b := by
+  have ordered : ∀ x y : Nat, x ≤ y → x * y + x * y ≤ x * x + y * y := by
+    intro x y h
+    have decomp : ∃ d : Nat, y = x + d := ⟨y - x, by omega⟩
+    obtain ⟨d, rfl⟩ := decomp
+    have comm := Nat.mul_comm d x
+    simp only [Nat.add_mul, Nat.mul_add]
+    omega
+  cases Nat.le_total a b with
+  | inl h => exact ordered a b h
+  | inr h =>
+    have bound := ordered b a h
+    rw [Nat.mul_comm b a] at bound
+    omega
+
+/-- Twice the probability of differing cells is at most the number of
+cells minus one. Equality is possible for two equally populated cells. -/
+theorem pair_disagreement_bound (cs : List Nat) (occupied : 0 < cs.length) :
+    2 * pairDisagreements cs + cs.sum * cs.sum ≤ cs.length * (cs.sum * cs.sum) := by
+  cases cs with
+  | nil => simp at occupied
+  | cons a tail =>
+    cases tail with
+    | nil => simp [pairDisagreements]
+    | cons b rest =>
+      cases rest with
+      | nil =>
+        have bound := pair_cross_bound a b
+        have square : (a + b) * (a + b) = a * a + a * b + (a * b + b * b) := by
+          rw [Nat.add_mul, Nat.mul_add, Nat.mul_add, Nat.mul_comm b a]
+        have two : 2 * ((a + b) * (a + b) - (a * a + b * b)) + (a + b) * (a + b)
+            ≤ 2 * ((a + b) * (a + b)) := by
+          rw [square]
+          omega
+        simpa [pairDisagreements] using two
+      | cons c more =>
+        have three : 3 ≤ (a :: b :: c :: more).length := by
+          simp only [List.length_cons]
+          omega
+        have lower := Nat.mul_le_mul_right
+          ((a :: b :: c :: more).sum * (a :: b :: c :: more).sum) three
+        unfold pairDisagreements
+        omega
+
+/-- Sum over a uniform roster of tasks with equal history counts.
+The right side charges all cells. Each task also contributes one baseline
+unit on the left. The bound is integral, including when the total is zero. -/
+theorem pair_disagreement_sum_bound (rows : List (List Nat)) (u : Nat)
+    (valid : ∀ cs ∈ rows, 0 < cs.length ∧ cs.sum = u) :
+    2 * (rows.map pairDisagreements).sum + rows.length * (u * u)
+      ≤ (rows.map (fun cs => cs.length)).sum * (u * u) := by
+  induction rows with
+  | nil => simp
+  | cons row tail ih =>
+    have first := valid row (by simp)
+    have single := pair_disagreement_bound row first.1
+    rw [first.2] at single
+    have smaller : ∀ cs ∈ tail, 0 < cs.length ∧ cs.sum = u := by
+      intro cs h
+      exact valid cs (List.mem_cons.mpr (Or.inr h))
+    have rest := ih smaller
+    simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.add_mul, Nat.one_mul]
+    omega
+
+#print axioms pair_disagreement_bound
+#print axioms pair_disagreement_sum_bound
+
 end PianoKeyNeckTie

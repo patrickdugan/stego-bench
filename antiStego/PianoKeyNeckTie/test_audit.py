@@ -15,6 +15,31 @@ HERE = Path(__file__).resolve().parent
 
 
 class Tests(unittest.TestCase):
+    def test_allocation_bound(self):
+        self.assertEqual(a.occupancy_sweep(), 4095)
+        self.assertEqual(a.pair_limit(100, 99), Q(1, 198))
+        self.assertEqual(a.pair_limit(5, 4), Q(1, 8))
+        self.assertEqual(a.pair_limit(8, 4), Q(1, 2))
+        self.assertEqual(a.pair_limit(4, 4), 0)
+        with self.assertRaises(ValueError):
+            a.pair_limit(4, 5)
+
+    def test_repeated_independent_draws(self):
+        for n in range(1, 8):
+            for r in range(1, 5):
+                for row in product(range(1, n+1), repeat=r):
+                    u = sum(row)
+                    pairs = sum(x*y for i, x in enumerate(row) for j, y in enumerate(row) if i != j)
+                    self.assertEqual(Q(pairs, u*u), a.disagreement([row]))
+                    self.assertLessEqual(2*pairs+u*u, r*u*u)
+                    self.assertLessEqual(Q(pairs, u*u), a.pair_limit(r, 1))
+
+    def test_underspecification_count(self):
+        # For each task class, four inputs can take any of four correct next states.
+        choices = list(product(range(4), repeat=4))
+        self.assertEqual(len(choices)**4, 4**16)
+        self.assertEqual(sum(len(set(row)) == 1 for row in choices)**4, 4**4)
+
     def test_surjections_by_inclusion_exclusion(self):
         n_maps = sum(sum((-1)**j * math.comb(k, j) * (k-j)**n for j in range(k+1))
                      for n in range(1, 7) for k in range(1, n+1))

@@ -111,5 +111,17 @@
     "saturated": false,
     "uniform_ambiguity_bound": "1/99"
   },
-  "scope": "finite cuts, constructed geometry and pinned CPU task only"
+  "pair_sweep": {
+    "bpd_actual_at_next_cut": "0",
+    "bpd_bound_at_initial_cut": "1/8",
+    "compositions": 4095,
+    "cpu_after_one": "0",
+    "cpu_uniform_initial": "3/4",
+    "one_surplus_cell_for_99_tasks": "1/198"
+  },
+  "scope": "finite cuts, constructed geometry and pinned CPU task only",
+  "task_only_tables": {
+    "canonical_per_class": 256,
+    "possible": 4294967296
+  }
 }

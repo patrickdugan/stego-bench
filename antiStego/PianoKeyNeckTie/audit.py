@@ -31,6 +31,42 @@ def max_mass(roster, prior):
     return sum(sorted(prior, reverse=True)[:result["cells"] - result["classes"]], Q(0))
 
 
+def pair_limit(n, k):
+    """Sharp bound on disagreement for iid histories within a uniform task."""
+    if any(type(x) is not int for x in (n, k)) or not 1 <= k <= n:
+        raise ValueError("require 1 <= tasks <= cells")
+    q, m = divmod(n, k)
+    return 1 - (Q(k-m, q) + Q(m, q+1)) / k
+
+
+def disagreement(groups):
+    """Uniform task, then two independent histories sampled with replacement."""
+    if not groups or any(not row or min(row) <= 0 for row in groups):
+        raise ValueError("each task needs a nonempty list of positive counts")
+    return sum(1 - Q(sum(c*c for c in row), sum(row)**2) for row in groups) / len(groups)
+
+
+def occupancy_sweep():
+    # Each separator between consecutive cells either opens a task or does not.
+    checked = 0
+    for n in range(1, 13):
+        best = {}
+        for separators in product((0, 1), repeat=n-1):
+            sizes = [1]
+            for new in separators:
+                if new:
+                    sizes.append(1)
+                else:
+                    sizes[-1] += 1
+            k = len(sizes)
+            value = disagreement([[1]*r for r in sizes])
+            best[k] = max(value, best.get(k, Q(0)))
+            checked += 1
+        if any(best[k] != pair_limit(n, k) for k in range(1, n+1)):
+            raise ArithmeticError("pair limit does not match exhaustive maximum")
+    return checked
+
+
 def surviving_counts(task, step, depth):
     """Group by the original required label, even after the state changes."""
     if not task or len(task) != len(step) or type(depth) is not int or depth < 0:
@@ -129,6 +165,15 @@ def receipt():
     return {
         "scope": "finite cuts, constructed geometry and pinned CPU task only",
         "finite_sweep": sweep(),
+        "pair_sweep": {
+            "compositions": occupancy_sweep(),
+            "one_surplus_cell_for_99_tasks": str(pair_limit(100, 99)),
+            "bpd_bound_at_initial_cut": str(pair_limit(5, 4)),
+            "bpd_actual_at_next_cut": str(disagreement([[2], [1], [1], [1]])),
+            "cpu_uniform_initial": str(disagreement([[1]*4]*4)),
+            "cpu_after_one": str(disagreement([[4]]*4)),
+        },
+        "task_only_tables": {"possible": 4**16, "canonical_per_class": 4**4},
         "fixture": surviving_counts([0, 1, 0, 2, 3], [2, 3, 2, 4, 4], 3),
         "near_full": counts([2] + [1]*98),
         "learned": pilot(Path(__file__).with_name("pilot.json")),
