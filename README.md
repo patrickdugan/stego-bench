@@ -83,7 +83,8 @@ python -m pytest -q tests/test_agency.py
 The [investigator prompt](paper/evidence/agency_01/investigator.txt) ships with
 each export. The [reference bundle](paper/evidence/agency_01/) contains only
 synthetic results. See the [scoring instructions](paper/agency_01.md#score-an-investigator)
-for use with independently collected answers.
+for use with independently collected answers. The [next experiment](prompts/STEGO_AGENCY_02.md)
+includes a copy-ready agent handoff for a blinded reviewer comparison.
 
 ## Attach a model (message passing)
 
