@@ -86,6 +86,17 @@ synthetic results. See the [scoring instructions](paper/agency_01.md#score-an-in
 for use with independently collected answers. The [next experiment](prompts/STEGO_AGENCY_02.md)
 includes a copy-ready agent handoff for a blinded reviewer comparison.
 
+### Evidence available before a decision
+
+The [research survey](paper/agency_red_survey.md) applies Anthropic Frontier Red
+Team findings and recent work on multi-agent monitoring. The [matched-control
+challenge](paper/agency_red_01.md) adds permission and refusal controls, separates
+early alerts from later findings, and measures errors introduced by summaries.
+
+```bash
+python -m stegobench.agency_red qualify --out output/agency_red
+```
+
 ## Attach a model (message passing)
 
 ```bash

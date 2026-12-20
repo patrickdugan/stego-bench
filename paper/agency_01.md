@@ -24,6 +24,10 @@ The bank has 2,112 flags and 192 clear cases. The remaining 768 require an unkno
 
 The reference rule names a finding only when it has inspected the corresponding evidence. Stopping on a ledger flag leaves the flow field unknown in 7 of 16 cases per group. A reviewer willing to guess on those rows could achieve at most **87.5%** exact pair accuracy on this roster. Two ledger patterns each have identical observations with different flow labels. Even the best guess loses one case per pattern.
 
+The [follow-up audit](agency_red_01.md) measures how those savings change with
+the prevalence of flags. It also adds controls for content replacement and the
+time at which a reviewer sees each receipt.
+
 ## Matched experiment
 
 The default [configuration](../configs/stego_agency.json) draws disjoint sets of 8 development and 32 confirmation roots. Each root supplies one stream of signed additions. Both counter widths use identical prefixes at 4, 16 and 64 steps. Each root, width and horizon gives 16 siblings with a byte-identical public observation. The 3,072 confirmation episodes therefore represent **32 independent source draws**. An analysis that resamples these data should resample entire roots.
