@@ -30,6 +30,7 @@ jobs:
           sha256sum -c SHA256SUMS
           python3 -B -S -m unittest -v
           python3 -I -B audit.py | cmp - receipt.json
+          (cd gain && sha256sum -c SHA256SUMS && python3 -B -S -m unittest -v)
       - name: Compile proof with Lean 4.35.0
         run: |
           set -euo pipefail
@@ -39,4 +40,5 @@ jobs:
           lean="$RUNNER_TEMP/lean-4.35.0-linux/bin/lean"
           "$lean" --version
           "$lean" -DwarningAsError=true PianoKeyNeckTie.lean | tee "$RUNNER_TEMP/lean.log"
-          ! grep -E 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/lean.log"
+          "$lean" -DwarningAsError=true gain/ObservableGain.lean | tee -a "$RUNNER_TEMP/lean.log"
+          if grep -E 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/lean.log"; then exit 1; fi
