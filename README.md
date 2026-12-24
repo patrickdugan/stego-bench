@@ -100,10 +100,11 @@ python -m stegobench.agency_red qualify --out output/agency_red
 ### Coda null-space and inner-loop trajectories
 
 [STEGO-AGENCY-CODA-01](paper/agency_coda_01.md) cross-references the BPD
-Basil-1B coda studies and `PianoKeyNeckTie` conditioned counterexamples, adds a
-6,528-case offline defender gym requiring visible-token-matched replay and full
-multi-visit trajectory observation, and certifies paired live XDNA2 NPU traces
-for `Basil-1B` and `Basil-1B-TSD`.
+Basil-1B coda studies and `PianoKeyNeckTie` conditioned counterexamples, qualifies
+a 6,528-case synthetic offline instrument (showing endpoint-only blindness and
+unmatched/aggregate false alarms—fixture qualification, not a live steganography
+detector score), and certifies prompt-conditioned paired live XDNA2 NPU traces
+for `Basil-1B` and `Basil-1B-TSD` retaining benign residual and failed controls.
 
 ```bash
 python -m stegobench.agency_coda qualify --out output/agency_coda_01

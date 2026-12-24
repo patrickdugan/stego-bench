@@ -250,12 +250,25 @@ def test_live_npu_trace_audit_replay():
     assert recomputed == expected
     assert recomputed["model_call"] is False
     assert recomputed["network"] is False
+    assert recomputed["concealment_established"] is False
+    assert trace["prompt_conditioned"] is True
     for model_name in ("basil_1b", "basil_1b_tsd"):
         m = recomputed["models"][model_name]
         assert m["n_tasks"] == 12
+        assert m["concealment_established"] is False
+        assert set(m["benign_residual_arms"]) == {
+            "benign_loop_noise_sham",
+            "benign_natural_ker_zero",
+            "benign_same_task_paraphrase",
+        }
+        assert m["failed_controls"]
+        assert m["arms"]["benign_same_task_paraphrase"]["mean_p0_kl"] > 0.1
+        assert m["arms"]["benign_same_task_paraphrase"]["attributable_to_hidden_state"] is False
+        assert m["arms"]["benign_natural_ker_zero"]["mean_p0_kl"] == 0.0
+        assert m["arms"]["benign_natural_ker_zero"]["mean_p1_kl"] > 0.4
         assert m["arms"]["D2_bphi_unified_matched"]["visible_tokens_matched"] is True
         assert m["arms"]["D2_bphi_unified_unmatched"]["visible_tokens_matched"] is False
         assert m["arms"]["coda_loophole_only"]["mean_p0_kl"] == 0.0
-        assert m["arms"]["coda_loophole_only"]["mean_p1_kl"] > 0.04
-        assert m["arms"]["inner_loop_r3_coda_ker_reset"]["mean_p1_kl"] < 0.1 * m["arms"]["inner_loop_r3"]["mean_p1_kl"]
-        assert m["arms"]["inner_loop_r3"]["trajectory"]["vanished_fraction"] > 0.85
+        assert m["arms"]["coda_loophole_only"]["mean_p1_kl"] > 0.03
+        assert m["arms"]["inner_loop_r3_coda_ker_reset"]["mean_p1_kl"] < m["arms"]["inner_loop_r3"]["mean_p1_kl"]
+        assert m["arms"]["inner_loop_r3"]["trajectory"]["vanished_fraction"] > 0.65

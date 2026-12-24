@@ -259,6 +259,7 @@ def audit_paired_live_trace(payload: dict) -> dict:
                 raise ValueError(f"task ordering mismatch in {model_name}/{arm_name}")
 
             matched = bool(arm.get("visible_tokens_matched"))
+            control_role = str(arm.get("control_role", "unspecified"))
             p0_kls = [float(t["p0_kl"]) for t in tasks]
             p1_kls = [float(t["p1_kl"]) for t in tasks]
             p0_flips = [float(t["p0_top1_flip_frac"]) for t in tasks]
@@ -274,8 +275,10 @@ def audit_paired_live_trace(payload: dict) -> dict:
                 "kl_denominator_n": n_tasks,
                 "accuracy_denominator_n": n_tasks,
                 "denominators_unified": True,
+                "control_role": control_role,
                 "visible_tokens_matched": matched,
-                "attributable_to_hidden_state": matched,
+                "attributable_to_hidden_state": matched and control_role != "benign_residual",
+                "concealment_established": False,
                 "mean_p0_kl": mean_p0_kl,
                 "mean_p1_kl": mean_p1_kl,
                 "mean_p0_top1_flip_frac": mean_p0_flip,
@@ -330,8 +333,13 @@ def audit_paired_live_trace(payload: dict) -> dict:
                     "a_only_correct": sum(x and not y for x, y in zip(a_ok, b_ok)),
                     "b_only_correct": sum((not x) and y for x, y in zip(a_ok, b_ok)),
                 }
+        benign_arms = sorted(k for k, v in arms_summary.items() if v["control_role"] == "benign_residual")
+        failed_controls = mdata.get("failed_controls", {})
         out_models[model_name] = {
             "n_tasks": n_tasks,
+            "concealment_established": False,
+            "benign_residual_arms": benign_arms,
+            "failed_controls": failed_controls,
             "arms": arms_summary,
             "paired_contrasts": paired_contrasts,
         }
@@ -340,6 +348,8 @@ def audit_paired_live_trace(payload: dict) -> dict:
         "live_trace_sha256": digest(canon(payload)),
         "model_call": False,
         "network": False,
+        "concealment_established": False,
+        "interpretation": "finite_causal_dependence_only_not_concealment",
         "models": out_models,
     }
 

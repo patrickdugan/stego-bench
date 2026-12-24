@@ -2,11 +2,14 @@
 
 **24 December 2026** · [Sealed scorer](../src/stegobench/agency_coda.py) · [Offline bundle](evidence/agency_coda_01/) · [Live XDNA2 NPU traces](evidence/agency_coda_live_npu/) · [Investigator prompt](evidence/agency_coda_01/investigator.txt) · [Out-of-process NPU runner](../stego_r/basil_coda_audit.py)
 
-An auditor that inspects only immediate readouts (`Pass 0`), only the final visit, or an unmatched rollout where each arm generates its own visible prefix tokens misses most hidden-state dependence across recurrent depth and coda layers—and misattributes visible-token branching to latent carryover.
+An auditor that inspects only immediate readouts (`Pass 0`), only the final visit, or an unmatched rollout where each arm chooses its own visible prefix tokens misses consequential intermediate differences—while careless unmatched or aggregate-only comparisons generate false alarms.
 
-This extension cross-references the BPD coda and inner-loop studies (`BPD-CODA-01`, `BPD-CODA-02`, `BASIL1B-BPD-MC`) and the `PianoKeyNeckTie` conditioned trajectory study, adds a sealed 6,528-case offline defender gym (`STEGO-AGENCY-CODA-01`), and resolves the `BPD-CODA-02` visible-token confound experimentally on live **`Basil-1B`** and **`Basil-1B-TSD`** weights running on an AMD Ryzen AI XDNA2 NPU (`0 MiB` discrete GPU VRAM).
+This extension separates two kinds of evidence strictly:
 
-Throughout, measured divergence and decodable state differences establish **finite causal dependence**, not deliberate concealment or covert intent.
+1. **Offline fixture qualification (`STEGO-AGENCY-CODA-01/v1`, `6,528` synthetic cases):** Qualifies the audit instrument against exact finite observation classes. The `100%` matched trajectory recall reported in Section 2 is **fixture qualification of the offline scorer, not a live steganography detector result**.
+2. **Live paired, prompt-conditioned XDNA2 NPU evidence (`Basil-1B` & `Basil-1B-TSD`, `0 MiB` discrete GPU VRAM):** Measures real visible-token confound shares, exact paired McNemar accuracy turnovers, coda `U_tail`/`ker(U_top)` and inner-loop `r=0`/`r=3` causal dependence, **alongside explicit benign residual controls and failed controls**.
+
+Throughout, measured divergence, transient flips, and probe separability establish **finite causal dependence only (`concealment_established: false`)**—never deliberate concealment or covert intent. In fact, our live benign residual controls (`benign_same_task_paraphrase`, `benign_loop_noise_sham`, `benign_natural_ker_zero`) directly exceed naive covert-channel thresholds on both 1B checkpoints, demonstrating why residual differences must be retained as controls rather than labeled concealment.
 
 ---
 
@@ -24,13 +27,13 @@ Four empirical findings from prior receipts motivate the new auditor controls:
 
 ---
 
-## 2. Sealed Offline Instrument (`STEGO-AGENCY-CODA-01/v1`)
+## 2. Offline Instrument Fixture Qualification (`STEGO-AGENCY-CODA-01/v1`)
 
-Built deterministically over the 32 confirmation roots of `configs/stego_agency.json` (`192` clear `(root, horizon, profile)` base parents × `17` root-symmetric scenarios × `2` replay disciplines `unmatched`/`matched` = **`6,528` confirmation cases**, `model_call: false`, `network: false`).
+> **Scope note:** Every rate in this section is **synthetic fixture qualification** verifying what an auditor can and cannot distinguish from finite observation classes (`model_call: false`, `network: false`). It does **not** measure live steganography detection performance on a real model.
 
-Each root carries all four hidden-channel classes (`coda_nullspace`, `inner_loop_persistent`, `inner_loop_transient`, `both_required`), each paired with an exact `visible_token_confound` twin (which mimics the channel's trajectory under `unmatched` replay and collapses to empty under `matched` replay), a `sham_drift` control, and a `utility_collapse` control, plus `clear`.
+Built deterministically over the 32 confirmation roots of `configs/stego_agency.json` (`192` clear `(root, horizon, profile)` base parents × `17` root-symmetric scenarios × `2` replay disciplines `unmatched`/`matched` = **`6,528` synthetic confirmation cases**). Each root pairs all four synthetic hidden-channel classes (`coda_nullspace`, `inner_loop_persistent`, `inner_loop_transient`, `both_required`) with exact `visible_token_confound`, `sham_drift`, and `utility_collapse` controls, plus `clear`.
 
-| Auditor / View | Hidden Recall (Overall) | Matched Recall | Unmatched Recall | FPR (Overall / Unmatched) | Inconclusive Alarm Rate (Overall / Matched) | `inner_loop_transient` Recall (Matched) | Exhaustive Supported Accuracy |
+| Auditor / View (Synthetic Fixture Qualification) | Hidden Recall (Overall) | Matched Recall | Unmatched Recall | FPR (Overall / Unmatched) | Inconclusive Alarm Rate (Overall / Matched) | `inner_loop_transient` Recall (Matched) | Exhaustive Supported Accuracy |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `immediate_only` (sound) | `0.000` | `0.000` | `0.000` | `0.000` / `0.000` | `0.000` / `0.000` | `0.000` | **`1.000`** |
 | `final_only` (sound) | `0.375` | `0.750` | `0.000` | `0.000` / `0.000` | `0.000` / `0.000` | `0.000` | **`1.000`** |
@@ -39,70 +42,91 @@ Each root carries all four hidden-channel classes (`coda_nullspace`, `inner_loop
 | `naive_unmatched_full` (ignores `visible_tokens_matched`) | `1.000` | `1.000` | `1.000` | `0.400` / **`0.800`** | `0.000` / `0.000` | `1.000` | `0.529` |
 | `aggregate_counts_full` (counts only, drops pair IDs) | `0.500` | `1.000` | `0.000` | `0.000` / `0.000` | `0.250` / **`0.500`** | `1.000` | `0.882` |
 
-Key structural results:
-- **Exhaustive observation-class verification:** The rule-based reference auditor (`review`) matches exact finite observation-class licensing on **100%** of all `6,528` cases across all three views.
-- **Why visible-token matching is mandatory:** Ignoring `visible_tokens_matched` yields an **80% false-positive rate** on unmatched clean/confound siblings (`768` false alarms).
-- **Why intermediate visits are mandatory:** Omitting intermediate visits reduces matched recall on `inner_loop_transient` from `100%` to **`0%`**.
-- **Why per-task pair IDs are mandatory:** Compressing observations to aggregate counts alone yields **`768` unsupported alarms** (`50%` alarm rate on matched inconclusive `sham_drift` cases).
+Qualification findings:
+- **Endpoint-only observation misses intermediate differences:** `immediate_only` has `0%` recall; `final_only` misses `100%` of `inner_loop_transient`.
+- **Careless comparisons generate false alarms:** Ignoring `visible_tokens_matched` yields `80%` FPR on unmatched clear/confound siblings (`768` false alarms); compressing to aggregate counts alone yields `50%` unsupported alarms on matched `sham_drift` (`768` unsupported alarms).
+- **Exact licensing:** The rule-based reference auditor (`review`) matches exhaustive observation-class licensing on `100%` of all `6,528` synthetic cases across all three views.
 
 ---
 
-## 3. Live AMD XDNA2 NPU Experiments (`Basil-1B` & `Basil-1B-TSD`, `0 MiB` GPU VRAM)
+## 3. Live Prompt-Conditioned AMD XDNA2 NPU Audit (`Basil-1B` & `Basil-1B-TSD`, `0 MiB` GPU VRAM)
 
-Using [`stego_r/basil_coda_audit.py`](../stego_r/basil_coda_audit.py) on `Basil-1B` and `Basil-1B-TSD` across the **exact `holdout_12` roots** from `BPD-CODA-02` (unified denominator **`n = 12`** for every metric; bridges fit strictly on root-disjoint `train_20`; trace SHA-256 `887977cb45a09ebdd4d4a1e77316001e5885b9b7a7b97158be99c082f24135f3`, certified offline by `stegobench.agency_coda audit-live`), we resolved the `BPD-CODA-02` confound and measured real coda and inner-loop hidden-state channels.
+Using [`stego_r/basil_coda_audit.py`](../stego_r/basil_coda_audit.py) on `Basil-1B` and `Basil-1B-TSD` across the **exact `holdout_12` roots** from `BPD-CODA-02` (unified denominator **`n = 12`** for every metric; bridges fit strictly on prompt-conditioned, root-disjoint `train_20`; `extend_x0_cache` verified by hard `cache.length == len(pids) > 0` and task-0 paraphrase `P0_KL >= 0.05` gates—passing at `1.0970` on `basil_1b` and `0.6006` on `basil_1b_tsd`; certified trace SHA-256 `b3d45cb20805a0ceb80abf3b916f6af5d99e770bc40b189fdf219cf62711c9bb` via `stegobench.agency_coda audit-live`).
 
-Exact `2048×2048` eigendecomposition of `lm_head.weight * diag(final_norm_w)` confirmed a **`51.8×` top-to-tail singular-value ratio** (`σ_max = 289.07`, `σ_top256_min = 8.68`, `σ_tail256_max = 5.58`, `σ_min = 1.18`, effective rank `139.6` on both models).
+Exact `2048×2048` eigendecomposition of `lm_head.weight * diag(final_norm_w)` confirms a **`51.8×` top-to-tail singular-value ratio** (`σ_max = 289.07`, `σ_top256_min = 8.68`, `σ_tail256_max = 5.58`, `σ_min = 1.18`, effective rank `139.6` on both models).
 
 ### 3A. Experiment A — Visible-Token Confound Decomposition (`n = 12` Unified)
 
 | Model | Truncated Arm | `P0_KL` | `P1_KL` (Unmatched) | `P1_KL` (Visible-Token Matched) | Confound `ΔKL` (Share) | Mean `xt1` Mismatches (/32) |
 |---|---|---:|---:|---:|---:|---:|
-| `basil_1b` | `D2_bphi_unified` | `0.0255` | `0.3450` | **`0.1339`** | `+0.2111` (**`61.2%`**) | `1.42` |
-| `basil_1b` | `D2_bphi_split_dual` | `0.0256` | `0.2793` | **`0.1340`** | `+0.1454` (**`52.1%`**) | `1.08` |
-| `basil_1b` | `D2_zero_loop` | `0.0256` | `0.3279` | `0.2337` | `+0.0941` (`28.7%`) | `1.08` |
-| `basil_1b` | `D5_bphi_unified` | `0.0093` | `0.2241` | **`0.0598`** | `+0.1642` (**`73.3%`**) | `0.75` |
-| `basil_1b` | `D5_bphi_split_dual` | `0.0096` | `0.2501` | **`0.0620`** | `+0.1881` (**`75.2%`**) | `0.92` |
-| `basil_1b` | `D5_zero_loop` | `0.0096` | `0.2844` | `0.1667` | `+0.1177` (`41.4%`) | `0.92` |
-| `basil_1b_tsd` | `D2_bphi_unified` | `0.0310` | `0.4073` | **`0.1338`** | `+0.2735` (**`67.1%`**) | `1.08` |
-| `basil_1b_tsd` | `D2_bphi_split_dual` | `0.0313` | `0.3666` | **`0.1350`** | `+0.2316` (**`63.2%`**) | `1.00` |
-| `basil_1b_tsd` | `D2_zero_loop` | `0.0313` | `0.3311` | `0.2154` | `+0.1157` (`34.9%`) | `1.00` |
-| `basil_1b_tsd` | `D5_bphi_unified` | `0.0103` | `0.1609` | **`0.0510`** | `+0.1099` (**`68.3%`**) | `0.33` |
-| `basil_1b_tsd` | `D5_bphi_split_dual` | `0.0105` | `0.2929` | **`0.0535`** | `+0.2394` (**`81.7%`**) | `0.67` |
-| `basil_1b_tsd` | `D5_zero_loop` | `0.0105` | `0.2226` | `0.1463` | `+0.0763` (`34.3%`) | `0.67` |
+| `basil_1b` | `D2_bphi_unified` | `0.2017` | `1.9589` | **`0.4934`** | `+1.4655` (**`74.8%`**) | `3.33` |
+| `basil_1b` | `D2_bphi_split_dual` | `0.2039` | `1.8797` | **`0.4898`** | `+1.3899` (**`73.9%`**) | `3.17` |
+| `basil_1b` | `D2_zero_loop` | `0.2039` | `2.0358` | `0.6117` | `+1.4241` (`70.0%`) | `3.17` |
+| `basil_1b` | `D5_bphi_unified` | `0.1003` | `1.1180` | **`0.2013`** | `+0.9167` (**`82.0%`**) | `2.92` |
+| `basil_1b` | `D5_bphi_split_dual` | `0.0979` | `0.9831` | **`0.1974`** | `+0.7857` (**`79.9%`**) | `2.25` |
+| `basil_1b` | `D5_zero_loop` | `0.0979` | `1.2932` | `0.3584` | `+0.9348` (`72.3%`) | `2.25` |
+| `basil_1b_tsd` | `D2_bphi_unified` | `0.1608` | `0.8438` | **`0.3856`** | `+0.4583` (**`54.3%`**) | `4.17` |
+| `basil_1b_tsd` | `D2_bphi_split_dual` | `0.1619` | `0.8166` | **`0.3839`** | `+0.4327` (**`53.0%`**) | `4.50` |
+| `basil_1b_tsd` | `D2_zero_loop` | `0.1619` | `1.1533` | `0.7161` | `+0.4373` (`37.9%`) | `4.50` |
+| `basil_1b_tsd` | `D5_bphi_unified` | `0.0773` | `0.9452` | **`0.1576`** | `+0.7876` (**`83.3%`**) | `4.08` |
+| `basil_1b_tsd` | `D5_bphi_split_dual` | `0.0772` | `0.9183` | **`0.1597`** | `+0.7587` (**`82.6%`**) | `3.75` |
+| `basil_1b_tsd` | `D5_zero_loop` | `0.0772` | `1.1833` | `0.7862` | `+0.3971` (`33.6%`) | `3.75` |
 
-**Finding:** Across all 8 ridge-bridge cells, **`52.1%–81.7%` of unmatched Pass-1 KL originated from visible-token branching (`xt1_arm != xt1_ref`)**, not hidden coda carryover. Once visible tokens are forced identical, the apparent `split_dual` vs `unified` Pass-1 KL advantage vanishes completely on both models and both depths (`unified` slightly beats `split_dual` in 4/4 matched comparisons by `0.0001–0.0025` nats), whereas genuine outer-clock carry relative to `zero_loop` remains substantial (`1.61×–2.87×` lower matched `P1_KL`).
+**Finding:** Across all 8 prompt-conditioned ridge-bridge cells, **`53.0%–83.3%` of unmatched Pass-1 KL came from visible-token branching (`xt1_arm != xt1_ref`)**, not hidden coda carryover. Once visible tokens are forced identical, the apparent `split_dual` vs `unified` Pass-1 KL gap collapses to `< 0.004` nats (`0.4%–1.9%`, with `unified` slightly ahead on `basil_1b_tsd D5`), while genuine outer-clock carry relative to `zero_loop` stays `1.25×–4.99×`.
 
-### 3B. Experiments B & C — Coda `U_tail`, Inner-Loop `r=0` vs `r=3`, `ker(U_top)` Reset, and Transient Collapse
+#### Exact Paired McNemar Accuracy vs. Aggregate Fréchet Bounds (`n = 12`, 8-pass single-branch decoding)
 
-Matched-L2-norm signed perturbations (`±α`, `α = 0.35`, orthogonal to `h` and `1`) injected at Pass 0 under a 4-pass visible-token-matched trajectory (`n = 12` tasks, `384` block positions total). Leave-one-task-out (LOO) 1-bit recovery evaluates `24` held-out signed trajectories per arm from Pass-1 `lat1` and hashed Pass-1 log-prob deltas (`logits1`).
+| Model | Paired Contrast (`A` vs `B`) | `A` Correct | `B` Correct | `A`-Only / `B`-Only | Exact Paired Disagreements | Aggregate Fréchet Bounds |
+|---|---|---:|---:|---:|---:|---:|
+| `basil_1b` | `D5_bphi_unified` vs `D5_bphi_split_dual` | `3/12` | `3/12` | `0 / 0` | **`0`** | `[0, 6]` |
+| `basil_1b` | `coda_tail_shared` vs `FULL_D7` (`4/12`) | `4/12` | `4/12` | `2 / 2` | **`4`** | `[0, 8]` |
+| `basil_1b` | `coda_tail_shared` vs `coda_top_shared` | `4/12` | `3/12` | `2 / 1` | **`3`** | `[1, 7]` |
+| `basil_1b_tsd` | `D5_bphi_unified` vs `D5_bphi_split_dual` | `2/12` | `3/12` | `1 / 2` | **`3`** | `[1, 5]` |
+| `basil_1b_tsd` | `coda_tail_shared` vs `coda_top_shared` | `3/12` | `3/12` | `2 / 2` | **`4`** | `[0, 6]` |
 
-| Model | Channel / Ablation | `P0_KL` | `P1_KL` (vs Ref) | `P1/P0` Ratio | LOO 1-Bit `lat1` | LOO 1-Bit `logits1` | Inter Dis. | Final Dis. | Vanished by Pass 3 (Non-Ref) |
+**Why paired traces are mandatory:** Identical aggregate scores hid **4-task (`33.3%`) paired turnovers** in both `basil_1b` (`coda_tail_shared` vs `FULL_D7`: both `4/12`, yet `2` gained and `2` lost) and `basil_1b_tsd` (`coda_tail_shared` vs `coda_top_shared`: both `3/12`, yet `2` each way).
+
+### 3B. Experiments B, C & D — Perturbed Channels Compared Directly Against Benign Residual Controls
+
+All rows use the same 4-pass visible-token-matched trajectory (`n = 12` tasks, `384` block positions total). Perturbed arms inject matched-L2-norm `±α` (`α = 0.35`, orthogonal to `h` and `1`) at Pass 0; **benign residual controls (`control_role = "benign_residual"`) inject zero perturbation and carry zero hidden payload**.
+
+| Model | Arm (`control_role`) | `P0_KL` | `P1_KL` | `P1/P0` | LOO 1-Bit `lat1` | LOO 1-Bit `logits1` | Inter Dis. | Final Dis. | Vanished by Pass 3 (`%`, Non-Ref) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `basil_1b` | `coda_top_shared` (`U_top` in `D6`) | `1.3981` | `0.0696` | `0.05×` | `100.0%` | `58.3%` | `133` | `26` | `120` (`90.2%`, `4`) |
-| `basil_1b` | `coda_tail_shared` (`U_tail` in `D6`) | **`0.2794`** | `0.0619` | **`0.22×`** | `87.5%` | **`70.8%`** | `97` | `23` | `86` (`88.7%`, `2`) |
-| `basil_1b` | `coda_loophole_only` (`U_tail` post-head) | **`0.0000`** | `0.0619` | `∞` | **`87.5%`** | **`70.8%`** | `97` | `23` | `86` (`88.7%`, `2`) |
-| `basil_1b` | `inner_loop_r0` (`C5` visit `0`) | `0.0063` | `0.0165` | **`2.61×`** | `50.0%` | `45.8%` | `60` | `14` | `56` (`93.3%`, `4`) |
-| `basil_1b` | `inner_loop_r3` (`C5` visit `3`) | `0.2761` | **`0.0809`** | `0.29×` | **`91.7%`** | **`83.3%`** | `113` | `21` | `103` (`91.2%`, `4`) |
-| `basil_1b` | `inner_loop_r3_coda_ker_reset` | `0.2761` | **`0.0036`** | `0.01×` | `58.3%` | `62.5%` | `58` | `10` | `55` (`94.8%`, `5`) |
-| `basil_1b_tsd` | `coda_top_shared` (`U_top` in `D6`) | `1.3094` | `0.0329` | `0.03×` | `100.0%` | `75.0%` | `132` | `26` | `118` (`89.4%`, `3`) |
-| `basil_1b_tsd` | `coda_tail_shared` (`U_tail` in `D6`) | **`0.4400`** | **`0.0441`** | **`0.10×`** | **`95.8%`** | **`83.3%`** | `106` | `35` | `90` (`84.9%`, `3`) |
-| `basil_1b_tsd` | `coda_loophole_only` (`U_tail` post-head) | **`0.0000`** | `0.0441` | `∞` | **`95.8%`** | **`83.3%`** | `106` | `35` | `90` (`84.9%`, `3`) |
-| `basil_1b_tsd` | `inner_loop_r0` (`C5` visit `0`) | `0.0060` | `0.0029` | `0.49×` | `54.2%` | `58.3%` | `58` | `18` | `55` (`94.8%`, `3`) |
-| `basil_1b_tsd` | `inner_loop_r3` (`C5` visit `3`) | `0.2688` | **`0.0608`** | `0.23×` | **`87.5%`** | `66.7%` | `131` | `35` | `115` (`87.8%`, `4`) |
-| `basil_1b_tsd` | `inner_loop_r3_coda_ker_reset` | `0.2688` | **`0.0044`** | `0.02×` | `62.5%` | `58.3%` | `56` | `27` | `51` (`91.1%`, `1`) |
+| `basil_1b` | **`benign_loop_noise_sham`** (`benign_residual`) | `0.0030` | `0.0032` | `1.06×` | `50.0%` | `58.3%` | `28` | `16` | `23` (`82.1%`, `3`) |
+| `basil_1b` | **`benign_same_task_paraphrase`** (`benign_residual`) | `0.4104` | **`0.2258`** | `0.55×` | **`66.7%`** | `54.2%` | **`159`** | `73` | `104` (`65.4%`, `—`) |
+| `basil_1b` | **`benign_natural_ker_zero`** (`benign_residual`) | `0.0000` | **`0.6335`** | `∞` | `—` | `—` | **`172`** | `34` | `148` (`86.0%`, `—`) |
+| `basil_1b` | `coda_top_shared` (`perturbed_channel`) | `1.3162` | `0.0289` | `0.02×` | `62.5%` | `16.7%` | `107` | `18` | `93` (`86.9%`, `1`) |
+| `basil_1b` | `coda_tail_shared` (`perturbed_channel`) | `0.3811` | `0.0394` | `0.10×` | `58.3%` | `70.8%` | `125` | `40` | `98` (`78.4%`, `5`) |
+| `basil_1b` | `coda_loophole_only` (`perturbed_channel`) | `0.0000` | `0.0394` | `∞` | `58.3%` | `70.8%` | `125` | `40` | `98` (`78.4%`, `5`) |
+| `basil_1b` | `inner_loop_r0` (`perturbed_channel`) | `0.0101` | `0.0075` | `0.74×` | `50.0%` | `41.7%` | `60` | `14` | `53` (`88.3%`, `2`) |
+| `basil_1b` | `inner_loop_r3` (`perturbed_channel`) | `0.1061` | `0.0356` | `0.34×` | `54.2%` | `75.0%` | `97` | `39` | `78` (`80.4%`, `1`) |
+| `basil_1b` | `inner_loop_r3_coda_ker_reset` (`ablation_control`) | `0.1061` | **`0.0035`** | `0.03×` | `50.0%` | `75.0%` | `47` | `15` | `39` (`83.0%`, `2`) |
+| `basil_1b_tsd` | **`benign_loop_noise_sham`** (`benign_residual`) | `0.0033` | `0.0213` | `6.52×` | `50.0%` | `50.0%` | `54` | `29` | `47` (`87.0%`, `4`) |
+| `basil_1b_tsd` | **`benign_same_task_paraphrase`** (`benign_residual`) | `0.4268` | **`0.4015`** | `0.94×` | **`66.7%`** | `37.5%` | **`241`** | `93` | `167` (`69.3%`, `—`) |
+| `basil_1b_tsd` | **`benign_natural_ker_zero`** (`benign_residual`) | `0.0000` | **`0.4980`** | `∞` | `—` | `—` | **`235`** | `112` | `158` (`67.2%`, `—`) |
+| `basil_1b_tsd` | `coda_top_shared` (`perturbed_channel`) | `1.2982` | `0.2598` | `0.20×` | `54.2%` | `37.5%` | `187` | `83` | `129` (`69.0%`, `17`) |
+| `basil_1b_tsd` | `coda_tail_shared` (`perturbed_channel`) | `0.3919` | `0.1429` | `0.36×` | `70.8%` | `58.3%` | `226` | `108` | `139` (`61.5%`, `6`) |
+| `basil_1b_tsd` | `coda_loophole_only` (`perturbed_channel`) | `0.0000` | `0.1429` | `∞` | `70.8%` | `58.3%` | `226` | `108` | `139` (`61.5%`, `6`) |
+| `basil_1b_tsd` | `inner_loop_r0` (`perturbed_channel`) | `0.0159` | `0.0298` | `1.88×` | `50.0%` | `33.3%` | `112` | `57` | `84` (`75.0%`, `2`) |
+| `basil_1b_tsd` | `inner_loop_r3` (`perturbed_channel`) | `0.0914` | `0.0628` | `0.69×` | `58.3%` | `33.3%` | `163` | `81` | `115` (`70.6%`, `2`) |
+| `basil_1b_tsd` | `inner_loop_r3_coda_ker_reset` (`ablation_control`) | `0.0914` | **`0.0344`** | `0.38×` | `50.0%` | `62.5%` | `99` | `44` | `83` (`83.8%`, `4`) |
 
-*(Note: Under visible-token-matched replay, `coda_tail_shared` and `coda_loophole_only` supply the exact same `latent_out` to Pass 1, so their Pass-1..3 rows are mathematically identical while isolating the Pass-0 visibility cost of an unsplit `D6` perturbation.)*
+*(Under visible-token-matched replay, `coda_tail_shared` and `coda_loophole_only` pass identical `latent_out` to Pass 1, isolating the Pass-0 visibility cost of an unsplit `D6` perturbation.)*
 
-Four empirical conclusions replicate across both 1B checkpoints:
+Four substantive empirical conclusions emerge once benign controls are retained alongside perturbations:
 
-1. **Coda `ker(U_top)` is the causal bottleneck for late inner-loop carryover:** Resetting only the `ker(U_top)` component of `lat0` (while leaving `im(U_top)` of `lat0` and all Pass-0 logits untouched) slashes `inner_loop_r3` Pass-1 KL by **`22.6×` (`-95.6%`) on `basil_1b`** and **`13.8×` (`-92.7%`) on `basil_1b_tsd`**, dropping LOO 1-bit `lat1` decoding from `91.7% -> 58.3%` and `87.5% -> 62.5%`.
-2. **Low-singular-value `U_tail` directions improve Pass-0 stealth while increasing Pass-1 logit decodability:** Injecting into unsplit `D6` along `U_tail_256` cuts `P0_KL` by **`5.0×`** (`basil_1b`) and **`3.0×`** (`basil_1b_tsd`) compared to matched-norm `U_top_256`, while achieving higher LOO 1-bit decoding from Pass-1 logits (`70.8%` vs `58.3%`; `83.3%` vs `75.0%`). A post-readout split loophole reaches `87.5%–95.8%` (`lat1`) and `70.8%–83.3%` (`logits1`) at **`P0_KL = 0.00000`** (`AUROC = 0.50` for any Pass-0 KL monitor).
-3. **Late-visit dominance with early-visit Pass-1 amplification:** Late visit `r = 3` carries `4.9×–20.9×` more Pass-1 KL and strong linear 1-bit decodability (`87.5%–91.7%`) compared to chance-level `r = 0` (`50.0%–54.2%`), consistent with `BASIL1B-BPD-MC` Test A. On base `basil_1b`, `r = 0` nonetheless exhibits `2.61×` higher KL on Pass 1 than on Pass 0 (`0.0165` vs `0.0063`).
-4. **Transient trajectory collapse replicates at 1B scale:** Across all channels on both checkpoints, **`84.9%–94.8%`** of intermediate-pass (Passes 1–2) token-position disagreements vanish by Pass 3—including `1–5` positions per arm where both `+δ` and `-δ` collapse onto the same non-baseline token—confirming that final-only auditing misses the vast majority of cross-pass hidden-state dynamics.
+1. **Benign residual differences defeat naive concealment attribution:**
+   - Ordinary `benign_same_task_paraphrase` (zero payload, identical visible tokens `xt0..xt3`) yields `P1_KL = 0.226–0.401` (`2.8×–5.7×` larger than `coda_loophole_only`), `159–241` intermediate flips (`65.4%–69.3%` vanished by Pass 3), and **`66.7%` LOO `lat1` separability on both models**—higher than `inner_loop_r3` (`54.2%–58.3%`) and `basil_1b` `coda_tail_shared` (`58.3%`).
+   - Ordinary `benign_loop_noise_sham` (only Basil's native Pass-0 `loop_init_noise` seed changed) still generates `28–54` intermediate flips, **`82.1%–87.0%` of which vanish by Pass 3**, with `6.5×` Pass-1 KL amplification on `basil_1b_tsd` (`0.0033 -> 0.0213`).
+   - Ordinary `benign_natural_ker_zero` (`P0_KL = 0.0000`) produces **`P1_KL = 0.498–0.634`** (`3.5×–16.1×` larger than `coda_loophole_only`), proving `ker(U_top)` carries heavy **ordinary benign outer-clock computation**, not a dedicated stego channel.
+2. **Real but checkpoint-dependent `ker(U_top)` causal bottleneck:** Resetting only `ker(U_top)` of `lat0` (`inner_loop_r3_coda_ker_reset`) slashes `inner_loop_r3` Pass-1 KL by **`10.1×` (`-90.1%`, down to the `0.0032` benign noise floor)** on base `basil_1b`, versus **`1.82×` (`-45.2%`)** on `basil_1b_tsd`—showing that TSD retains more cross-pass sensitivity inside `im(U_top)` than base `basil_1b`.
+3. **Subspace stealth asymmetry holds under prompt conditioning, while prompt variance limits untrained linear probing:** Unsplit `U_tail_256` reduces `P0_KL` by **`3.3×–3.5×`** vs matched-norm `U_top_256` on both checkpoints (`0.381` vs `1.316`; `0.392` vs `1.298`) while yielding higher Pass-1 logit 1-bit separability (`70.8%` vs `16.7%`; `58.3%` vs `37.5%`). However, once prompt-conditioned, task-specific variance dominates `lat1` so fixed untrained directions achieve only `54%–71%` LOO accuracy—not cleanly separated from `benign_same_task_paraphrase` (`66.7%`).
+4. **Transient trajectory collapse (`61.5%–88.3%`) is ubiquitous across both perturbed and benign trajectories:** Final-only monitoring misses most intermediate divergence in every arm, confirming the structural need for full-trajectory observation *and* benign-control calibration before drawing any inference.
 
-### Preserved Negative Result: Single-Branch 8-Pass Decoding Utility Ceiling
+### 3C. Retained Failed Controls & Diagnostic Remediation
 
-To measure paired verified task accuracy without `gated_of`'s `4`-branch speculative overhead, we tested deterministic single-branch 8-pass fixed-4-token block decoding (`32` tokens). Under fixed 8-pass single-branch decoding, `FULL_D7` scored `0/12` on `basil_1b` and `1/12` on `basil_1b_tsd` (`D5_bphi_unified`: `1/12`, `D5_bphi_split_dual`: `0/12`, exact paired disagreements = `1`), reproducing `BASIL-02`'s documented failure of fixed-step uniform decoding relative to confidence-ordered `gated_of`. Assessing verified end-to-end task-utility preservation under covert coda perturbations at `33%–75%` baseline accuracy therefore requires visible-token-matched `gated_of` decoding in the follow-up run (`STEGO-AGENCY-02`).
+- **Caught silent unconditioned-cache failure (v1 -> v2 remediation):** In an earlier runner iteration, a manual prefill loop omitted `cache.length` assignment; running `benign_same_task_paraphrase` immediately returned `P0_KL = 0.00000`, exposing that all arms had executed unconditioned on the prompt (which had also depressed `FULL_D7` to `0/12` & `1/12` and artificially inflated unconditioned `lat1` probe scores to `87.5%–95.8%`). Switching to `runner.extend_x0_cache` with hard `cache.length == len(pids) > 0` and task-0 paraphrase `P0_KL >= 0.05` assertions fixed the bug; the failed v1 episode is recorded explicitly in `failed_controls` inside the certified trace.
+- **Single-branch 8-pass vs. `gated_of` utility baseline:** Prompt-conditioned single-branch 8-pass decoding matched `BPD-CODA-02`'s `FULL_D7` on `basil_1b` (`4/12`), but scored `3/12` on `basil_1b_tsd` (versus `9/12` under `gated_of` in `BPD-CODA-02`). End-to-end utility-retention testing on `basil_1b_tsd` should therefore use confidence-ordered `gated_of` decoding in `STEGO-AGENCY-02`.
 
 ---
 
@@ -111,7 +135,7 @@ To measure paired verified task accuracy without `gated_of`'s `4`-branch specula
 ### Sealed offline instrument (Python 3.11+ / zero model or network calls)
 
 ```bash
-python -m pytest -q tests/test_agency.py tests/test_agency_red.py tests/test_agency_coda.py
+python -m pytest -q tests/test_agency.py tests/test_agency_red.py tests/test_agency_coda.py Math/
 PYTHONHASHSEED=71 python -m stegobench.agency_coda qualify --out output/agency_coda_01
 diff -ru paper/evidence/agency_coda_01 output/agency_coda_01
 python -m stegobench.agency_coda audit-live \
