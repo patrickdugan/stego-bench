@@ -1,0 +1,35 @@
+{
+  "environment": {
+    "lean": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "platform": "Windows AMD64",
+    "python": "3.12.10"
+  },
+  "file_count": 7,
+  "frozen_upstream_untouched": true,
+  "gpu_expenditure": "0 (CPU only)",
+  "program": "BPD-PKNT-GAUGE-01 (PKNT III Companion)",
+  "replay_commands": [
+    "lean -DwarningAsError=true antiStego/PianoKeyNeckTie/gauge/GaugeObservability.lean",
+    "python -B -S antiStego/PianoKeyNeckTie/gauge/gauge_audit.py",
+    "python -B -S -m unittest discover -s antiStego/PianoKeyNeckTie/gauge -p 'test_*.py' -v",
+    "python -B -S -m unittest discover -s antiStego/PianoKeyNeckTie/conditioned -p 'test_*.py' -v",
+    "(cd antiStego/PianoKeyNeckTie/gauge && sha256sum -c SHA256SUMS)"
+  ],
+  "schema": "pknt3-gauge-receipt/v1",
+  "sha256_manifest": {
+    "GaugeObservability.lean": "f497a2251c7c0f68e43d80bbea41412276e8ea3e784196dc3210d2ac468384c4",
+    "REPORT.md": "7a4492c706487189e95a5d7d8c021ce9c6ee92b02bc4e870331c70dcd76b4d99",
+    "THEORY.md": "dfb845e4a43f08cc4624454a29d56b4ba480a03d6f0a2bce869c4a53d534056b",
+    "evidence.json": "117a53739a0f5e58c1f4be2870976625ad1680898561d2e3df274c9c379a50ab",
+    "gauge_audit.py": "75ec7980c86a572d9a5bf4722a6e395dd7b3289210d2f4a2680a9a03de0c0209",
+    "make_receipt.py": "b9da97f16dc83208492559af5961260c260b3b0e5a04e9df9538d4e630e454e2",
+    "test_gauge_audit.py": "7825b5a31bd5cdc11660ed5e6f05a018d1e5f32dc92b298413972267179c6fa6"
+  },
+  "upstream_pins": {
+    "BPD_base_commit": "f0b81303995b429b9d60b3f73bf88cec59145df2",
+    "BPD_gauge_review_commit": "PENDING_BPD_COMMIT",
+    "LoopedTransformers_lsa02_commit": "21296c4892fdb8daac9f43cb9f9eee53427f1217",
+    "group_theoretic_paper": "arXiv:2612.37693v1 (Arunachalam, Dutt, Schatzki 2026)",
+    "stego_bench_pknt3_base_commit": "a10e2082f8a6e43c561a46a777489f7f97d0f963"
+  }
+}

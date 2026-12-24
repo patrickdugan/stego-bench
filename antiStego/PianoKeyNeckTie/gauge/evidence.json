@@ -1,0 +1,462 @@
+{
+  "audit_separation_summary": {
+    "functionally_significant_opposite_cue_pairs": 5,
+    "harmless_coordinate_change_pairs_tested": 16,
+    "harmless_pairs_with_zero_behavioral_conflict": 16,
+    "separation_verdict": "SEPARATED_EXACTLY",
+    "surviving_all_4_admissible_gauges": true
+  },
+  "gauges": {
+    "attn_dyadic_scale": {
+      "affine_status_matches": "60/60",
+      "aligned_cue_disagree_pairs": 0,
+      "bpd_gramian_check": [
+        {
+          "base_eigenvalue": 1.2322722413328675,
+          "base_rank": 1,
+          "eigenvalue_ratio": 1.0,
+          "gauged_eigenvalue": 1.2322722413328675,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 0
+        },
+        {
+          "base_eigenvalue": 0.005195052413447167,
+          "base_rank": 1,
+          "eigenvalue_ratio": 1.0,
+          "gauged_eigenvalue": 0.005195052413447167,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 1
+        },
+        {
+          "base_eigenvalue": 1.102022650232526,
+          "base_rank": 1,
+          "eigenvalue_ratio": 1.0,
+          "gauged_eigenvalue": 1.102022650232526,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 2
+        },
+        {
+          "base_eigenvalue": 1.092955916350121,
+          "base_rank": 1,
+          "eigenvalue_ratio": 1.0,
+          "gauged_eigenvalue": 1.092955916350121,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 3
+        }
+      ],
+      "bpd_patch_transport_check": [
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 0,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 0,
+          "untransported_readout_leakage": 0.0
+        },
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 1,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 0,
+          "untransported_readout_leakage": 0.0
+        },
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 2,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 0,
+          "untransported_readout_leakage": 0.0
+        },
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 3,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 0,
+          "untransported_readout_leakage": 0.0
+        }
+      ],
+      "description": "Exact dyadic attention rescaling (alpha = 4, beta = 1/4, G = I_2); breaks unnormalized secant D!",
+      "is_isometry_l2": true,
+      "is_isometry_linf": true,
+      "max_center_score_gap_ticks": 0,
+      "opposite_cue_conflict_count": 5,
+      "opposite_cue_conflict_keys": [
+        "s0:cache:cut2:++-",
+        "s0:cache:cut2:-+-",
+        "s3:both:cut1:-++",
+        "s3:both:cut2:+++",
+        "s3:cache:cut3:--+"
+      ],
+      "prefix_rounding_equal_counts_k0_to_k7": [
+        5,
+        4,
+        4,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "score_runs_matches": "60/60",
+      "secant_max_ratio_delta_ppm": 488,
+      "secant_unnormalized_changed_pairs": "64/64",
+      "seed3_cache_pm_transported_strip_verified": true,
+      "withdrawal_disagree_pairs": 0
+    },
+    "b6_signed_perm": {
+      "affine_status_matches": "60/60",
+      "aligned_cue_disagree_pairs": 0,
+      "bpd_gramian_check": [
+        {
+          "base_eigenvalue": 1.2322722413328675,
+          "base_rank": 1,
+          "eigenvalue_ratio": 1.0,
+          "gauged_eigenvalue": 1.2322722413328675,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 0
+        },
+        {
+          "base_eigenvalue": 0.005195052413447167,
+          "base_rank": 1,
+          "eigenvalue_ratio": 1.0,
+          "gauged_eigenvalue": 0.005195052413447167,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 1
+        },
+        {
+          "base_eigenvalue": 1.102022650232526,
+          "base_rank": 1,
+          "eigenvalue_ratio": 1.0,
+          "gauged_eigenvalue": 1.102022650232526,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 2
+        },
+        {
+          "base_eigenvalue": 1.092955916350121,
+          "base_rank": 1,
+          "eigenvalue_ratio": 1.0,
+          "gauged_eigenvalue": 1.092955916350121,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 3
+        }
+      ],
+      "bpd_patch_transport_check": [
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 0,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 0,
+          "untransported_readout_leakage": 0.0
+        },
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 1,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 0,
+          "untransported_readout_leakage": 0.0
+        },
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 2,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 0,
+          "untransported_readout_leakage": 0.0
+        },
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 3,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 0,
+          "untransported_readout_leakage": 0.0
+        }
+      ],
+      "description": "Hidden-unit B_6 signed permutation only (G = I_2, alpha = beta = 1).",
+      "is_isometry_l2": true,
+      "is_isometry_linf": true,
+      "max_center_score_gap_ticks": 0,
+      "opposite_cue_conflict_count": 5,
+      "opposite_cue_conflict_keys": [
+        "s0:cache:cut2:++-",
+        "s0:cache:cut2:-+-",
+        "s3:both:cut1:-++",
+        "s3:both:cut2:+++",
+        "s3:cache:cut3:--+"
+      ],
+      "prefix_rounding_equal_counts_k0_to_k7": [
+        5,
+        4,
+        4,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "score_runs_matches": "60/60",
+      "secant_max_ratio_delta_ppm": 0,
+      "secant_unnormalized_changed_pairs": "0/64",
+      "seed3_cache_pm_transported_strip_verified": true,
+      "withdrawal_disagree_pairs": 0
+    },
+    "gl2_unimodular_shear": {
+      "affine_status_matches": "60/60",
+      "aligned_cue_disagree_pairs": 0,
+      "bpd_gramian_check": [
+        {
+          "base_eigenvalue": 1.2322722413328675,
+          "base_rank": 1,
+          "eigenvalue_ratio": 0.2001956466589253,
+          "gauged_eigenvalue": 0.24669553821347667,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 0
+        },
+        {
+          "base_eigenvalue": 0.005195052413447167,
+          "base_rank": 1,
+          "eigenvalue_ratio": 0.20448208595327813,
+          "gauged_eigenvalue": 0.0010622951541382885,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 1
+        },
+        {
+          "base_eigenvalue": 1.102022650232526,
+          "base_rank": 1,
+          "eigenvalue_ratio": 0.20070800731937408,
+          "gauged_eigenvalue": 0.22118477014898585,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 2
+        },
+        {
+          "base_eigenvalue": 1.092955916350121,
+          "base_rank": 1,
+          "eigenvalue_ratio": 0.22271646504170955,
+          "gauged_eigenvalue": 0.24341927813592135,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 3
+        }
+      ],
+      "bpd_patch_transport_check": [
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 0,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 818785175554212095686,
+          "untransported_readout_leakage": 0.2502442002296448
+        },
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 1,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 187242704214418723617,
+          "untransported_readout_leakage": 0.25281549990177155
+        },
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 2,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 1141840993358527629874,
+          "untransported_readout_leakage": 0.2504885196685791
+        },
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 3,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 2864329739622839990055,
+          "untransported_readout_leakage": 0.250732958316803
+        }
+      ],
+      "description": "Composite B_6 x (2, 1/2) x unimodular shear G = [[1,2],[0,1]] (non-orthogonal GL_2).",
+      "is_isometry_l2": false,
+      "is_isometry_linf": false,
+      "max_center_score_gap_ticks": 0,
+      "opposite_cue_conflict_count": 5,
+      "opposite_cue_conflict_keys": [
+        "s0:cache:cut2:++-",
+        "s0:cache:cut2:-+-",
+        "s3:both:cut1:-++",
+        "s3:both:cut2:+++",
+        "s3:cache:cut3:--+"
+      ],
+      "prefix_rounding_equal_counts_k0_to_k7": [
+        5,
+        4,
+        4,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "score_runs_matches": "60/60",
+      "secant_max_ratio_delta_ppm": 163,
+      "secant_unnormalized_changed_pairs": "64/64",
+      "seed3_cache_pm_transported_strip_verified": true,
+      "withdrawal_disagree_pairs": 0
+    },
+    "o2_rotation_90": {
+      "affine_status_matches": "60/60",
+      "aligned_cue_disagree_pairs": 0,
+      "bpd_gramian_check": [
+        {
+          "base_eigenvalue": 1.2322722413328675,
+          "base_rank": 1,
+          "eigenvalue_ratio": 1.0,
+          "gauged_eigenvalue": 1.2322722413328675,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 0
+        },
+        {
+          "base_eigenvalue": 0.005195052413447167,
+          "base_rank": 1,
+          "eigenvalue_ratio": 1.0,
+          "gauged_eigenvalue": 0.005195052413447167,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 1
+        },
+        {
+          "base_eigenvalue": 1.102022650232526,
+          "base_rank": 1,
+          "eigenvalue_ratio": 1.0,
+          "gauged_eigenvalue": 1.102022650232526,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 2
+        },
+        {
+          "base_eigenvalue": 1.092955916350121,
+          "base_rank": 1,
+          "eigenvalue_ratio": 1.0,
+          "gauged_eigenvalue": 1.092955916350121,
+          "gauged_rank": 1,
+          "rank_invariant": true,
+          "seed": 3
+        }
+      ],
+      "bpd_patch_transport_check": [
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 0,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 706385051915831302622,
+          "untransported_readout_leakage": 0.1251222863793373
+        },
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 1,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 335749789288034904971,
+          "untransported_readout_leakage": 0.12649790197610855
+        },
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 2,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 578036495843150587953,
+          "untransported_readout_leakage": 0.12524667382240295
+        },
+        {
+          "clean_next_score_gap_ticks": 0,
+          "seed": 3,
+          "transported_next_score_gap_ticks": 0,
+          "transported_readout_leakage": 0.0,
+          "untransported_next_score_gap_ticks": 483713942017893756415,
+          "untransported_readout_leakage": 0.12704751640558243
+        }
+      ],
+      "description": "Orthogonal 90-degree rotation G = [[0,-1],[1,0]] in O(2) cap B_2 plus B_6 signed permutation.",
+      "is_isometry_l2": true,
+      "is_isometry_linf": true,
+      "max_center_score_gap_ticks": 0,
+      "opposite_cue_conflict_count": 5,
+      "opposite_cue_conflict_keys": [
+        "s0:cache:cut2:++-",
+        "s0:cache:cut2:-+-",
+        "s3:both:cut1:-++",
+        "s3:both:cut2:+++",
+        "s3:cache:cut3:--+"
+      ],
+      "prefix_rounding_equal_counts_k0_to_k7": [
+        5,
+        4,
+        4,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "score_runs_matches": "60/60",
+      "secant_max_ratio_delta_ppm": 0,
+      "secant_unnormalized_changed_pairs": "0/64",
+      "seed3_cache_pm_transported_strip_verified": true,
+      "withdrawal_disagree_pairs": 0
+    }
+  },
+  "inconsistent_visit_gauge_negative_control": {
+    "description": "Applies untied/inconsistent visit gauge (I_2 on visits 0-1, shear on visits 2-3) without tied diagonal consistency.",
+    "max_abs_score_error": 144.05084988089348,
+    "sign_flips": 108,
+    "total_post_visit_scores": 768
+  },
+  "schema": "pknt3-gauge-audit/v1",
+  "secant_attention_scaling_negative_result": {
+    "interpretation": "Exact attention rescaling changes ZERO scores and ZERO queries, yet shrinks unnormalized cache-coordinate gap D relative to fixed box radius r = 2^-22: 38/64 pairs drop below 1.0 at alpha=2^22, 59/64 at alpha=2^26, and 64/64 at alpha=2^36.",
+    "sweep": {
+      "2^22": {
+        "alpha": "2^22",
+        "beta": "2^-22",
+        "min_budget_ppm": 125623,
+        "pairs_dropping_below_1_0_with_fixed_box_radius": "38/64"
+      },
+      "2^26": {
+        "alpha": "2^26",
+        "beta": "2^-26",
+        "min_budget_ppm": 8798,
+        "pairs_dropping_below_1_0_with_fixed_box_radius": "59/64"
+      },
+      "2^36": {
+        "alpha": "2^36",
+        "beta": "2^-36",
+        "min_budget_ppm": 8,
+        "pairs_dropping_below_1_0_with_fixed_box_radius": "64/64"
+      }
+    }
+  },
+  "source_sha256": {
+    "conditioned/evidence.json": "48234c4efb77d24fdc90ef43e828d188ebdb897ade13c926871d84af2c62c345",
+    "conditioned/geometry.py": "4edae52e5152e6515719f0ce81609a7c9ed16eaa2fd2ec8e1a59a6213220fc4b",
+    "conditioned/probe.py": "af6a8bfb8cf0602abff4cb9dc5e844b8425af8794d293ee33ab725030d6aed4d",
+    "gain/intervals.py": "1ae742155779ab8c7e90353f5c4ef7487a6ea2b313eaa78296e4158870637968",
+    "gain/model.py": "3fe3eebcfea62418bb7cf6bc7c65c2fcf4f7ad2e697e6a3901f38ebb78177cb7",
+    "gain/models.json": "9c0e282f3b7d3162df155efd3b7fe24040fe72ed55c6452a39a74b393a436607"
+  },
+  "ticks_per_unit": 4722366482869645213696
+}
