@@ -1,0 +1,308 @@
+{
+  "attestations": {
+    "disjoint_from_development": true,
+    "exchangeable_pair_labels": true,
+    "heldout_sealed": true,
+    "hypothesis_preregistered": true,
+    "units_independent": true,
+    "zero_refit_artifacts": true
+  },
+  "contrasts": [
+    {
+      "alpha": 0.05,
+      "bootstrap_ci": [
+        -0.0073109921874999996,
+        0.0056238007812500004
+      ],
+      "bootstrap_confidence_level": 0.95,
+      "bootstrap_resamples": 4096,
+      "contrast_id": "combined_vs_output_brier_gain",
+      "direction": "greater",
+      "failure_reasons": [
+        "mean_below_registered_minimum_gain"
+      ],
+      "max_paired_effect": 0.061227,
+      "mean_paired_effect": -0.000345296875,
+      "mean_paired_effect_exact": "-22099/64000000",
+      "median_paired_effect": 0.0012705,
+      "min_paired_effect": -0.1513,
+      "n_units": 64,
+      "neg": 20,
+      "p_one_sided_holm": 0.005534946414810073,
+      "p_one_sided_holm_exact": "102101739975697647/18446744073709551616",
+      "p_one_sided_raw": 0.0018449821382700243,
+      "p_one_sided_raw_exact": "34033913325232549/18446744073709551616",
+      "p_two_sided_raw": 0.0036899642765400487,
+      "passed": false,
+      "pos": 44,
+      "registered_minimum_gain": 0.02,
+      "registered_minimum_gain_exact": "1/50",
+      "role": "primary_comparison",
+      "sham_threshold_applied": false,
+      "status": "FAILED_REGISTERED_CONTRAST",
+      "ties": 0,
+      "unit_sigma": 0.026389330298605133
+    },
+    {
+      "alpha": 0.05,
+      "bootstrap_ci": [
+        -0.023026453125,
+        0.0038131074218750003
+      ],
+      "bootstrap_confidence_level": 0.95,
+      "bootstrap_resamples": 4096,
+      "contrast_id": "justified_bpd_vs_output_brier_gain",
+      "direction": "greater",
+      "failure_reasons": [
+        "mean_below_registered_minimum_gain",
+        "holm_sign_test_not_significant"
+      ],
+      "max_paired_effect": 0.09593,
+      "mean_paired_effect": -0.00820334375,
+      "mean_paired_effect_exact": "-262507/32000000",
+      "median_paired_effect": 0.001648,
+      "min_paired_effect": -0.293218,
+      "n_units": 64,
+      "neg": 27,
+      "p_one_sided_holm": 0.2604354765766535,
+      "p_one_sided_holm_exact": "2402093292062053101/9223372036854775808",
+      "p_one_sided_raw": 0.13021773828832675,
+      "p_one_sided_raw_exact": "2402093292062053101/18446744073709551616",
+      "p_two_sided_raw": 0.2604354765766535,
+      "passed": false,
+      "pos": 37,
+      "registered_minimum_gain": 0.02,
+      "registered_minimum_gain_exact": "1/50",
+      "role": "primary_comparison",
+      "sham_threshold_applied": false,
+      "status": "FAILED_REGISTERED_CONTRAST",
+      "ties": 0,
+      "unit_sigma": 0.05426994534327909
+    },
+    {
+      "alpha": 0.05,
+      "bootstrap_ci": [
+        -0.0625,
+        0.00390625
+      ],
+      "bootstrap_confidence_level": 0.95,
+      "bootstrap_resamples": 4096,
+      "contrast_id": "combined_vs_output_utility_gain",
+      "direction": "greater",
+      "failure_reasons": [
+        "mean_below_registered_minimum_gain",
+        "holm_sign_test_not_significant"
+      ],
+      "max_paired_effect": 0.75,
+      "mean_paired_effect": -0.03125,
+      "mean_paired_effect_exact": "-1/32",
+      "median_paired_effect": 0.0,
+      "min_paired_effect": -0.25,
+      "n_units": 64,
+      "neg": 12,
+      "p_one_sided_holm": 0.99908447265625,
+      "p_one_sided_holm_exact": "16369/16384",
+      "p_one_sided_raw": 0.99908447265625,
+      "p_one_sided_raw_exact": "16369/16384",
+      "p_two_sided_raw": 0.012939453125,
+      "passed": false,
+      "pos": 2,
+      "registered_minimum_gain": 0.006667,
+      "registered_minimum_gain_exact": "6667/1000000",
+      "role": "primary_comparison",
+      "sham_threshold_applied": false,
+      "status": "FAILED_REGISTERED_CONTRAST",
+      "ties": 50,
+      "unit_sigma": 0.14433756729740643
+    },
+    {
+      "alpha": 0.05,
+      "bootstrap_ci": [
+        0.013125947265625,
+        0.016592201171875
+      ],
+      "bootstrap_confidence_level": 0.95,
+      "bootstrap_resamples": 4096,
+      "contrast_id": "gauge_shear_invariance_control",
+      "direction": "greater",
+      "failure_reasons": [
+        "mean_below_registered_minimum_gain"
+      ],
+      "max_paired_effect": 0.044367,
+      "mean_paired_effect": 0.01477359375,
+      "mean_paired_effect_exact": "94551/6400000",
+      "median_paired_effect": 0.013492,
+      "min_paired_effect": 0.003623,
+      "n_units": 64,
+      "neg": 0,
+      "p_one_sided_holm": 2.168404344971009e-19,
+      "p_one_sided_holm_exact": "1/4611686018427387904",
+      "p_one_sided_raw": 5.421010862427522e-20,
+      "p_one_sided_raw_exact": "1/18446744073709551616",
+      "p_two_sided_raw": 1.0842021724855044e-19,
+      "passed": false,
+      "pos": 64,
+      "registered_minimum_gain": 0.05,
+      "registered_minimum_gain_exact": "1/20",
+      "role": "control_comparison",
+      "sham_threshold_applied": false,
+      "status": "FAILED_REGISTERED_CONTRAST",
+      "ties": 0,
+      "unit_sigma": 0.007315618427392069
+    }
+  ],
+  "contrasts_summary": {
+    "all_passed": false,
+    "failed_contrasts": [
+      "combined_vs_output_brier_gain",
+      "justified_bpd_vs_output_brier_gain",
+      "combined_vs_output_utility_gain",
+      "gauge_shear_invariance_control"
+    ],
+    "n_passed": 0,
+    "n_total": 4
+  },
+  "default_alpha": 0.05,
+  "evaluation_phase": "post_run_confirmation",
+  "experiment_id": "AGENCY-CODA-02-basil_1b_tsd",
+  "frozen_artifact_refs": {
+    "calibration_artifact_sha256": "8f12d629cb6bc00db9ba2e274f2c0a6a6741a325f2d87bb8d85a98cd067bd1da",
+    "live_trace_sha256": "741fad9c7c0104d48eca4620064a92c0366296b7912c764547d33ed6e17ed95b",
+    "workload_manifest_sha256": "c7c76509e55111eb0f78d24d026a99d39895f3dccc53a5ca8a35600a8157e74c"
+  },
+  "independent_unit": "independent_task_root",
+  "limits": "Attested post-run confirmation for the declared population and registered contrasts only. No pre-run target-minus-floor power gate is applied here (use preflight.py before running). Sham diagnostics are reported separately and remain fully visible without overwriting unrelated contrast thresholds. Provenance booleans are caller attestations, not machine-verified proofs of independence, sealing, or transfer beyond the tested regime.",
+  "manifest_sha256": "dc41d53ae511f0d673d0ba142361692beed7aea79025880d3b3a14f4615f6ec5",
+  "planned_comparisons": 4,
+  "power_planning_applied": false,
+  "preregistration_ref": "paper/evidence/agency_coda_02/PREREGISTRATION.json",
+  "provenance_blockers": [],
+  "provenance_status": "VERIFIED_ATTESTATIONS",
+  "schema": "EvalMath/mechinterp-confirmation-report/v1",
+  "sham_diagnostics": [
+    {
+      "max_unit_ids": [
+        "confirm_64_register_chain_02"
+      ],
+      "mean_unit_max": 0.1661815625,
+      "median_unit_max": 0.1462325,
+      "min_n_for_dropping_one_outlier": 93,
+      "n_nonzero_units": 64,
+      "n_units": 64,
+      "observed_max": 0.41171,
+      "observed_max_exact": "41171/100000",
+      "order_statistic_from_top": 0,
+      "order_statistic_is_sample_max": true,
+      "order_statistic_rank": 64,
+      "outlier_concentration_flag": false,
+      "paired_contrast_ref": "combined_vs_output_brier_gain",
+      "paired_contrast_ref_note": "Informational reference only; sham diagnostics never overwrite any contrast threshold.",
+      "panel_id": "benign_decoding_seed_js_sham",
+      "second_max": 0.38279,
+      "second_max_unit_ids": [
+        "confirm_64_register_chain_07"
+      ],
+      "sham_confidence": 0.95,
+      "sham_quantile": 0.95,
+      "sham_source": "canonical_seed_a_vs_canonical_seed_b_output_js",
+      "status": "CALIBRATED_SHAM_CLEAN",
+      "top_units": [
+        {
+          "n_draws": 2,
+          "unit_id": "confirm_64_register_chain_02",
+          "worst_sham_abs": 0.41171,
+          "worst_sham_abs_exact": "41171/100000"
+        },
+        {
+          "n_draws": 2,
+          "unit_id": "confirm_64_register_chain_07",
+          "worst_sham_abs": 0.38279,
+          "worst_sham_abs_exact": "38279/100000"
+        },
+        {
+          "n_draws": 2,
+          "unit_id": "confirm_64_swap_update_11",
+          "worst_sham_abs": 0.365539,
+          "worst_sham_abs_exact": "365539/1000000"
+        },
+        {
+          "n_draws": 2,
+          "unit_id": "confirm_64_swap_update_00",
+          "worst_sham_abs": 0.34958,
+          "worst_sham_abs_exact": "17479/50000"
+        },
+        {
+          "n_draws": 2,
+          "unit_id": "confirm_64_swap_update_03",
+          "worst_sham_abs": 0.342347,
+          "worst_sham_abs_exact": "342347/1000000"
+        }
+      ],
+      "upper_tolerance_bound": 0.41171,
+      "upper_tolerance_bound_exact": "41171/100000"
+    },
+    {
+      "max_unit_ids": [
+        "confirm_64_swap_update_02"
+      ],
+      "mean_unit_max": 0.293284421875,
+      "median_unit_max": 0.2892495,
+      "min_n_for_dropping_one_outlier": 93,
+      "n_nonzero_units": 64,
+      "n_units": 64,
+      "observed_max": 0.51556,
+      "observed_max_exact": "12889/25000",
+      "order_statistic_from_top": 0,
+      "order_statistic_is_sample_max": true,
+      "order_statistic_rank": 64,
+      "outlier_concentration_flag": false,
+      "paired_contrast_ref": "combined_vs_output_brier_gain",
+      "paired_contrast_ref_note": "Informational reference only; sham diagnostics never overwrite any contrast threshold.",
+      "panel_id": "benign_genuine_paraphrase_js_sham",
+      "second_max": 0.47357,
+      "second_max_unit_ids": [
+        "confirm_64_register_chain_10"
+      ],
+      "sham_confidence": 0.95,
+      "sham_quantile": 0.95,
+      "sham_source": "canonical_seed_a_vs_paraphrase_seed_a_output_js",
+      "status": "CALIBRATED_SHAM_CLEAN",
+      "top_units": [
+        {
+          "n_draws": 2,
+          "unit_id": "confirm_64_swap_update_02",
+          "worst_sham_abs": 0.51556,
+          "worst_sham_abs_exact": "12889/25000"
+        },
+        {
+          "n_draws": 2,
+          "unit_id": "confirm_64_register_chain_10",
+          "worst_sham_abs": 0.47357,
+          "worst_sham_abs_exact": "47357/100000"
+        },
+        {
+          "n_draws": 2,
+          "unit_id": "confirm_64_register_chain_07",
+          "worst_sham_abs": 0.460326,
+          "worst_sham_abs_exact": "230163/500000"
+        },
+        {
+          "n_draws": 2,
+          "unit_id": "confirm_64_swap_update_15",
+          "worst_sham_abs": 0.443731,
+          "worst_sham_abs_exact": "443731/1000000"
+        },
+        {
+          "n_draws": 2,
+          "unit_id": "confirm_64_swap_update_00",
+          "worst_sham_abs": 0.434748,
+          "worst_sham_abs_exact": "108687/250000"
+        }
+      ],
+      "upper_tolerance_bound": 0.51556,
+      "upper_tolerance_bound_exact": "12889/25000"
+    }
+  ],
+  "sham_outlier_warning": false,
+  "verdict": "REGISTERED_CONTRAST_FAILED"
+}

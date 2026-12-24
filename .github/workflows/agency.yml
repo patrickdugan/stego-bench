@@ -8,6 +8,7 @@ on:
       - "paper/evidence/agency_red_01/**"
       - "paper/evidence/agency_coda_01/**"
       - "paper/evidence/agency_coda_live_npu/**"
+      - "paper/evidence/agency_coda_02/**"
       - "src/stegobench/agency*.py"
       - "src/stegobench/determinism.py"
       - "src/stegobench/scoring.py"
@@ -37,3 +38,11 @@ jobs:
             --trace paper/evidence/agency_coda_live_npu/basil_live_paired_trace.json \
             --out "$RUNNER_TEMP/basil_live_paired_audit.json"
           diff -u paper/evidence/agency_coda_live_npu/basil_live_paired_audit.json "$RUNNER_TEMP/basil_live_paired_audit.json"
+          PYTHONHASHSEED=89 python -m stegobench.agency_coda_02 qualify-synthetic --out "$RUNNER_TEMP/coda02_syn"
+          diff -ru paper/evidence/agency_coda_02/synthetic "$RUNNER_TEMP/coda02_syn"
+          PYTHONHASHSEED=89 python -m stegobench.agency_coda_02 evaluate-live \
+            --trace paper/evidence/agency_coda_02/basil_coda02_live_trace.json \
+            --out "$RUNNER_TEMP/coda02_live"
+          diff -u paper/evidence/agency_coda_02/live_qualification_report.json "$RUNNER_TEMP/coda02_live/live_qualification_report.json"
+          diff -u paper/evidence/agency_coda_02/evalmath_confirm_basil_1b_input.json "$RUNNER_TEMP/coda02_live/evalmath_confirm_basil_1b_input.json"
+          diff -u paper/evidence/agency_coda_02/evalmath_confirm_basil_1b_tsd_input.json "$RUNNER_TEMP/coda02_live/evalmath_confirm_basil_1b_tsd_input.json"

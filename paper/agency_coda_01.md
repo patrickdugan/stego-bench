@@ -1,6 +1,6 @@
 # STEGO-AGENCY-CODA-01 | Coda Null-Space and Inner-Loop Trajectory Audits
 
-**24 December 2026** · [Sealed scorer](../src/stegobench/agency_coda.py) · [Offline bundle](evidence/agency_coda_01/) · [Live XDNA2 NPU traces](evidence/agency_coda_live_npu/) · [Investigator prompt](evidence/agency_coda_01/investigator.txt) · [Out-of-process NPU runner](../stego_r/basil_coda_audit.py)
+**24 December 2026** · [Sealed scorer](../src/stegobench/agency_coda.py) · [Offline bundle](evidence/agency_coda_01/) · [Live XDNA2 NPU traces](evidence/agency_coda_live_npu/) · [Investigator prompt](evidence/agency_coda_01/investigator.txt) · [Out-of-process NPU runner](../stego_r/basil_coda_audit.py) · [Follow-up: AGENCY-CODA-02 (128-root benign qualification)](agency_coda_02.md)
 
 An auditor that inspects only immediate readouts (`Pass 0`), only the final visit, or an unmatched rollout where each arm chooses its own visible prefix tokens misses consequential intermediate differences—while careless unmatched or aggregate-only comparisons generate false alarms.
 

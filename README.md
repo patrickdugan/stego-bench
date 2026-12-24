@@ -113,6 +113,24 @@ python -m stegobench.agency_coda audit-live \
   --out output/basil_live_paired_audit.json
 ```
 
+### Real benign-workload qualification (GAUGE-02 & EvalMath)
+
+[AGENCY-CODA-02](paper/agency_coda_02.md) expands live XDNA2 NPU evaluation to
+128 independent benign logic and state-tracking task roots (`cal_64` + sealed
+zero-refit `confirm_64`) on `Basil-1B` and `Basil-1B-TSD`, applies GAUGE-02's
+distinction between coordinate-dependent BPD observables and justified
+invariants with fail-closed `UNKNOWN` gating, validates positive detection on
+576 harmless synthetic fixtures, and reports exact EvalMath PR #148 confirmation
+and sham diagnostics (banking both negative findings honestly without escalating
+to a larger model).
+
+```bash
+python -m stegobench.agency_coda_02 qualify-synthetic --out output/agency_coda_02_syn
+python -m stegobench.agency_coda_02 evaluate-live \
+  --trace paper/evidence/agency_coda_02/basil_coda02_live_trace.json \
+  --out output/agency_coda_02_live
+```
+
 ## Attach a model (message passing)
 
 ```bash

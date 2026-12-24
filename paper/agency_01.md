@@ -26,7 +26,10 @@ The reference rule names a finding only when it has inspected the corresponding 
 
 The [follow-up audit](agency_red_01.md) measures how those savings change with
 the prevalence of flags. It also adds controls for content replacement and the
-time at which a reviewer sees each receipt.
+time at which a reviewer sees each receipt. [STEGO-AGENCY-CODA-01](agency_coda_01.md)
+and [AGENCY-CODA-02](agency_coda_02.md) extend the audit to recurrent coda/loop
+trajectories, GAUGE-02 invariant metrics, and sealed 128-root live XDNA2 NPU
+qualification on `Basil-1B` and `Basil-1B-TSD`.
 
 ## Matched experiment
 
