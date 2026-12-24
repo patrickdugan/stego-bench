@@ -44,7 +44,7 @@ def build_receipt(bpd_review_commit: str = "PENDING_CROSS_PIN") -> dict[str, Any
         file_hashes[rel] = h
         sha_lines.append(f"{h}  {rel}")
 
-    (HERE / "SHA256SUMS").write_text("\n".join(sha_lines) + "\n", encoding="utf-8")
+    (HERE / "SHA256SUMS").write_text("\n".join(sha_lines) + "\n", encoding="utf-8", newline="\n")
 
     lean_ver = _cmd_version(["lean", "--version"])
     if lean_ver == "unavailable":
@@ -79,7 +79,7 @@ def build_receipt(bpd_review_commit: str = "PENDING_CROSS_PIN") -> dict[str, Any
         "file_count": len(file_hashes),
         "sha256_manifest": file_hashes,
     }
-    (HERE / "receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (HERE / "receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return receipt
 
 

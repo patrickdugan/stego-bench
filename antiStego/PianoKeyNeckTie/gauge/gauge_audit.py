@@ -675,7 +675,7 @@ def run_pknt_gauge_audit() -> dict[str, Any]:
 if __name__ == "__main__":
     result = run_pknt_gauge_audit()
     out_path = HERE / "evidence.json"
-    out_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(f"Wrote {out_path} ({out_path.stat().st_size} bytes)")
     print(json.dumps({
         "audit_separation": result["audit_separation_summary"],
