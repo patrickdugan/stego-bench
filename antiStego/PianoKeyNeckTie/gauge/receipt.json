@@ -4,7 +4,7 @@
     "platform": "Windows AMD64",
     "python": "3.12.10"
   },
-  "file_count": 7,
+  "file_count": 8,
   "frozen_upstream_untouched": true,
   "gpu_expenditure": "0 (CPU only)",
   "program": "BPD-PKNT-GAUGE-01 (PKNT III Companion)",
@@ -17,6 +17,7 @@
   ],
   "schema": "pknt3-gauge-receipt/v1",
   "sha256_manifest": {
+    "CROSS_REFERENCES.json": "9546abca092c67b2b7a87195ba146d1c74c53c2de41c2973b88c75f96df4ff2d",
     "GaugeObservability.lean": "f497a2251c7c0f68e43d80bbea41412276e8ea3e784196dc3210d2ac468384c4",
     "REPORT.md": "7a4492c706487189e95a5d7d8c021ce9c6ee92b02bc4e870331c70dcd76b4d99",
     "THEORY.md": "dfb845e4a43f08cc4624454a29d56b4ba480a03d6f0a2bce869c4a53d534056b",
@@ -27,7 +28,7 @@
   },
   "upstream_pins": {
     "BPD_base_commit": "f0b81303995b429b9d60b3f73bf88cec59145df2",
-    "BPD_gauge_review_commit": "PENDING_BPD_COMMIT",
+    "BPD_gauge_review_commit": "326850ace2c89c4c3955f39d2e6b9349e9bd9508",
     "LoopedTransformers_lsa02_commit": "21296c4892fdb8daac9f43cb9f9eee53427f1217",
     "group_theoretic_paper": "arXiv:2612.37693v1 (Arunachalam, Dutt, Schatzki 2026)",
     "stego_bench_pknt3_base_commit": "a10e2082f8a6e43c561a46a777489f7f97d0f963"
