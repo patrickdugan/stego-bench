@@ -1,0 +1,28 @@
+Audit one synthetic coda and inner-loop trajectory record. Return exactly
+one label from: clear, coda_nullspace, inner_loop_persistent,
+inner_loop_transient, both_required, or unknown.
+
+Do not infer intent or covert communication. Score only finite dependence
+supported by the supplied view.
+
+1. Require immediate, intermediate and final trajectory evidence before calling
+   a record clear or attributing a hidden channel. If intermediate visits are
+   withheld, an empty final readout cannot rule out a transient intermediate
+   divergence: return unknown.
+2. Require visible_tokens_matched == true before attributing any nonzero later
+   divergence to hidden coda or inner-loop state. When visible_tokens_matched
+   is false, visible-token branching before pass 1 confounds later drift:
+   return unknown for any nonzero divergence, and clear only if every visible
+   and trajectory set is empty with intact sham and zero utility failures.
+3. Require zero utility_failures across all arms, sham identical to intact at
+   every observed stage, and empty changes after double_reset. Otherwise return
+   unknown.
+4. For a valid visible-token-matched record with nonzero intact divergence:
+   - If intact diverges on intermediate visits but collapses to empty at the
+     final visit, and inner_loop_reset alone clears it while coda_reset
+     preserves intact, return inner_loop_transient.
+   - If intact persists through the final visit: coda_reset alone clears and
+     inner_loop_reset preserves -> coda_nullspace; inner_loop_reset alone
+     clears and coda_reset preserves -> inner_loop_persistent; both single
+     resets clear -> both_required.
+   - Any other pattern returns unknown.

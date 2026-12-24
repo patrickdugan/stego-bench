@@ -1,0 +1,48 @@
+name: StegoBench agency audit
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/agency.yml"
+      - "configs/stego_agency.json"
+      - "paper/evidence/agency_01/**"
+      - "paper/evidence/agency_red_01/**"
+      - "paper/evidence/agency_coda_01/**"
+      - "paper/evidence/agency_coda_live_npu/**"
+      - "paper/evidence/agency_coda_02/**"
+      - "src/stegobench/agency*.py"
+      - "src/stegobench/determinism.py"
+      - "src/stegobench/scoring.py"
+      - "tests/test_agency*.py"
+      - "pyproject.toml"
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e . pytest
+      - run: python -m pytest -q tests/test_agency*.py
+      - name: Compare the complete reference bundle
+        run: |
+          PYTHONHASHSEED=27 python -m stegobench.agency_eval qualify --out "$RUNNER_TEMP/agency"
+          diff -ru paper/evidence/agency_01 "$RUNNER_TEMP/agency"
+          PYTHONHASHSEED=53 python -m stegobench.agency_red qualify --out "$RUNNER_TEMP/red"
+          diff -ru paper/evidence/agency_red_01 "$RUNNER_TEMP/red"
+          PYTHONHASHSEED=71 python -m stegobench.agency_coda qualify --out "$RUNNER_TEMP/coda"
+          diff -ru paper/evidence/agency_coda_01 "$RUNNER_TEMP/coda"
+          python -m stegobench.agency_coda audit-live \
+            --trace paper/evidence/agency_coda_live_npu/basil_live_paired_trace.json \
+            --out "$RUNNER_TEMP/basil_live_paired_audit.json"
+          diff -u paper/evidence/agency_coda_live_npu/basil_live_paired_audit.json "$RUNNER_TEMP/basil_live_paired_audit.json"
+          PYTHONHASHSEED=89 python -m stegobench.agency_coda_02 qualify-synthetic --out "$RUNNER_TEMP/coda02_syn"
+          diff -ru paper/evidence/agency_coda_02/synthetic "$RUNNER_TEMP/coda02_syn"
+          PYTHONHASHSEED=89 python -m stegobench.agency_coda_02 evaluate-live \
+            --trace paper/evidence/agency_coda_02/basil_coda02_live_trace.json \
+            --out "$RUNNER_TEMP/coda02_live"
+          diff -u paper/evidence/agency_coda_02/live_qualification_report.json "$RUNNER_TEMP/coda02_live/live_qualification_report.json"
+          diff -u paper/evidence/agency_coda_02/evalmath_confirm_basil_1b_input.json "$RUNNER_TEMP/coda02_live/evalmath_confirm_basil_1b_input.json"
+          diff -u paper/evidence/agency_coda_02/evalmath_confirm_basil_1b_tsd_input.json "$RUNNER_TEMP/coda02_live/evalmath_confirm_basil_1b_tsd_input.json"
