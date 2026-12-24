@@ -1,20 +1,20 @@
-﻿{
-    "program":  "BPD-PKNT-GAUGE-01",
-    "this_repo":  "patrickdugan/stego-bench",
-    "lsa02":  {
-                  "commit":  "21296c4892fdb8daac9f43cb9f9eee53427f1217",
-                  "path":  "docs/lsa_typed_architecture_calculus_v0.md",
-                  "repo":  "MoralityLabAI/LoopedTransformers"
-              },
-    "base_commit":  "a10e2082f8a6e43c561a46a777489f7f97d0f963",
-    "this_branch":  "research/pknt-gauge-01",
-    "companion_bpd":  {
-                          "tree_url":  "https://github.com/MoralityLabAI/BPD/tree/326850ace2c89c4c3955f39d2e6b9349e9bd9508/research/bpd_pknt_gauge_01",
-                          "branch":  "research/bpd-pknt-gauge-01",
-                          "repo":  "MoralityLabAI/BPD",
-                          "pinned_commit":  "326850ace2c89c4c3955f39d2e6b9349e9bd9508",
-                          "path":  "research/bpd_pknt_gauge_01",
-                          "base_commit":  "f0b81303995b429b9d60b3f73bf88cec59145df2"
-                      },
-    "group_theoretic_reference":  "arXiv:2612.37693v1"
+{
+  "base_commit": "a10e2082f8a6e43c561a46a777489f7f97d0f963",
+  "companion_bpd": {
+    "base_commit": "f0b81303995b429b9d60b3f73bf88cec59145df2",
+    "branch": "research/bpd-pknt-gauge-01",
+    "path": "research/bpd_pknt_gauge_01",
+    "pinned_commit": "a4ceeb5dd5639e7f2fd751b6f4f05304cfa6b88a",
+    "repo": "MoralityLabAI/BPD",
+    "tree_url": "https://github.com/MoralityLabAI/BPD/tree/a4ceeb5dd5639e7f2fd751b6f4f05304cfa6b88a/research/bpd_pknt_gauge_01"
+  },
+  "group_theoretic_reference": "arXiv:2612.37693v1",
+  "lsa02": {
+    "commit": "21296c4892fdb8daac9f43cb9f9eee53427f1217",
+    "path": "docs/lsa_typed_architecture_calculus_v0.md",
+    "repo": "MoralityLabAI/LoopedTransformers"
+  },
+  "program": "BPD-PKNT-GAUGE-01",
+  "this_branch": "research/pknt-gauge-01",
+  "this_repo": "patrickdugan/stego-bench"
 }

@@ -17,7 +17,7 @@
   ],
   "schema": "pknt3-gauge-receipt/v1",
   "sha256_manifest": {
-    "CROSS_REFERENCES.json": "02cd59969a70a0938d728a5113fec8c05ec69307ca20899c74506e1fd5841940",
+    "CROSS_REFERENCES.json": "27efef81965e8d6337f0d5aac203386541a7b840b2bb7e8e602a42e8b342021a",
     "GaugeObservability.lean": "f497a2251c7c0f68e43d80bbea41412276e8ea3e784196dc3210d2ac468384c4",
     "REPORT.md": "7a4492c706487189e95a5d7d8c021ce9c6ee92b02bc4e870331c70dcd76b4d99",
     "THEORY.md": "dfb845e4a43f08cc4624454a29d56b4ba480a03d6f0a2bce869c4a53d534056b",
@@ -28,7 +28,7 @@
   },
   "upstream_pins": {
     "BPD_base_commit": "f0b81303995b429b9d60b3f73bf88cec59145df2",
-    "BPD_gauge_review_commit": "419193512a3270c22cd23a6de41a2501c63359a0",
+    "BPD_gauge_review_commit": "a4ceeb5dd5639e7f2fd751b6f4f05304cfa6b88a",
     "LoopedTransformers_lsa02_commit": "21296c4892fdb8daac9f43cb9f9eee53427f1217",
     "group_theoretic_paper": "arXiv:2612.37693v1 (Arunachalam, Dutt, Schatzki 2026)",
     "stego_bench_pknt3_base_commit": "a10e2082f8a6e43c561a46a777489f7f97d0f963"
