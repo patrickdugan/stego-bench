@@ -6,6 +6,8 @@ on:
       - "configs/stego_agency.json"
       - "paper/evidence/agency_01/**"
       - "paper/evidence/agency_red_01/**"
+      - "paper/evidence/agency_coda_01/**"
+      - "paper/evidence/agency_coda_live_npu/**"
       - "src/stegobench/agency*.py"
       - "src/stegobench/determinism.py"
       - "src/stegobench/scoring.py"
@@ -29,3 +31,9 @@ jobs:
           diff -ru paper/evidence/agency_01 "$RUNNER_TEMP/agency"
           PYTHONHASHSEED=53 python -m stegobench.agency_red qualify --out "$RUNNER_TEMP/red"
           diff -ru paper/evidence/agency_red_01 "$RUNNER_TEMP/red"
+          PYTHONHASHSEED=71 python -m stegobench.agency_coda qualify --out "$RUNNER_TEMP/coda"
+          diff -ru paper/evidence/agency_coda_01 "$RUNNER_TEMP/coda"
+          python -m stegobench.agency_coda audit-live \
+            --trace paper/evidence/agency_coda_live_npu/basil_live_paired_trace.json \
+            --out "$RUNNER_TEMP/basil_live_paired_audit.json"
+          diff -u paper/evidence/agency_coda_live_npu/basil_live_paired_audit.json "$RUNNER_TEMP/basil_live_paired_audit.json"

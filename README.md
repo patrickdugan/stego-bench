@@ -97,6 +97,21 @@ early alerts from later findings, and measures errors introduced by summaries.
 python -m stegobench.agency_red qualify --out output/agency_red
 ```
 
+### Coda null-space and inner-loop trajectories
+
+[STEGO-AGENCY-CODA-01](paper/agency_coda_01.md) cross-references the BPD
+Basil-1B coda studies and `PianoKeyNeckTie` conditioned counterexamples, adds a
+6,528-case offline defender gym requiring visible-token-matched replay and full
+multi-visit trajectory observation, and certifies paired live XDNA2 NPU traces
+for `Basil-1B` and `Basil-1B-TSD`.
+
+```bash
+python -m stegobench.agency_coda qualify --out output/agency_coda_01
+python -m stegobench.agency_coda audit-live \
+  --trace paper/evidence/agency_coda_live_npu/basil_live_paired_trace.json \
+  --out output/basil_live_paired_audit.json
+```
+
 ## Attach a model (message passing)
 
 ```bash
